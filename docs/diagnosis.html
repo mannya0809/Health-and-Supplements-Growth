@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>H&amp;S diagnosis: the 2x3 grid and where to start</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{font-family:Manrope,Arial,sans-serif;background:#FAF2E5;color:#1E3B2C;max-width:900px;margin:40px auto;padding:0 20px;line-height:1.55}h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #D3DABB;padding:8px;vertical-align:top;text-align:left}th{background:#F2E7D3}a{color:#0E7F53}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+</head>
+<body>
+<h1 id="hs-diagnosis-the-2x3-grid-and-where-to-start">H&amp;S diagnosis:
+the 2x3 grid and where to start</h1>
+<p>Dec 17, 2026 · Mannya</p>
+<h2 id="summary">Summary</h2>
+<p>Prioritise one cell: <strong>FirstClub customers who take supplements
+but buy them elsewhere.</strong> It is the largest reachable cell
+(roughly 1.2 to 1.7 lakh people, a guess), 12 to 18 times the 9,800 who
+buy H&amp;S on FirstClub today, and they are already in the app, so
+winning them costs product work, not acquisition spend or discounts.</p>
+<p>The three biggest reasons they buy elsewhere are fixable without
+discounts: they don’t know FirstClub sells supplements (34% of surveyed
+supplement takers), their brand or variant is missing (31%), and they
+want reviews or proof the product is genuine before buying (27% and
+16%). Price is real (29%) but concentrated in big-ticket protein and
+multivitamins, where we should not try to win on price.</p>
+<p>Which people inside this cell to start with (parents, 45+, fitness)
+is parked until the goal thread settles it.</p>
+<h2 id="the-2x3-grid-sized">The 2x3 grid, sized</h2>
+<p>Only the top row can be sized from the data pack; the bottom row
+needs Bengaluru-wide data we don’t have. Figures marked
+<strong>(guess)</strong> rest on the assumption that 50% to 70% of
+FirstClub customers take a supplement, which is lower than the 73%
+LocalCircles found in urban India because that panel is
+self-selected.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Buys H&amp;S on FirstClub</th>
+<th>Takes supplements, buys elsewhere</th>
+<th>Doesn’t take supplements</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FirstClub customer</strong> (2.6 lakh ordered in 90
+days)</td>
+<td><strong>9,800</strong> (3.8%), ₹1.43 Cr, about ₹1,460 each per
+quarter. 73% of first-time buyers don’t buy again within 90 days</td>
+<td><strong>1.2 to 1.7 lakh (guess)</strong>. In the survey only 6% of
+supplement takers mostly buy on FirstClub</td>
+<td><strong>0.8 to 1.3 lakh (guess)</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Not a FirstClub customer</strong> (rest of Bengaluru)</td>
+<td>Empty by definition</td>
+<td>Large, not sized. Needs acquisition spend</td>
+<td>Large, not sized. Needs acquisition and habit change</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why the elsewhere cell wins.</strong> If 10% of it moved to
+FirstClub, H&amp;S buyers would roughly double to 22,000 to 27,000, with
+no acquisition cost. The current-buyer cell is too small to scale from
+(doubling frequency adds about ₹1.4 Cr a quarter at best). The non-taker
+cell needs us to create a habit, and urban non-takers are few: in PwC’s
+2026 India survey only 4% said they don’t buy any health and wellness
+products. The non-customer row is a marketing problem first, and
+FirstClub’s pitch to them is stronger once the in-app experience works
+for existing customers.</p>
+<p><strong>What they buy elsewhere today</strong> (survey of 640
+FirstClub supplement takers, weighted across all segments): online
+marketplace 41%, offline pharmacy 23%, brand website 15%, other
+quick-commerce app 15%, FirstClub 6%.</p>
+<h2
+id="why-indians-who-take-supplements-dont-buy-them-online-or-on-quick-commerce">Why
+Indians who take supplements don’t buy them online or on quick
+commerce</h2>
+<p>Across India, the pharmacy and the doctor still decide most
+supplement purchases, and trust in what is sold online is low. Quick
+commerce is growing fast but from a small base, and mostly on
+protein.</p>
+<ul>
+<li><strong>The pharmacy is still the default.</strong> 64% of urban
+supplement takers buy at a local medical or general store and 30% online
+(<a
+href="https://theprint.in/feature/indian-supplements-without-prescriptions-red-flags/3119953/">LocalCircles
+via ThePrint</a>, 90,000+ responses, Dec 2026). In PwC’s 2026 survey the
+local chemist leads at 56%, with quick-commerce apps at 42% (multiple
+answers allowed) (<a
+href="https://www.pwc.in/industries/retail-and-consumer/voice-of-the-consumer-2026-india-perspective.html">PwC</a>).</li>
+<li><strong>The doctor picks the brand.</strong> 66% say a doctor’s
+recommendation shaped their brand choice (<a
+href="https://theprint.in/feature/indian-supplements-without-prescriptions-red-flags/3119953/">ThePrint</a>).
+On FirstClub this shows up as “doctor or pharmacist decides” at 14%
+overall and 41% among 45+.</li>
+<li><strong>Fakes and bad experiences.</strong> 79% of urban Indians
+have bought a counterfeit at least once and 54% say they or someone they
+know had a health or safety problem from one; online marketplaces are
+increasingly linked to unknowing purchases (<a
+href="https://www.isb.edu/faculty-and-research/isb-institute-of-data-science/research/counterfeit-crisis-in-india-consumers-consumption-and-consequences">ISB
+with YouGov</a>, n=1,012). About 24% of supplement takers had a side
+effect in the past year (<a
+href="https://theprint.in/feature/indian-supplements-without-prescriptions-red-flags/3119953/">ThePrint</a>).</li>
+<li><strong>Regulators are cracking down, which raises doubt.</strong>
+Maharashtra FDA seized ₹108 crore of products in Nov 2026, FSSAI
+suspended six manufacturers’ licences, and ASCI found 60 of 61
+nutraceutical ads broke its code (<a
+href="https://theprint.in/feature/indian-supplements-without-prescriptions-red-flags/3119953/">ThePrint</a>).</li>
+<li><strong>Online is small but quick commerce is the fastest
+part.</strong> Online is about 24% of a $5.3B market (FY26); quick
+commerce is about 17% of online and could reach 37% to 47% by FY31.
+About 55% of supplements sold on quick commerce are protein and sports
+nutrition (<a
+href="https://bwretailworld.com/health/indias-health-supplements-market-nears-usd-10-bn-quick-commerce-eyes-47-share">Redseer
+via BW Retail World</a>, Nov 2026).</li>
+<li><strong>Supplements read as medicine, not a daily item.</strong>
+Redseer describes supplements as seen as “a recovery or medicinal
+product rather than a daily wellness essential”, and HealthKart says
+small packs and sachets do best on quick commerce (<a
+href="https://www.nutraingredients.com/Article/2025/10/08/nutra-businesses-ride-on-indias-q-commerce-boom/">NutraIngredients</a>).</li>
+</ul>
+<p>I couldn’t find a recent, credible Indian survey on why non-takers
+don’t take supplements; the studies that turn up are small student
+samples. That gap is one more reason not to start with the non-taker
+cell.</p>
+<h2 id="why-hs-is-small-on-firstclub-hypotheses-and-tests">Why H&amp;S
+is small on FirstClub: hypotheses and tests</h2>
+<p>Six reasons, ordered by how much of the elsewhere cell each one
+blocks and how cheap it is to fix. Survey shares are weighted across all
+640 respondents.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Hypothesis</th>
+<th>Evidence in the data pack</th>
+<th>How to test it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>They don’t know we sell supplements</strong></td>
+<td>34% say so (46% of parents). Only 9% of H&amp;S buyers bought it on
+their first order; 52% first bought on order 11 or later</td>
+<td>Holdout test: show an H&amp;S entry point on home and cart to
+customers with 5+ orders and no H&amp;S purchase. Measure
+first-H&amp;S-purchase rate vs control over 4 weeks</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Their brand or variant is missing</strong></td>
+<td>31% (48% of fitness). Searches with near-zero add-to-cart: Horlicks
+480/wk at 6%, Bournvita 0%, Pediasure 2%, iron 2%, pre-workout 2%, fish
+oil 4%, vitamin D 5%</td>
+<td>Audit each zero-converting term: is the item missing, or are results
+irrelevant (Horlicks shows 125 results)? List the top 10 missing SKUs,
+then track search add-to-cart after listing them</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>They don’t trust the product page enough to
+buy</strong></td>
+<td>27% want reviews first, 16% unsure it’s genuine or fresh. Product
+page to cart is 7% for vitamins and 10% for kids’ and women’s vs 27%
+store-wide</td>
+<td>A/B a product page with reviews, sourcing (“from brand or authorised
+distributor”), batch and expiry date shown. Measure page-to-cart by
+sub-category</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Short expiry and damaged packs push them away</strong></td>
+<td>6.1 complaints per 1,000 units vs 3.4 store-wide; 41% are short
+expiry, 22% damaged seal. Gut health arrives with 4 of 12 to 18 months
+left, protein 5 of 18</td>
+<td>Compare repeat rate of customers whose first H&amp;S order had a
+complaint vs not. Set a minimum shelf life at delivery and watch
+complaints and repeat</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>They buy in bulk or on subscription elsewhere</strong></td>
+<td>18% (29% of fitness). 60-day repeat is lowest for long-cycle packs
+(vitamins 15%, Ayurveda 12%)</td>
+<td>Offer a refill reminder timed to pack size (not a discount). Measure
+repurchase in the pack-adjusted window</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>It’s cheaper elsewhere</strong></td>
+<td>29% (44% of fitness). Gap to lowest marketplace price is large on
+big-ticket items (multivitamin +39%, ashwagandha +38%, whey +32%) and
+small on everyday ones (electrolytes +6%, probiotic +9%)</td>
+<td>Across SKUs, plot conversion against price gap. If conversion only
+drops where the gap is above about 15%, lead with low-gap categories and
+don’t chase whey on price</td>
+</tr>
+</tbody>
+</table>
+<p>What this points to: reasons 1 to 4 are about discovery, range and
+trust, which suit a quality-first brand. Reason 6 is the one we should
+accept rather than fight, given no discount-led growth. Electrolytes and
+gut health have the smallest price gaps and the best repeat (38% and
+31%) and add-to-cart (29% and 22%), so they are natural lead categories
+for the elsewhere cell.</p>
+<h2 id="data-traps">Data traps</h2>
+<ul>
+<li><strong>H&amp;S buyers retain better, but H&amp;S didn’t cause
+it.</strong> 58% vs 41% still ordering in month 3 (table F), but the
+H&amp;S group also placed 4.6 vs 2.1 orders in the first 30 days.
+Heavier shoppers see more of the catalogue and are more likely to try
+H&amp;S. Only a holdout test can show H&amp;S lifts retention.</li>
+<li><strong>60-day repeat undercounts long-cycle packs.</strong> A
+60-tablet multivitamin or a 1 kg whey lasts 1 to 2 months or more, so a
+loyal buyer can look like a non-repeater. Measure repeat in a window
+matched to pack size.</li>
+<li><strong>Zero add-to-cart isn’t the same as zero results.</strong>
+Horlicks shows 125 results and still converts at 6%, so the gap may be
+relevance or a missing exact SKU, not an empty search.</li>
+<li><strong>Protein’s 45% share hides a weak position.</strong> It has
+the biggest price gap, 11% page-to-cart and 24% repeat. Its sales are
+large because its price is high (₹1,850 average).</li>
+<li><strong>The survey isn’t the customer base.</strong> The 640 are
+FirstClub customers who already take supplements; segments are
+self-reported and fitness people are 38% of the sample. Don’t read
+segment shares as market shares.</li>
+<li><strong>The biggest health searches are in other
+categories.</strong> High-protein milk (4,800/wk), paneer and bread are
+counted outside H&amp;S (protein bars probably too, as snacks), so
+H&amp;S looks smaller than customer intent is.</li>
+</ul>
+<h2 id="assumptions-and-open-questions">Assumptions and open
+questions</h2>
+<ul>
+<li><strong>Assumption:</strong> 50% to 70% of FirstClub customers take
+a supplement. This drives the size of the two right-hand cells. Do we
+have any data to firm it up, such as a question in the next app
+survey?</li>
+<li><strong>Assumption:</strong> the 640 survey answers reflect all
+supplement takers on FirstClub. If fitness people are over-represented,
+price matters less than the survey suggests.</li>
+<li><strong>Assumption:</strong> customers who bought H&amp;S in the
+last 90 days are roughly the ones who would also have bought it over 12
+months; table F covers 12 months, table B covers 90 days.</li>
+<li><strong>Open:</strong> which people inside the elsewhere cell to
+start with (parents, 45+, fitness) is parked until the goal thread
+settles it.</li>
+<li><strong>Open:</strong> is the price gap in table D typical, or did
+the check day catch a marketplace sale?</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>All opened and checked on 17 Dec 2026. Internal figures come from the
+case study data pack (tables A to G).</p>
+<ul>
+<li><a
+href="https://theprint.in/feature/indian-supplements-without-prescriptions-red-flags/3119953/">ThePrint,
+7 Dec 2026: LocalCircles survey and regulator actions</a></li>
+<li><a
+href="https://www.pwc.in/industries/retail-and-consumer/voice-of-the-consumer-2026-india-perspective.html">PwC
+Voice of the Consumer 2026, India perspective</a></li>
+<li><a
+href="https://www.isb.edu/faculty-and-research/isb-institute-of-data-science/research/counterfeit-crisis-in-india-consumers-consumption-and-consequences">ISB
+Institute of Data Science: Counterfeit crisis in India (with
+YouGov)</a></li>
+<li><a
+href="https://bwretailworld.com/health/indias-health-supplements-market-nears-usd-10-bn-quick-commerce-eyes-47-share">BW
+Retail World, Nov 2026: Redseer supplements market report</a></li>
+<li><a
+href="https://www.nutraingredients.com/Article/2025/10/08/nutra-businesses-ride-on-indias-q-commerce-boom/">NutraIngredients,
+Oct 2025: Q-commerce uptake in India</a></li>
+</ul>
+</body>
+</html>

@@ -4,12 +4,14 @@ A product strategy case study by **Mannya**: how FirstClub can grow Health & Sup
 
 ## Open it
 
+**Start here:** https://mannya0809.github.io/health-and-supplements-growth/
+
 | What | Live link | File |
 |---|---|---|
 | Strategy deck (17 slides) | [View in browser](https://mannya0809.github.io/health-and-supplements-growth/deck/) | [PDF](deck/HS-strategy-deck.pdf) · [HTML](deck/index.html) |
 | Clickable app prototype (all five features) | [Open the prototype](https://mannya0809.github.io/health-and-supplements-growth/prototype/) | [prototype/index.html](prototype/index.html) |
 | Proof Envelope sketch | [Open the sketch](https://mannya0809.github.io/health-and-supplements-growth/prototype/proof-envelope-sketch.html) | [storyboard image](prototype/images/proof-envelope-storyboard.png) |
-| Diagnosis: the 2x3 grid and where to start | | [docs/diagnosis.md](docs/diagnosis.md) |
+| Diagnosis: the 2x3 grid and where to start | [Read online](https://mannya0809.github.io/health-and-supplements-growth/docs/diagnosis.html) | [docs/diagnosis.md](docs/diagnosis.md) |
 
 The live links are served by GitHub Pages from the `main` branch (Settings → Pages → Deploy from a branch → `main`, `/ (root)`). If one doesn't load, download the HTML file and open it in any browser; everything works offline except the web fonts.
 
