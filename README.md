@@ -11,7 +11,7 @@ A product strategy case study by **Mannya**: how FirstClub can grow Health & Sup
 | Proof Envelope sketch | [Open the sketch](https://mannya0809.github.io/health-and-supplements-growth/prototype/proof-envelope-sketch.html) | [storyboard image](prototype/images/proof-envelope-storyboard.png) |
 | Diagnosis: the 2x3 grid and where to start | | [docs/diagnosis.md](docs/diagnosis.md) |
 
-The live links are served by GitHub Pages from the `main` branch. If one doesn't load yet, give Pages a minute after the first push, or download the HTML file and open it in any browser.
+The live links are served by GitHub Pages from the `main` branch (Settings → Pages → Deploy from a branch → `main`, `/ (root)`). If one doesn't load, download the HTML file and open it in any browser; everything works offline except the web fonts.
 
 ## The idea in one paragraph
 
