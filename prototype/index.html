@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FirstClub health prototypes</title>
+<meta name="claude:search" content="A clickable phone-app prototype of a grocery app's health and supplements experience, with four guided flows: a fresher first order, being seen in cart, search and home, earning trust with proof and comparisons, and keeping customers with a health shelf, tracker and refill reminders. A side panel lists each flow's steps and highlights the next tap. Concept prototype for a product case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:#1E3B2C;--gd:#14291e;--cta:#034321;--g2:#0E7F53;--cr:#FAF2E5;--cr2:#F2E7D3;--cr3:#E9DCC4;--sage:#D3DABB;--mus:#FACE63;--or:#DC8B49;--ink:#1b2a21;--mut:#56645a;--line:#e3d6bf;--red:#a33a1f;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--g);color:var(--cr);font:15px/1.5 var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+/* ---------- outer page ---------- */
+.wrap{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);height:100%}
+aside{padding:28px 28px 20px;overflow:auto;border-right:1px solid #2c4d3b;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{font:600 24px/1 var(--serif);letter-spacing:-.01em}
+.logo i{font-style:normal;color:var(--mus)}
+.concept{font-size:12px;background:#2a4a38;color:var(--sage);padding:3px 9px;border-radius:99px;white-space:nowrap}
+aside h1{font:500 30px/1.08 var(--serif)}
+.lede{color:#cfd6c4;font-size:14px}
+.flows{display:grid;gap:8px}
+.fl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;padding:12px 14px;border-radius:16px;background:#244635;border:1.5px solid transparent}
+.fl:hover{background:#2a5040}
+.fl[aria-current=true]{background:var(--cr);color:var(--ink);border-color:var(--mus)}
+.fl .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--mus);color:var(--g);display:grid;place-items:center;font-weight:800;font-size:14px}
+.fl b{font:600 16px/1.2 var(--serif)}
+.fl span{font-size:13px;color:inherit;opacity:.8}
+.cur{background:#244635;border-radius:18px;padding:16px}
+.cur h2{font:600 18px/1.2 var(--serif);margin-bottom:6px}
+.why{font-size:13.5px;color:#d9dfcf;margin-bottom:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:13.5px;padding:5px 6px;border-radius:8px;color:#b9c4b4}
+.steps li::before{counter-increment:s;content:counter(s);width:20px;height:20px;border-radius:50%;border:1.5px solid #557a65;display:grid;place-items:center;font-size:11px;font-weight:700}
+.steps li.done{color:#8fa596}
+.steps li.done::before{content:"✓";background:#557a65;border-color:#557a65;color:var(--cr)}
+.steps li.now{background:var(--mus);color:var(--g);font-weight:700}
+.steps li.now::before{border-color:var(--g)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{border:1.5px solid #557a65;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600;min-height:36px}
+.pill[aria-pressed=true]{background:var(--sage);color:var(--g);border-color:var(--sage)}
+.pill.solid{background:var(--mus);color:var(--g);border-color:var(--mus)}
+.coh{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:13px;color:#cfd6c4}
+.foot{font-size:12px;color:#a9b8a9;margin-top:auto}
+.foot a{color:var(--sage)}
+.donebox{background:var(--sage);color:var(--g);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.stage{display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(120% 80% at 50% 0%,#27503b,var(--g) 70%)}
+.pwrap{position:relative}
+.phone{width:414px;height:868px;border-radius:56px;background:#0e1511;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 2px #2b3a31;transform-origin:top left;position:absolute;left:0;top:0}
+.screen{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--cr);color:var(--ink);isolation:isolate}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:118px;height:32px;border-radius:20px;background:#0e1511;z-index:50;pointer-events:none}
+/* ---------- app ---------- */
+#app{position:absolute;inset:0;font:14px/1.45 var(--sans)}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--cr)}
+.layer.in-r{animation:inR .32s cubic-bezier(.2,.8,.2,1)}
+.layer.out-l{animation:outL .32s cubic-bezier(.2,.8,.2,1) forwards}
+.layer.in-l{animation:inL .32s cubic-bezier(.2,.8,.2,1)}
+.layer.out-r{animation:outR .32s cubic-bezier(.2,.8,.2,1) forwards;z-index:2}
+.layer.fade{animation:fd .22s ease}
+@keyframes inR{from{transform:translateX(100%)}}
+@keyframes outL{to{transform:translateX(-28%);filter:brightness(.92)}}
+@keyframes inL{from{transform:translateX(-28%)}}
+@keyframes outR{to{transform:translateX(100%)}}
+@keyframes fd{from{opacity:0}}
+.top{padding:52px 16px 10px;background:var(--cr)}
+.bar{display:flex;align-items:center;gap:10px;padding:52px 12px 10px;background:var(--cr);border-bottom:1px solid var(--line)}
+.bar h2{font:600 18px/1.2 var(--serif);flex:1}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ib:hover{background:var(--cr2)}
+.ib svg{width:22px;height:22px}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:20px}
+.scr::-webkit-scrollbar{display:none}
+.deliv{display:flex;justify-content:space-between;align-items:center}
+.deliv b{font:600 22px/1.1 var(--serif);color:var(--g);display:flex;align-items:center;gap:6px}
+.deliv small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--g);color:var(--cr);display:grid;place-items:center;font-weight:700}
+.sbox{display:flex;align-items:center;gap:10px;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;height:46px;padding:0 14px;color:var(--mut);width:100%;text-align:left}
+.sbox svg{width:18px;height:18px;flex:none}
+.sbox input{border:0;outline:0;background:none;font:16px var(--sans);color:var(--ink);flex:1;height:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;min-height:36px}
+.chip[aria-pressed=true]{background:var(--g);color:var(--cr);border-color:var(--g)}
+.newtag{background:var(--mus);color:var(--g);font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding:6px 16px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.2;position:relative}
+.cat .ci{width:100%;aspect-ratio:1;border-radius:16px;background:var(--cr2);display:grid;place-items:center;overflow:hidden}
+.cat .ci svg{width:70%;height:70%}
+.cat .newtag{position:absolute;top:-6px;right:-2px}
+.hero{margin:8px 16px 4px;border-radius:20px;background:var(--g);color:var(--cr);padding:18px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;overflow:hidden}
+.hero h3{font:500 21px/1.12 var(--serif)}
+.hero p{font-size:12.5px;color:var(--sage);margin-top:6px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:18px 16px 8px}
+.sec h3{font:600 18px/1.2 var(--serif)}
+.sec small{color:var(--mut);font-size:12.5px}
+.sec .lnk{color:var(--g2);font-weight:700;font-size:13px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:none;width:142px;background:#fff;border-radius:16px;padding:8px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;position:relative;text-align:left}
+.card .im{aspect-ratio:1;border-radius:12px;background:var(--cr2);display:grid;place-items:center}
+.card .im svg{width:78%;height:78%}
+.card .nm{font-size:12.5px;font-weight:700;line-height:1.25;min-height:31px}
+.card .sz{font-size:11.5px;color:var(--mut)}
+.card .pr{display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-weight:800}
+.fresh{display:inline-flex;align-items:center;gap:4px;background:#e2ecd9;color:#1f5133;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;width:max-content}
+.fresh svg{width:12px;height:12px}
+.pps{font-size:11.5px;color:var(--mut);font-weight:600}
+.addb{border:1.5px solid var(--g2);color:var(--g2);background:#f3faf5;border-radius:10px;padding:4px 12px;font-weight:800;font-size:13px;min-height:32px}
+.step{display:inline-flex;align-items:center;background:var(--g2);color:#fff;border-radius:10px;font-weight:800;min-height:32px}
+.step button{width:30px;height:32px;font-size:17px;color:#fff}
+.step span{min-width:18px;text-align:center;font-size:13px}
+.tile{margin:12px 16px 0;border-radius:20px;background:var(--mus);color:var(--g);padding:14px;display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;text-align:left;width:calc(100% - 32px)}
+.tile small{font-weight:800;font-size:12px;opacity:.85}
+.tile h4{font:600 18px/1.15 var(--serif);margin:2px 0 8px}
+.tile .go{display:inline-block;background:var(--g);color:var(--cr);border-radius:10px;padding:6px 12px;font-weight:700;font-size:12.5px}
+.tile .im{background:#fff6dc;border-radius:14px;aspect-ratio:1;display:grid;place-items:center}
+.tile .im svg{width:80%;height:80%}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--cr);padding:6px 6px 24px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--mut);padding:4px 0;position:relative;min-height:44px}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current=true]{color:var(--g)}
+.nav .newtag{position:absolute;top:0;right:calc(50% - 30px)}
+.cbar{margin:0 12px 8px;background:var(--g2);color:#fff;border-radius:16px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:700;box-shadow:0 8px 20px rgba(14,127,83,.35);animation:fd .25s}
+.cbar small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.cbar>span{display:flex;align-items:center;gap:8px;text-align:left}.cbar>span>svg{width:22px;height:22px}.cbar b{display:block;font-size:14px}
+.lrow{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;width:100%;align-items:start}
+.lrow .im{width:84px;height:84px;border-radius:14px;background:var(--cr2);display:grid;place-items:center}
+.lrow .im svg{width:80%;height:80%}
+.lrow .nm{font-weight:700;font-size:14px;line-height:1.3}
+.lrow .meta{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.chk svg{width:12px;height:12px;flex:none}.chk{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--g);background:var(--sage);padding:2px 7px;border-radius:6px}
+.oos{opacity:.75}
+.note{margin:10px 16px;padding:10px 12px;border-radius:12px;background:var(--cr2);font-size:12.5px;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+.note svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--g2)}
+.sugg{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;font-size:15px}
+.sugg svg{width:18px;height:18px;color:var(--mut);flex:none}
+.sugg b{font-weight:800}
+.pin{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;margin:10px 16px 4px;padding:10px;border-radius:16px;background:#fff;border:1.5px solid var(--sage);text-align:left;width:calc(100% - 32px)}
+.pin .im{width:56px;height:56px;border-radius:12px;background:var(--cr2);display:grid;place-items:center}
+.pin .im svg{width:80%;height:80%}
+.lbl{font-size:12px;font-weight:700;color:var(--mut);padding:14px 16px 4px}
+.pimg{margin:0 16px;border-radius:24px;background:var(--cr2);aspect-ratio:1.25;display:grid;place-items:center;position:relative}
+.pimg>svg{width:58%;height:80%}
+.pimg .fresh{position:absolute;left:12px;top:12px;font-size:12px;padding:4px 9px}
+.ph{padding:14px 16px 0}
+.ph h1{font:600 23px/1.15 var(--serif)}
+.ph .sz{color:var(--mut);margin-top:3px}
+.prc{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.prc b{font-size:21px;font-weight:800}
+.box{margin:12px 16px 0;border-radius:18px;background:#fff;border:1px solid var(--line);padding:14px}
+.box h4{font:600 16px/1.2 var(--serif);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.frbox{background:#eef4e8;border-color:#cfe0c4}
+.lifebar{height:8px;border-radius:9px;background:#d5e3cc;margin:10px 0 6px;overflow:hidden}
+.lifebar i{display:block;height:100%;background:var(--g2);border-radius:9px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0;font-weight:700}
+.proofenv{display:grid;grid-template-columns:58px 1fr 18px;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--cr2);width:100%;text-align:left}.proofenv svg:first-child{width:58px}.proofenv b{font:600 15px/1.2 var(--serif);display:block}.proofenv small{font-size:12px;color:var(--mut);display:block;margin-top:2px}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:12px;background:var(--cr);border:1px solid var(--line);font-weight:700;font-size:12.5px;min-height:40px}
+.tchip svg{width:16px;height:16px;color:var(--g2)}
+.rate{display:flex;align-items:center;gap:10px}
+.rate .big{font:600 32px/1 var(--serif);color:var(--g)}
+.stars{color:#c98a1b;letter-spacing:1px;font-size:14px}
+.src{font-size:11.5px;color:var(--mut)}
+.rev{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.rev p{font-size:13.5px}
+.who{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--mut)}
+.who .fa{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--g);font-size:11px}
+.vb{display:inline-flex;align-items:center;gap:3px;color:var(--g2);font-weight:700}
+.buy{display:flex;align-items:center;gap:12px;padding:10px 16px 26px;border-top:1px solid var(--line);background:var(--cr)}
+.buy .p{flex:1}
+.buy .p b{font-size:17px;font-weight:800;display:block}
+.buy .p small{color:var(--mut);font-size:12px}
+.cta{background:var(--cta);color:var(--cr);border-radius:14px;padding:0 18px;min-height:50px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.cta.wide{width:100%}
+.cta.light{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.cta:disabled{background:#b8c2b8;color:#f4f4f0;cursor:default}
+.step.big{min-height:50px;border-radius:14px}
+.step.big button{width:44px;height:50px;font-size:20px}
+.step.big span{min-width:28px;font-size:16px}
+.item{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .im{width:60px;height:60px;border-radius:12px;background:var(--cr2);display:grid;place-items:center}
+.item .im svg{width:80%;height:80%}
+.item .nm{font-weight:700;font-size:13.5px;line-height:1.3}
+.item .sz{font-size:12px;color:var(--mut)}
+.item .rt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-weight:800}
+.guar{display:grid;grid-template-columns:40px 1fr;gap:12px;background:var(--g);color:var(--cr);border-radius:18px;padding:14px;margin:12px 16px 0;text-align:left;width:calc(100% - 32px)}
+.guar .gi{width:40px;height:40px;border-radius:12px;background:var(--mus);color:var(--g);display:grid;place-items:center}
+.guar .gi svg{width:22px;height:22px}
+.guar b{font:600 16px/1.2 var(--serif)}
+.guar p{font-size:12.5px;color:var(--sage);margin-top:3px}
+.guar u{color:var(--mus);font-weight:700;text-decoration:none}
+.gw{margin:12px 16px 0;border-radius:18px;background:#fff7e0;border:1.5px solid #f1d98f;padding:12px}
+.gw h4{font:600 15px/1.2 var(--serif);margin-bottom:2px}
+.gw small{color:var(--mut);font-size:12px}
+.gwi{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;margin-top:10px}
+.gwi .im{width:52px;height:52px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.gwi .im svg{width:82%;height:82%}
+.cmp{margin:12px 16px 0;border-radius:18px;background:#fff;border:1px solid var(--line);padding:12px}
+.cmp h4{font:600 15px/1.2 var(--serif)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.slot{border:1.5px solid var(--line);border-radius:14px;padding:8px;display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;font-size:12px;font-weight:700;line-height:1.25;min-height:60px;text-align:left}
+.slot .im{width:40px;height:40px;border-radius:10px;background:var(--cr2);display:grid;place-items:center}
+.slot .im svg{width:82%;height:82%}
+.slot{position:relative}.sx{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--cr);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}.sx svg{width:14px;height:14px}.sx::after{content:'';position:absolute;inset:-8px}
+.slot.empty{border-style:dashed;grid-template-columns:1fr;place-items:center;color:var(--g2);background:#f6fbf7}
+.slot .ab{font-size:10.5px;font-weight:800;color:var(--mut);display:block}
+.bill{margin:12px 16px 0;border-radius:18px;background:#fff;border:1px solid var(--line);padding:14px;font-size:13.5px}
+.bill div{display:flex;justify-content:space-between;padding:3px 0}
+.bill .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:9px;font-weight:800;font-size:15px}
+.paybar{display:flex;gap:12px;align-items:center;padding:10px 16px 26px;border-top:1px solid var(--line);background:var(--cr)}
+.paybar .pm{font-size:12px;color:var(--mut)}
+.paybar .pm b{display:block;color:var(--ink);font-size:13.5px}
+.paybar .cta{flex:1}
+.addr{display:flex;gap:10px;align-items:center;margin:12px 16px 0;padding:12px;border-radius:16px;background:var(--cr2);font-size:13px}
+.addr svg{width:20px;height:20px;color:var(--g2);flex:none}
+.empty-s{padding:60px 30px;text-align:center;color:var(--mut)}
+/* tracking */
+.trk{margin:12px 16px 0;border-radius:22px;background:var(--g);color:var(--cr);padding:18px}
+.trk h3{font:500 26px/1.1 var(--serif)}
+.trk p{color:var(--sage);font-size:13px;margin-top:4px}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.prog div{font-size:11px;color:var(--sage)}
+.prog div i{display:block;height:5px;border-radius:5px;background:#3c5e4b;margin-bottom:6px;overflow:hidden;position:relative}
+.prog div.on i{background:var(--mus)}
+.prog div.on{color:var(--cr);font-weight:700}
+.rider{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #3c5e4b;font-size:13px}
+.rider .av{background:var(--mus);color:var(--g)}
+.seal{margin:12px 16px 0;border-radius:20px;background:#fff;border:1.5px solid var(--mus);padding:16px}
+.seal h4{font:600 17px/1.2 var(--serif);margin:8px 0 4px}
+.seal p{font-size:13px;color:var(--mut)}
+.seal .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pouch{height:110px;border-radius:14px;background:var(--cr2);display:grid;place-items:center}
+.pouch svg{height:96px}
+.env{margin:12px 16px 0;border-radius:20px;background:var(--cr2);padding:14px;display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;text-align:left;width:calc(100% - 32px)}
+.env svg{width:76px}
+.env b{font:600 16px/1.2 var(--serif)}
+.env p{font-size:12.5px;color:var(--mut)}
+/* batch */
+.lbl2{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start}.lim{width:70px;height:70px;border-radius:12px;background:var(--cr2);display:grid;place-items:center}.lim svg{width:85%;height:85%}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding-bottom:14px;position:relative}
+.tl li::after{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--sage)}
+.tl li:last-child::after{display:none}
+.tl .dot{width:28px;height:28px;border-radius:50%;background:var(--g2);color:#fff;display:grid;place-items:center}
+.tl .dot svg{width:15px;height:15px}
+.tl b{font-size:13.5px;display:block}
+.tl small{color:var(--mut);font-size:12.5px}
+.doc{display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px;border-radius:12px;background:var(--cr);border:1px solid var(--line);font-size:12.5px;font-weight:700;width:100%;text-align:left}
+.doc svg{width:26px;height:26px;color:var(--red);flex:none}
+.okbig{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:14px;border-radius:18px;background:var(--g2);color:#fff}
+.okbig svg{width:30px;height:30px;flex:none}
+.okbig b{font:600 17px/1.2 var(--serif);display:block}
+.okbig small{font-size:12.5px;opacity:.9}
+/* store */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--cr2);border-radius:12px;padding:4px;margin-top:12px}
+.seg button{border-radius:9px;padding:8px;font-weight:700;font-size:13.5px;color:var(--mut);min-height:38px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sh-h{font:600 24px/1.1 var(--serif);color:var(--g)}
+.sh-s{color:var(--mut);font-size:13px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.grid2 .card{width:auto}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 16px 0}
+.promise div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.25}
+.promise svg{width:22px;height:22px;color:var(--g2);display:block;margin:0 auto 4px}
+/* shelf */
+.profs{display:flex;gap:10px;padding:12px 16px 4px;overflow-x:auto;scrollbar-width:none}
+.prof{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;flex:none;min-width:56px}
+.prof .pa{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:600 19px var(--serif);border:2.5px solid transparent}
+.prof[aria-pressed=true] .pa{border-color:var(--g)}
+.prof .pa.add{border:1.5px dashed var(--g2);color:var(--g2);background:#f3faf5}
+.shi{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.shi:last-child{border-bottom:0}
+.shi .im{width:52px;height:52px;border-radius:12px;background:var(--cr2);display:grid;place-items:center}
+.shi .im svg{width:82%;height:82%}
+.shi .nm{font-weight:700;font-size:13.5px;line-height:1.25}
+.shi .for{font-size:11.5px;color:var(--mut)}
+.dl{height:6px;border-radius:6px;background:var(--cr3);margin-top:6px;overflow:hidden}
+.dl i{display:block;height:100%;background:var(--g2);border-radius:6px}
+.dl.low i{background:var(--or)}
+.dlt{font-size:11.5px;font-weight:700;margin-top:3px;color:var(--g2)}
+.dlt.low{color:#9a4f12}
+.rbtn{background:var(--g2);color:#fff;border-radius:10px;padding:6px 11px;font-weight:800;font-size:12.5px;min-height:34px}
+.rbtn.ghost{background:none;color:var(--g2);border:1.5px solid var(--g2)}
+.dose{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:9px 0;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.dose .cb{width:30px;height:30px;border-radius:50%;border:2px solid var(--g2);display:grid;place-items:center;color:#fff;transition:background .2s}
+.dose .cb svg{width:16px;height:16px;opacity:0}
+.dose.on .cb{background:var(--g2)}
+.dose.on .cb svg{opacity:1;animation:pop .3s}
+.dose.on .dn{text-decoration:line-through;color:var(--mut)}
+.dose small{color:var(--mut);font-size:12px}
+@keyframes pop{from{transform:scale(.3)}}
+.pbar{height:14px;border-radius:10px;background:var(--cr3);overflow:hidden;margin:8px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#0E7F53,#3aa070);border-radius:10px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.qa{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.proto{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 16px 0;padding:10px;border-radius:14px;border:1.5px dashed #a28a5c;color:#6f5a30;font-weight:700;font-size:13px;width:calc(100% - 32px);min-height:44px;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(250,206,99,.12) 8px 16px)}
+.proto svg{width:16px;height:16px}
+.revc{margin:12px 16px 0;border-radius:18px;background:var(--mus);color:var(--g);padding:14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.revc b{font:600 16px/1.2 var(--serif)}
+.revc p{font-size:12.5px}
+.rxc{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;margin:12px 16px 0;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:left;width:calc(100% - 32px)}
+.rxc .gi{width:40px;height:40px;border-radius:12px;background:var(--sage);display:grid;place-items:center;color:var(--g)}
+.rxc .gi svg{width:22px;height:22px}
+.rxc b{font-size:14px}
+.rxc p{font-size:12px;color:var(--mut)}
+.rem{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--g);background:var(--sage);padding:2px 7px;border-radius:6px;margin-top:4px}
+.rem svg{width:12px;height:12px}
+/* sheets & overlays */
+#sheet{position:absolute;inset:0;z-index:30;pointer-events:none}
+#sheet.on{pointer-events:auto}
+.bd{position:absolute;inset:0;background:rgba(20,41,30,.45);opacity:0;transition:opacity .25s}
+#sheet.on .bd{opacity:1}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--cr);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#sheet.on .panel{transform:none}
+.grab{width:40px;height:5px;border-radius:5px;background:var(--cr3);margin:8px auto 0;flex:none}
+.ph2{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 6px;gap:10px}
+.ph2 h3{font:600 20px/1.2 var(--serif)}
+.pb{overflow-y:auto;padding:4px 16px 28px;scrollbar-width:none}
+.pb::-webkit-scrollbar{display:none}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:#fff;border:1.5px solid var(--line);margin-bottom:8px;font-weight:700;min-height:50px}
+.opt[aria-pressed=true]{border-color:var(--g2);background:#f0f8f3}
+.opt small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);flex:none;display:grid;place-items:center}
+.opt[aria-pressed=true] .rd{border-color:var(--g2)}
+.opt[aria-pressed=true] .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--g2)}
+.ctab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.ctab th,.ctab td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctab th{font-size:12px;color:var(--mut);font-weight:700}
+.ctab td{font-weight:700}
+.ctab td.w{color:var(--g2)}
+.ctab td.w::after{content:" ●";font-size:8px;vertical-align:middle}
+.ctab .hd td{font-weight:800;font-size:12.5px}
+.fine{font-size:11.5px;color:var(--mut);margin-top:8px}
+.photo{width:96px;height:96px;border-radius:14px;background:var(--cr2);border:1.5px dashed var(--mut);display:grid;place-items:center;color:var(--mut);font-size:12px;font-weight:700;text-align:center}
+.photo.has{border:0;overflow:hidden}
+.starrow{display:flex;gap:6px;margin:6px 0 12px}
+.starrow button{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.starrow button svg{width:24px;height:24px;color:#d8cdb8}
+.starrow button.on svg{color:#c98a1b}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.field input{height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:600 16px var(--sans);color:var(--ink);background:#fff}
+.cbx{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);text-align:left;width:100%;font-size:12.5px;margin-bottom:12px}
+.cbx .bx{width:22px;height:22px;border-radius:6px;border:2px solid var(--mut);display:grid;place-items:center;color:#fff}
+.cbx .bx svg{width:14px;height:14px;opacity:0}
+.cbx[aria-pressed=true] .bx{background:var(--g2);border-color:var(--g2)}
+.cbx[aria-pressed=true] .bx svg{opacity:1}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid var(--line);width:100%;text-align:left;margin-bottom:12px;font-size:13px;font-weight:700}
+.tog small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.sw{width:44px;height:26px;border-radius:20px;background:var(--cr3);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog[aria-pressed=true] .sw{background:var(--g2)}
+.tog[aria-pressed=true] .sw::after{transform:translateX(18px)}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.match b{display:block;font-size:13.5px}
+.match small{color:var(--mut)}
+.match.no{opacity:.75}
+#ovl{position:absolute;inset:0;z-index:40;pointer-events:none}
+#ovl.on{pointer-events:auto}
+.modal{position:absolute;inset:0;background:rgba(20,41,30,.55);display:grid;place-items:center;padding:22px;animation:fd .25s}
+.mcard{background:var(--cr);border-radius:28px;overflow:hidden;width:100%;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30px) scale(.96);opacity:0}}
+.mtop{background:var(--g);padding:22px 18px 18px;display:flex;justify-content:center;gap:8px}
+.mtop .pk{width:84px;height:96px;border-radius:16px;background:#2a4a38;display:grid;place-items:center}
+.mtop .pk svg{width:80%;height:80%}
+.mtop .pk:nth-child(2){transform:translateY(-8px);background:var(--mus)}
+.mbody{padding:18px}
+.mbody small{font-weight:800;color:var(--g2);font-size:12px}
+.mbody h3{font:600 23px/1.12 var(--serif);margin:4px 0 6px}
+.mbody p{color:var(--mut);font-size:13.5px}
+.mbody .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:16px}
+.mbody .once{font-size:11.5px;color:var(--mut);text-align:center;margin-top:10px}
+.lock{position:absolute;inset:0;background:linear-gradient(170deg,#2f5a44,#13271c);color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:96px;animation:fd .35s}
+.lock .t{font:500 84px/1 var(--sans);letter-spacing:-2px}
+.lock .d{font-size:16px;font-weight:600;opacity:.9;margin-top:6px}
+.notif{margin-top:auto;margin-bottom:120px;width:calc(100% - 24px);background:rgba(250,242,229,.92);color:var(--ink);border-radius:22px;padding:12px 14px;display:grid;grid-template-columns:38px 1fr;gap:10px;text-align:left;animation:up .5s .35s both cubic-bezier(.2,.8,.2,1)}
+.notif .ap{width:38px;height:38px;border-radius:10px;background:var(--g);color:var(--mus);display:grid;place-items:center;font:600 18px var(--serif)}
+.notif .hd{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-weight:700}
+.notif b{display:block;font-size:14px;margin-top:1px}
+.notif p{font-size:13px}
+.lock .hint2{position:absolute;bottom:36px;font-size:12px;opacity:.7}
+.envw{position:absolute;inset:0;background:rgba(20,41,30,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;animation:fd .25s;gap:14px}
+.tcard{width:100%;background:var(--cr);border-radius:24px;padding:18px;color:var(--ink)}.envw .tcard{animation:up .45s cubic-bezier(.2,.8,.2,1)}
+.tcard .tt{font:600 21px/1.15 var(--serif);color:var(--g)}
+.tcard .qr{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin:14px 0}
+.sees{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}.sees li{display:flex;gap:6px;align-items:center;font-weight:600}.sees svg{width:15px;height:15px;color:var(--g2);flex:none;background:none!important;padding:0!important}
+.tcard .qr>svg{width:120px;height:120px;background:#fff;padding:6px;border-radius:12px}
+.envbtn{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--cr);font-weight:700}
+.envbtn svg{width:230px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+.scan{position:absolute;inset:0;background:#0c140f;display:grid;place-items:center;animation:fd .2s}
+.scan .fr{width:220px;height:220px;border-radius:24px;position:relative;box-shadow:0 0 0 2000px rgba(0,0,0,.45)}
+.scan .fr::before{content:"";position:absolute;inset:0;border:3px solid var(--mus);border-radius:24px}
+.scan .fr i{position:absolute;left:10px;right:10px;height:3px;background:var(--mus);top:10px;animation:scanl 1.1s ease-in-out infinite alternate;box-shadow:0 0 12px var(--mus)}
+.scan .fr svg{position:absolute;inset:30px;width:160px;height:160px;opacity:.85}
+.scan p{position:absolute;bottom:120px;color:var(--cr);font-weight:700}
+@keyframes scanl{to{top:calc(100% - 13px)}}
+.proc{position:absolute;inset:0;background:var(--cr);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:fd .2s;text-align:center;padding:30px}
+.proc b{font:600 20px var(--serif);color:var(--g)}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--sage);border-top-color:var(--g2);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tick{width:72px;height:72px;border-radius:50%;background:var(--g2);display:grid;place-items:center;color:#fff;animation:pop .35s}
+.tick svg{width:38px;height:38px}
+#toast{position:absolute;left:16px;right:16px;top:54px;z-index:45;display:flex;justify-content:center;pointer-events:none}
+.tst{background:var(--g);color:var(--cr);padding:10px 16px;border-radius:14px;font-weight:700;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:up .3s;display:flex;gap:8px;align-items:center}
+.tst svg{width:16px;height:16px;color:var(--mus)}
+/* know what's inside */
+.kwi{margin:22px 16px 4px!important;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 12px 10px}
+.kwh{display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 8px}.kwh b{font:600 17px var(--serif)}.kwh small{color:var(--mut);font-size:12px}
+.kws{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kwc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;font-size:11.5px;line-height:1.2}
+.kwc b{font-size:12px}.kwc small{color:var(--mut);font-size:10.5px}
+.ring{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--or)}
+.ring svg{width:46px;height:46px}.ring i{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--mus);color:var(--g);display:grid;place-items:center}.ring i svg{width:11px;height:11px}
+.kwb{display:flex;gap:10px;align-items:center;margin:10px 16px 0;padding:10px 12px;border-radius:14px;background:var(--g);color:var(--cr);font-size:12.5px;text-align:left;width:calc(100% - 32px)}.kwb svg{width:18px;height:18px;color:var(--mus);flex:none}.kwb b{color:var(--mus)}
+.story.hint{position:absolute!important;outline-offset:-8px!important;border-radius:40px}
+.story{position:absolute;inset:0;background:linear-gradient(170deg,#24473a,#0f2219);color:var(--cr);display:flex;flex-direction:column;padding:56px 18px 28px;animation:fd .25s;cursor:pointer}
+.sbars{display:flex;gap:4px}.sbars i{flex:1;height:3px;border-radius:3px;background:rgba(250,242,229,.3);overflow:hidden;position:relative}.sbars i.d{background:var(--cr)}.sbars i.on::after{content:"";position:absolute;inset:0;background:var(--cr);animation:sbar 6s linear forwards;transform-origin:left}
+@keyframes sbar{from{transform:scaleX(0)}}
+.stop{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px}.sav{width:30px;height:30px;border-radius:50%;background:var(--mus);color:var(--g);display:grid;place-items:center;font:600 15px var(--serif)}
+.sx2{margin-left:auto;width:36px;height:36px;display:grid;place-items:center;color:var(--cr)}.sx2 svg{width:20px;height:20px}
+.sbody{margin-top:auto;margin-bottom:auto;animation:up .4s}
+.sk{color:var(--mus);font-weight:800;font-size:12px}
+.sbody h3{font:500 30px/1.08 var(--serif);margin:6px 0 16px}
+.sbody p{font-size:16px;line-height:1.45}.sbody p b{color:var(--mus)}
+.sbig{font:600 96px/1 var(--serif);color:var(--mus)}.sbig small{font-size:24px;margin-left:8px;color:var(--cr)}
+.tests{list-style:none;margin:0;padding:0;display:grid;gap:12px}.tests li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center}.tests i{width:40px;height:40px;border-radius:12px;background:rgba(250,206,99,.18);color:var(--mus);display:grid;place-items:center}.tests i svg{width:20px;height:20px}.tests b{display:block;font-size:15px}.tests span{font-size:13px;color:var(--sage)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sgrid div{background:rgba(250,242,229,.08);border-radius:16px;padding:12px}.sgrid b{font:600 40px/1 var(--serif);color:var(--mus);display:block}.sgrid span{font-size:12.5px;color:var(--sage)}
+.ssrc{font-size:11.5px!important;color:var(--sage);margin-top:14px;opacity:.85}
+.stap{text-align:center;font-size:13px;color:var(--sage);font-weight:700}
+.splay{position:absolute;left:18px;bottom:8px;font-size:11px;color:var(--sage);display:flex;gap:4px;align-items:center}.splay svg{width:11px;height:11px}
+.scorebar{height:12px;border-radius:10px;background:var(--cr3);overflow:hidden}.scorebar i{display:block;height:100%;background:var(--or);border-radius:10px}
+.kwcart{position:relative;display:block;gap:12px;align-items:center;margin:22px 16px 0!important;padding:14px 12px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:left;width:calc(100% - 32px)}.kwcart b{font:600 15px/1.2 var(--serif);display:block}.kwcart small{font-size:12px;color:var(--mut)}
+.kwopen{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding-right:30px}
+.kwx.hint,.sx.hint{position:absolute!important}
+.kwx{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}.kwx:hover{background:var(--cr2)}.kwx svg{width:18px;height:18px}
+/* heroes */
+.hz{position:relative;box-shadow:0 0 0 2.5px var(--mus),0 0 26px 2px rgba(250,206,99,.6)!important;margin-top:20px!important}
+.hzb{position:absolute;top:-13px;left:12px;z-index:5;display:inline-flex;align-items:center;gap:5px;background:var(--g);color:var(--mus);font:700 11.5px/1 var(--sans);padding:5px 10px 5px 8px;border-radius:99px;border:1.5px solid var(--mus);white-space:nowrap;letter-spacing:.01em}
+.hzb svg{width:12px;height:12px}
+.proofenv.hz{margin-top:22px!important}
+.tcard.hz{margin-top:0!important}.okbig.hz{margin-top:22px!important}
+button.box{display:block;width:calc(100% - 32px);text-align:left}
+.hzl{display:block;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--g2)}
+#resumebtn{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);z-index:48;background:var(--cr);color:var(--g);border:2px solid var(--or);border-radius:99px;padding:11px 18px;font-weight:800;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;gap:6px;align-items:center;white-space:nowrap}#resumebtn svg{width:16px;height:16px}
+#nextbtn{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);z-index:48;background:var(--mus);color:var(--g);border-radius:99px;padding:12px 20px;font-weight:800;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center;white-space:nowrap;animation:up .35s}
+#nextbtn svg{width:18px;height:18px}
+.htst{background:var(--mus);color:var(--g);padding:10px 14px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:up .3s;font-size:13px;display:flex;gap:8px;align-items:center}
+.htst b{font:600 15px var(--serif)}
+.htst svg{width:16px;height:16px}
+/* spotlight */
+.stage{display:flex!important;align-items:center;justify-content:center;gap:44px;padding:20px}
+.spot{width:330px;flex:none;color:var(--cr);display:flex;flex-direction:column;gap:14px}
+.spot .k{display:inline-flex;align-items:center;gap:8px;background:var(--mus);color:var(--g);font-weight:800;font-size:12.5px;padding:5px 12px 5px 9px;border-radius:99px;width:max-content}
+.spot .k svg{width:15px;height:15px}
+.spot h2{font:500 40px/1.02 var(--serif);margin:0}
+.spot .fear{font:500 21px/1.25 var(--serif);color:var(--sage);font-style:italic}
+.spot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.spot li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14.5px;line-height:1.4}
+.spot li i{width:24px;height:24px;border-radius:50%;background:#2f5a44;color:var(--mus);display:grid;place-items:center;font:800 12px var(--sans);font-style:normal}
+.spot .met{background:#2a4a38;border-radius:16px;padding:14px 16px}
+.spot .met small{display:block;color:var(--sage);font-size:12.5px}
+.spot .met b{font:600 26px/1.15 var(--serif);color:var(--mus)}
+.spot .met .mn{font-size:14px;font-weight:700;color:var(--cr);margin-top:2px}
+.spot .rc{display:grid;gap:8px}
+.spot .rc button{display:grid;grid-template-columns:30px 1fr;gap:10px;text-align:left;background:#2a4a38;border-radius:14px;padding:10px 12px;align-items:center}
+.spot .rc button i{width:30px;height:30px;border-radius:50%;background:var(--mus);color:var(--g);display:grid;place-items:center}
+.spot .rc button i svg{width:16px;height:16px}
+.spot .rc b{font:600 16px var(--serif);display:block}
+.spot .rc span{font-size:12.5px;color:var(--sage)}
+@media (max-width:1180px){.spot{display:none}}
+/* left nav */
+.tourc{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center;text-align:left;background:var(--mus);color:var(--g);border-radius:18px;padding:14px;border:2px solid transparent}
+.tourc[aria-current=true]{border-color:var(--cr)}
+.tourc .pl{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--g);color:var(--mus);display:grid;place-items:center}
+.tourc .pl svg{width:18px;height:18px}
+.tourc b{font:600 19px/1.1 var(--serif)}
+.tourc span{font-size:13px;font-weight:600}
+.gl{font-size:12.5px;font-weight:700;color:#a9b8a9;margin:2px 0 -8px}
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hcard{text-align:left;padding:12px;border-radius:16px;background:#244635;border:1.5px solid transparent;display:flex;flex-direction:column;gap:4px}
+.hcard:hover{background:#2a5040}
+.hcard[aria-current=true]{background:var(--cr);color:var(--ink);border-color:var(--mus)}
+.heroes .hcard:first-child{grid-column:span 2}
+.hcard i{width:30px;height:30px;border-radius:50%;background:var(--mus);color:var(--g);display:grid;place-items:center}
+.hcard i svg{width:16px;height:16px}
+.hcard b{font:600 16px/1.15 var(--serif)}
+.hcard span{font-size:12px;opacity:.8}
+.more{display:flex;flex-wrap:wrap;gap:6px}
+.more .pill[aria-current=true]{background:var(--cr);color:var(--g);border-color:var(--cr)}
+.decklink{color:var(--mus);font-weight:700;font-size:13.5px}
+/* hints & new-part marks */
+.hint{position:relative;z-index:3;animation:hp 1.6s ease-in-out infinite;outline:3px solid var(--or)!important;outline-offset:3px;border-radius:12px}
+@keyframes hp{50%{outline-color:rgba(220,139,73,.25);outline-offset:6px}}
+.marknew .nw{box-shadow:0 0 0 2px var(--mus),0 0 0 5px rgba(250,206,99,.35)}
+.nwl{display:none}
+.marknew .nwl{display:inline-block;position:absolute;z-index:4;background:var(--mus);color:var(--g);font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;top:-8px;right:10px}
+.nwh{position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* narrow screens */
+@media (max-width:860px){
+ body{overflow:auto}
+ .wrap{display:block;height:auto}
+ aside{border:0;padding:16px 16px 8px;gap:12px;overflow:visible}
+ aside h1{font-size:24px}
+ .lede{display:none}
+ .heroes{grid-template-columns:repeat(4,minmax(140px,1fr));overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+ .hcard span{display:none}
+ .gl{display:none}
+ .foot{display:none}
+ .stage{height:auto;padding:8px 0 24px}
+ .foot2{display:block!important}
+ .why{display:none}
+ .steps li:not(.now){display:none}
+ .cur{padding:12px}
+ .cur h2{font-size:16px}
+ .ctl{margin-top:8px}
+ .pill{padding:5px 11px;min-height:32px;font-size:12px}
+}
+.foot2{display:none;font-size:12px;color:#a9b8a9;padding:0 16px 24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+ <div class="brand"><span class="logo">First<i>Club</i></span><span class="concept">Concept prototype</span></div>
+ <div>
+  <h1>Health &amp; supplements: four heroes</h1>
+  <p class="lede">Tap the phone where the orange ring is. <a class="decklink" href="https://claude.ai/artifact/48zeVqk5pwZVakXRQ4cucf">Open the strategy deck ↗</a></p>
+ </div>
+ <nav class="flows" id="flows" aria-label="Flows"></nav>
+ <section class="cur" id="cur" aria-live="polite"></section>
+ <p class="foot">Concept for a product case study, not the live FirstClub app. Brands, products, prices, ratings, reviews, batches and lab details are sample data. Copy sticks to label facts, with no health claims and no discounts.</p>
+</aside>
+<main class="stage" id="stage">
+ <div class="pwrap" id="pwrap">
+  <div class="phone" id="phone">
+   <div class="screen" id="screen">
+    <div class="notch"></div>
+    <div id="app"><div id="layers"></div><div id="sheet"></div><div id="ovl"></div><div id="toast"></div></div>
+   </div>
+  </div>
+ </div>
+ <section class="spot" id="spot" aria-live="polite"></section>
+</main>
+<p class="foot2">Concept for a product case study, not the live FirstClub app. Brands, products, prices, ratings, reviews, batches and lab details are sample data. Label facts only, no health claims, no discounts.</p>
+</div>
+<script>
+{
+/* ---------------- icons ---------------- */
+const I={
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></svg>',
+user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg>',
+box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>',
+cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+skip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l9 7-9 7zM19 5v14"/></svg>',
+users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4.5 4"/></svg>',
+scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M6 20h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z"/></svg>',
+chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>'
+};
+const ic=k=>I[k];
+
+/* ---------------- product art ---------------- */
+function art(k,c,t){
+ c=c||'#0E7F53';t=t||'';
+ const lab=`<text x="50" y="62" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="11" font-weight="600" fill="#FAF2E5">${t}</text>`;
+ const S=(b)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="30" ry="4" fill="#000" opacity=".08"/>${b}</svg>`;
+ switch(k){
+ case'bottle':return S(`<rect x="38" y="12" width="24" height="11" rx="3" fill="#1E3B2C"/><rect x="40" y="21" width="20" height="6" fill="#d9cdb6"/><rect x="28" y="26" width="44" height="66" rx="10" fill="#f7f1e6"/><rect x="28" y="26" width="10" height="66" rx="5" fill="#fff" opacity=".6"/><rect x="28" y="44" width="44" height="32" fill="${c}"/>${lab}<rect x="64" y="30" width="5" height="58" rx="2.5" fill="#000" opacity=".06"/>`);
+ case'tub':return S(`<rect x="22" y="14" width="56" height="12" rx="4" fill="#1E3B2C"/><path d="M24 26h52l-3 64H27z" fill="#f7f1e6"/><path d="M25 40h50l-1.5 30h-47z" fill="${c}"/>${lab.replace('y="62"','y="58"')}<path d="M66 28h8l-3 60h-6z" fill="#000" opacity=".06"/>`);
+ case'dropper':return S(`<rect x="45" y="8" width="10" height="16" rx="5" fill="#1E3B2C"/><rect x="42" y="22" width="16" height="8" rx="2" fill="#1E3B2C"/><rect x="33" y="30" width="34" height="62" rx="9" fill="#8a5a2b"/><rect x="33" y="30" width="8" height="62" rx="4" fill="#fff" opacity=".18"/><rect x="33" y="48" width="34" height="28" fill="${c}"/>${lab.replace('font-size="11"','font-size="10"')}`);
+ case'jar':return S(`<rect x="26" y="24" width="48" height="12" rx="4" fill="${c}"/><rect x="24" y="36" width="52" height="56" rx="12" fill="#f7f1e6"/><rect x="24" y="48" width="52" height="28" fill="${c}"/>${lab}<circle cx="38" cy="86" r="3" fill="#DC8B49"/><circle cx="47" cy="88" r="3" fill="#FACE63"/><circle cx="56" cy="86" r="3" fill="#DC8B49"/>`);
+ case'carton':return S(`<path d="M32 22h36v70H32z" fill="#f7f1e6"/><path d="M32 22l6-12h24l6 12z" fill="#e4d8c2"/><rect x="44" y="6" width="12" height="6" rx="2" fill="${c}"/><rect x="32" y="44" width="36" height="30" fill="${c}"/><text x="50" y="62" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="9" font-weight="600" fill="#FAF2E5">${t}</text><path d="M60 22h8v70h-8z" fill="#000" opacity=".06"/>`);
+ case'strip':return S(`<rect x="18" y="30" width="64" height="44" rx="8" fill="#e8e2d6"/><g fill="#fff" stroke="#c9bfae">${[0,1,2,3].map(i=>`<circle cx="${32+i*12}" cy="44" r="5"/><circle cx="${32+i*12}" cy="60" r="5"/>`).join('')}</g><rect x="18" y="72" width="64" height="12" rx="4" fill="${c}"/>`);
+ case'eggs':return S(`<rect x="16" y="50" width="68" height="34" rx="8" fill="#c9b58f"/><g fill="#f5ead7">${[0,1,2].map(i=>`<ellipse cx="${32+i*18}" cy="48" rx="8" ry="10"/>`).join('')}</g>`);
+ case'bread':return S(`<path d="M18 50c0-14 14-20 32-20s32 6 32 20c0 4-3 6-6 6v30H24V56c-3 0-6-2-6-6z" fill="#d79a55"/><path d="M24 56h52v30H24z" fill="#e8b878"/>`);
+ case'banana':return S(`<path d="M22 30c6 34 34 50 60 40-4 10-20 18-36 14S18 60 18 34z" fill="#FACE63"/><path d="M20 30l4-6" stroke="#6b5a2a" stroke-width="4" stroke-linecap="round"/>`);
+ case'pouch':return `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M20 14h80l-4 80H24z" fill="#1E3B2C"/><path d="M20 14h80v10H20z" fill="#14291e"/><rect x="20" y="22" width="80" height="4" fill="#FACE63"/><text x="60" y="56" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13" fill="#FAF2E5">FirstClub</text><text x="60" y="72" text-anchor="middle" font-family="Manrope,sans-serif" font-size="6" font-weight="700" fill="#D3DABB">SEALED HEALTH POUCH</text><circle cx="60" cy="20" r="7" fill="#FACE63"/><path d="M57 20l2 2 4-4" stroke="#1E3B2C" stroke-width="1.6" fill="none"/></svg>`;
+ }
+ return '';
+}
+const CAT={fv:['banana','#FACE63'],de:['carton','#0E7F53','MILK'],bb:['bread'],st:['tub','#DC8B49','ATTA'],kf:['jar','#DC8B49','KIDS'],hs:['bottle','#1E3B2C','H&S'],sn:['tub','#8a5a2b','NUTS'],eg:['eggs']};
+
+/* ---------------- data (sample) ---------------- */
+const P={
+ probiotic:{n:'Gut probiotic capsules',b:'Floracare',sz:'30 capsules',pr:759,serve:30,unit:'capsule',exp:'Feb 2028',left:14,life:24,batch:'B2417',k:['bottle','#5f7f62','FLORA'],hs:1,tag:['adults'],rate:4.4,rc:860,cat:'Gut health'},
+ wheyA:{n:'Whey protein, unflavoured',b:'Pure Form',sz:'1 kg · 30 scoops',pr:3299,serve:30,unit:'scoop',exp:'Feb 2028',left:14,life:18,batch:'P0912',k:['tub','#1E3B2C','PURE'],hs:1,tag:['fit'],prot:24,sugar:'1 g',rate:4.5,rc:2100,cat:'Protein'},
+ wheyB:{n:'Whey protein, chocolate',b:'Strongroot',sz:'1 kg · 33 scoops',pr:3168,serve:33,unit:'scoop',exp:'Nov 2027',left:11,life:18,batch:'S2290',k:['tub','#8a5a2b','STRONG'],hs:1,tag:['fit'],prot:21,sugar:'4 g',rate:4.3,rc:1450,cat:'Protein'},
+ wheyC:{n:'Plant protein, vanilla',b:'Greenstalk',sz:'500 g · 16 scoops',pr:1899,serve:16,unit:'scoop',exp:'Jan 2028',left:13,life:18,batch:'G7730',k:['tub','#5f7f62','GREEN'],hs:1,tag:['fit'],prot:20,sugar:'2 g',rate:4.2,rc:540,cat:'Protein'},
+ d3:{n:'Vitamin D3 drops, kids',b:'Little Sun',sz:'30 ml · about 300 drops',pr:349,serve:30,unit:'day',exp:'Jan 2028',left:13,life:24,batch:'L1186',k:['dropper','#DC8B49','SUN'],hs:1,tag:['kids'],rate:4.6,rc:1200,cat:'Kids'},
+ multi:{n:"Kids' multivitamin gummies",b:'Little Sun',sz:'60 gummies',pr:499,serve:30,unit:'day',exp:'Dec 2027',left:12,life:18,batch:'L1201',k:['jar','#DC8B49','SUN'],hs:1,tag:['kids'],rate:4.3,rc:640,cat:'Kids'},
+ d3a:{n:'Vitamin D3 2000 IU',b:'Everwell',sz:'60 tablets, adults',pr:399,serve:60,unit:'tablet',exp:'Mar 2028',left:15,life:24,batch:'E5521',k:['bottle','#c0703a','EVER'],hs:1,tag:['adults','45'],rate:4.5,rc:980,cat:'Vitamins'},
+ b12:{n:'Vitamin B12 tablets',b:'Everwell',sz:'60 tablets',pr:289,serve:60,unit:'tablet',exp:'Apr 2028',left:16,life:24,batch:'E5530',k:['strip','#1E3B2C'],hs:1,tag:['45','adults'],rate:4.4,rc:710,cat:'Vitamins'},
+ iron:{n:'Iron syrup, kids',b:'Little Sun',sz:'150 ml',pr:279,k:['bottle','#a33a1f','IRON'],hs:1,tag:['kids'],oos:1,cat:'Kids'},
+ paneer:{n:'Fresh malai paneer',b:'Farmstead',sz:'200 g',pr:95,k:['tub','#f0e6d2','PANEER']},
+ milk:{n:'High protein milk',b:'Farmstead',sz:'500 ml',pr:90,k:['carton','#0E7F53','PROTEIN']},
+ eggs:{n:'Free range eggs',b:'Farmstead',sz:'6 pieces',pr:96,k:['eggs']},
+ bread:{n:'Whole wheat sourdough',b:'Bakehouse',sz:'400 g',pr:120,k:['bread']},
+ banana:{n:'Robusta bananas',b:'Fresh',sz:'6 pieces',pr:59,k:['banana']}
+};
+for(const k in P){P[k].tag=P[k].tag||[];}
+const CMPF=()=>['earn-trust','compare','tour'].includes(S.flow),ENVF=()=>['earn-trust','envelope','tour'].includes(S.flow);
+const pic=id=>{const p=P[id];return art(p.k[0],p.k[1],p.k[2]);};
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const per=id=>{const p=P[id];return p.serve?Math.round(p.pr/p.serve):0};
+const perTxt=id=>{const p=P[id];return p.serve?`${rs(per(id))} a ${p.unit}`:''};
+const COH={
+ parent:{lab:'Parent',k:'Picked for parents',t:"Kids' vitamins are here",s:'Vitamin D3 drops and multivitamins, checked like your milk and fruit. Here in 30 min.',items:['multi','d3','probiotic'],tk:'For Aarav',tt:"Kids' vitamins, checked for you",tp:'d3'},
+ senior:{lab:'45+',k:'Picked for you',t:'Your daily B12 and D3, delivered',s:'Checked like your groceries, with a reminder before you run out. Here in 30 min.',items:['d3a','b12','probiotic'],tk:'For your daily routine',tt:'B12 and D3, with refill reminders',tp:'b12'},
+ fit:{lab:'Fitness',k:'Goes with your paneer',t:'We have your favourite proteins',s:'Whey and plant protein, with the price per scoop on every pack. Here in 30 min.',items:['wheyC','wheyB','wheyA'],tk:'Goes with your paneer',tt:'Protein, priced per scoop',tp:'wheyB'}
+};
+
+/* ---------------- flows ---------------- */
+
+const HERO={
+ learn:{n:'Know What’s Inside',ic:'flask',tag:'60-second stories on what a protein should pass',fear:'“I already get my protein on another app.”',b:['Who: FirstClub users whose weekly basket has paneer, eggs or protein milk, but who buy protein elsewhere. They rarely search for it here','Where: a one-time story when the app opens, and a story card in the cart next to their protein foods','Then: a checklist for the tub they use now, ending in lab-tested picks with price per scoop'],m:['Protein buyers who shop elsewhere → first H&S order on FirstClub','Story view → first order, tracked from week 1']},
+ fresh:{n:'Freshness Promise',ic:'cal',tag:'Every pack shows how long it stays fresh',fear:'“Is this near expiry?”',b:['Only packs with 6+ months of shelf life are listed','“Fresh till” date and months left on every result, product page and cart','Sealed pouch, with a one-tap seal check at the door'],m:['Short-expiry complaints','2.5 → 1.25 per 1,000 units']},
+ envelope:{lk:['See the envelope concept sketch ↗','https://claude.ai/artifact/WdTjKyXU2aYxCYLAWW4vkc'],n:'Proof Envelope',ic:'doc',tag:'Every health order carries a letter and batch QR',fear:'“Is it genuine?”',b:['A sealed envelope with a letter and QR in every health order','Scan to see the label, lab test report and batch number','Shown on the product page too, as “Proof in your box”'],m:['Vitamins page → add to cart (shared with Compare)','7% → 12%']},
+ compare:{n:'Compare',ic:'scale',tag:'Two products, label facts side by side',fear:'“Which one is right for us?”',b:['Two slots in the cart: + to add, × to swap','Protein, sugar, freshness and price per scoop, all from the label','Add either one in a tap. It justifies the price, with no discount'],m:['Product page → add to cart','7% → 12%']},
+ tracker:{n:'Health Tracker',ic:'bell',tag:'Knows when your family will run out',fear:'“I forgot, and then we ran out.”',b:['Family shelf with days left on every pack','Daily dose tick-off and a protein log','A nudge 2 days before run-out, then a one-tap fresh reorder'],m:['North star: 2+ H&S orders in 90 days','~2,600 → ~4,500 buyers']},
+ seen:{n:'How people find it',ic:'search',tag:'H&S shows up where they already shop',fear:'“I didn’t know you sell this.”',b:['One-time pop-up and home tile, by cohort','“Goes with your protein milk” row in the cart','Pinned search results and notify-me for out-of-stock'],m:['Active users buying H&S','3.8% today']}
+};
+const HMAP={'cmp-hide':'compare','story-x':'learn','kw-hide':'learn','cart-story':'learn','story-open':'learn','story-next':'learn','story-cta':'learn','chk-a':'learn','chk-b':'learn','chk-done':'learn','chk-shop':'learn','cmp-plus':'compare','pick-wheyB':'compare','pick-wheyC':'compare','cmp-x':'compare','cmp-go':'compare','cmp-add':'compare','close':'compare','proof-env':'envelope','proof-ok':'envelope','envelope':'envelope','env-open':'envelope','scan':'envelope','batch-doc':'envelope','trust-chip':'envelope','trust-ok':'envelope'};
+const FLOWS={
+'tour':{grp:'tour',t:'Feature tour',s:'All five heroes in about a minute',why:'The quickest way through: one stop per hero, three taps each.',
+ steps:[['story-next','Know What’s Inside: a story plays as the app opens. Tap through','learn','appopen'],['story-next','Tap: what lab tests found on shelves','learn'],['next','Next hero: Freshness Promise','fresh','pdp:probiotic'],['fresh-box','Tap “Fresh till” on the product page','fresh'],['next','Next hero: Compare','compare','cart2'],['cmp-go','Compare two proteins','compare'],['cmp-add','Add either one to cart','compare'],['next','Next hero: Proof Envelope','envelope','delivered:d3'],['envelope','Your order arrived: open the envelope','envelope'],['env-open','Tap to open the letter','envelope'],['scan','Scan the QR: label, lab test, batch','envelope'],['next','Next hero: Health Tracker','tracker','tracker'],['dose','Tick off today’s dose','tracker'],['skip','Skip to Wednesday, 9:00','tracker'],['notif','Tap the run-out nudge','tracker'],['reorder','Reorder a fresh pack','tracker']]},
+'learn':{grp:'hero',hero:'learn',t:'Know What’s Inside',s:'“I get my protein on another app.”',why:'For FirstClub users who buy protein on other apps and never search for it here.',
+ steps:[['story-next','App opens: a story plays. Tap for the next one','learn','appopen'],['story-next','Tap for the next story','learn'],['story-next','Tap for the last story','learn'],['story-cta','Check the tub you use now','learn'],['chk-a','Tick what your tub shows','learn'],['chk-b','Tick one more','learn'],['chk-done','See your result','learn'],['chk-shop','See lab-tested proteins','learn'],['next','Another day: in the cart','learn','cartlearn'],['cart-story','Tap the story beside your paneer','learn']]},
+'freshness':{grp:'hero',hero:'fresh',t:'Freshness Promise',s:'“Is this near expiry?”',why:'41% of H&S complaints are short expiry.',
+ steps:[['res-probiotic','Months left on every result: open one','fresh','results:probiotic'],['fresh-box','Tap “Fresh till” on the product page','fresh'],['guar-ok','How we keep it fresh: close','fresh'],['add-probiotic','Add to cart','fresh'],['cartbar','Open the cart: expiry shows again','fresh'],['next','Next: the order arrives','fresh','delivered:probiotic'],['seal-ok','Seal intact? One tap','fresh']]},
+'envelope':{grp:'hero',hero:'envelope',t:'Proof Envelope',s:'“Is it genuine?”',why:'21% of parents are unsure a pack is genuine.',
+ steps:[['proof-env','On the product page: “Proof in your box”','envelope','pdp:d3'],['proof-ok','Close it','envelope'],['next','Next: the order arrives','envelope','delivered:d3'],['envelope','Open the envelope in your box','envelope'],['env-open','Tap to open the letter','envelope'],['scan','Scan the QR','envelope'],['batch-doc','Open the lab report','envelope']]},
+'compare':{grp:'hero',hero:'compare',t:'Compare',s:'“Which one is right for us?”',why:'Vitamin pages convert at 7% against 27% for the store.',
+ steps:[['cmp-plus','Tap + to add a second protein','compare','cart1'],['pick-wheyB','Pick Strongroot','compare'],['cmp-x','Tap × to drop one','compare'],['cmp-plus','Tap + to add another','compare'],['pick-wheyC','Pick Greenstalk','compare'],['cmp-go','Compare them','compare'],['cmp-add','Add either one to cart','compare'],['cmp-hide','Done? Close the Compare widget with ×','compare']]},
+'tracker':{grp:'hero',hero:'tracker',t:'Health Tracker',s:'“I forgot, then we ran out.”',why:'73% don’t buy H&S again within 90 days.',
+ steps:[['dose','Tick off Aarav’s vitamin D','tracker','tracker'],['quick','Log 20 g of paneer','tracker'],['skip','Skip to Wednesday, 9:00','tracker'],['notif','Tap the run-out nudge','tracker'],['reorder','Reorder a fresh pack','tracker'],['add-profile','Add a family member','tracker'],['profile-save','Save Papa, 45+','tracker'],['remind-save','Set his daily dose reminder','tracker']]},
+
+'first-order':{grp:'bet',hero:'fresh',n:1,t:'Fix the first order',s:'Freshness you can see before you pay',
+ why:'41% of H&S complaints are short expiry. Every card shows months left, only stock with 6+ months is listed, and a sealed pouch with a seal check on delivery makes a bad first box easy to spot and fix.',
+ steps:[['search-bar','Search from Home'],['sugg-probiotic','Pick “probiotic”'],['res-probiotic','Open the probiotic: months left on every result'],['add-probiotic','Add it: expiry and batch before you pay'],['cartbar','Open the cart'],['guar','See how we keep it fresh'],['guar-ok','Close it'],['pay','Pay'],['pay-confirm','Confirm with UPI'],['report','On delivery, report a problem with the seal'],['reason','Pick what went wrong'],['photo','Add a photo'],['submit-report','Send it'],['fix','Choose a fresh replacement']]},
+'be-seen':{grp:'seen',hero:'seen',n:2,t:'Be seen',s:'H&S shows up where they already shop',
+ why:'Many existing users don’t know FirstClub sells supplements. A one-time pop-up and home tile by cohort, a Health tab, a “goes with” row in the cart and pinned search results put H&S in their path. Switch cohorts below.',
+ steps:[['popup-cta','App open: a one-time pop-up for your cohort'],['tab-home','Back to Home: see the tile made for you'],['add-milk','Add protein milk from your weekly order'],['cartbar','Open the cart'],['goes-add','“Goes with your protein milk”: add whey'],['cart-back','Go back'],['search-bar','Search'],['sugg-vitd','Pick the pinned “vitamin d” suggestion'],['chip-kids','Filter for kids'],['notify','Out of stock? Get notified, no dead end']]},
+'earn-trust':{grp:'bet',hero:'envelope',n:3,t:'Earn trust',s:'Proof on the page, proof in the box',
+ why:'Vitamin pages convert at 7% against a 27% store average. Shoppers ask “is it real, is it fresh, is it right for us?”. Seeded ratings with the source named, verified-buyer reviews, compare-in-cart and a trust card with a batch QR answer that.',
+ steps:[['trust-chip','Tap “Batch lab-tested” to see the proof'],['trust-ok','Close it'],['proof-env','See the letter and QR that come in the box'],['proof-ok','Close it'],['add-d3','Add the drops to cart'],['cartbar','Open the cart'],['cmp-plus','Compare: tap + to add a second protein'],['pick-wheyB','Pick Strongroot'],['cmp-x','Tap × to drop a product'],['cmp-plus','Tap + to add another in its place'],['pick-wheyC','Pick Greenstalk'],['cmp-go','Compare them'],['cmp-add','Add either one to cart'],['close','Back to cart'],['pay','Pay'],['pay-confirm','Confirm with UPI'],['envelope','On delivery, open the envelope in your box'],['env-open','Tap the envelope'],['scan','Scan the QR: label, lab test, batch'],['batch-doc','Open the lab report']]},
+'keep-them':{grp:'bet',hero:'tracker',n:4,t:'Keep them',s:'A shelf that knows when you’ll run out',
+ why:'73% don’t buy H&S again in 90 days. My health shelf tracks packs for the whole family, a daily check-off and protein log build the habit, and a nudge arrives before the pack runs out.',
+ steps:[['prof','Open Aarav’s shelf: days left on each pack'],['dose','Tick off Aarav’s vitamin D'],['quick','Log 20 g of paneer'],['skip','Skip ahead to Wednesday, 9:00'],['notif','Tap the run-out nudge'],['reorder','Reorder a fresh pack'],['review-open','Leave a review at run-out'],['stars','Rate it'],['review-send','Send with a consented tag'],['add-profile','Add a family member'],['profile-save','Save Papa, 45+'],['remind-save','Set his daily dose reminder'],['rx-open','Upload a prescription'],['rx-consent','Give consent'],['rx-photo','Choose a photo'],['rx-add','Add the matched supplement']]}
+};
+
+/* ---------------- state ---------------- */
+let S,timers=[];
+function fresh(){return{stack:[{s:'home',p:{}}],cart:{},sheet:null,ovl:null,flow:S?S.flow:'first-order',hi:0,hints:S?S.hints:true,newm:S?S.newm:false,coh:S?S.coh:'parent',popSeen:false,filter:'',q:'',order:null,report:{},cmp:['wheyA',null],cmpDone:false,notified:{},seg:'shop',prof:'all',doses:{d:false,p:false,m:false},prot:62,shelfD3:6,reordered:false,reviewed:false,rev:{st:0,tag:'parent',ok:false},profiles:[{id:'priya',n:'Priya',c:'#FACE63'},{id:'aarav',n:'Aarav',c:'#D3DABB'}],papa:false,rx:{ok:false,stage:0},rxAdded:false,order:null}}
+S=fresh();
+const top=()=>S.stack[S.stack.length-1];
+const cartCount=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const cartTotal=()=>Object.entries(S.cart).reduce((a,[k,v])=>a+P[k].pr*v,0);
+const hsIn=c=>Object.keys(c||S.cart).filter(k=>P[k].hs);
+
+/* ---------------- shared bits ---------------- */
+const hb=k=>`<span class="hzb">${ic('star')}${HERO[k].n}</span>`;
+const nw=(label)=>`<span class="nwl">${label||'New'}</span>`;
+function addCtl(id,h,big){
+ const q=S.cart[id]||0;
+ if(P[id].oos) return S.notified[id]?`<span class="chk">${ic('bell')} We’ll tell you</span>`:`<button class="addb" data-a="notify" data-v="${id}" ${h?`data-h="${h}"`:''}>Notify me</button>`;
+ if(!q) return big?`<button class="cta" style="flex:1.2" data-a="add" data-v="${id}" ${h?`data-h="${h}"`:''}>Add to cart</button>`:`<button class="addb" data-a="add" data-v="${id}" ${h?`data-h="${h}"`:''} aria-label="Add ${P[id].n}">ADD</button>`;
+ return `<span class="step ${big?'big':''}" ${big?'style="flex:1.2;justify-content:space-between"':''}><button data-a="dec" data-v="${id}" aria-label="Remove one">−</button><span>${q}</span><button data-a="add" data-v="${id}" aria-label="Add one">+</button></span>`;
+}
+const freshB=id=>P[id].hs&&!P[id].oos?`<span class="fresh nw">${ic('clock')} ${P[id].left} months left</span>`:'';
+function card(id,h,ha){
+ const p=P[id];
+ return `<div class="card"><button data-a="pdp" data-v="${id}" ${ha?`data-h="${ha}"`:''} style="text-align:left;display:flex;flex-direction:column;gap:4px"><span class="im">${pic(id)}</span>${freshB(id)}<span class="nm">${p.n}</span><span class="sz">${p.sz}</span>${p.serve&&p.hs?`<span class="pps">${perTxt(id)}</span>`:''}</button><div class="pr"><span>${rs(p.pr)}</span>${addCtl(id,h)}</div></div>`;
+}
+function navBar(cur){
+ const t=[['home','Home','home'],['cat','Categories','grid'],['store','Health','leaf'],['acct','Account','user']];
+ return `<nav class="nav" aria-label="App">${t.map(([k,l,i])=>`<button data-a="tab" data-v="${k}" aria-current="${cur===k}" ${k==='home'?'data-h="tab-home"':''}>${ic(i)}${l}${k==='store'?'<span class="newtag">New</span>':''}</button>`).join('')}</nav>`;
+}
+function cartBar(){
+ const n=cartCount(); if(!n) return '';
+ return `<button class="cbar" data-a="go" data-v="cart" data-h="cartbar"><span>${ic('bag')}<span><b>${n} item${n>1?'s':''}</b><small>${rs(cartTotal())}</small></span></span><span>View cart ${ic('chev').replace('<svg','<svg width="18" height="18"')}</span></button>`;
+}
+const bar=(t,extra)=>`<div class="bar"><button class="ib" data-a="back" aria-label="Back" data-h="${t==='Your cart'?'cart-back':''}">${ic('back')}</button><h2>${t}</h2>${extra||''}</div>`;
+
+
+const STORIES=[
+ {t:'Is the protein on the label really inside?',k:'Protein · 1 of 4',body:`<div class="sbig">25<small>of 36</small></div><p>protein powders sold in India had <b>less protein than their label said</b>, in a 2024 lab study.</p>`,src:'Philips et al., Medicine, Apr 2024'},
+ {t:'The four tests a protein should pass',k:'Protein · 2 of 4',body:`<ul class="tests">${[['flask','Protein content','Real grams per scoop, checked against the label'],['scale','Amino spiking','No added amino acids inflating the protein number'],['shield','Heavy metals','Lead, arsenic and cadmium within FSSAI limits'],['leaf','Mould toxins and pesticides','Aflatoxins and residues within limits']].map(([i,a,b])=>`<li><i>${ic(i)}</i><span><b>${a}</b>${b}</span></li>`).join('')}</ul>`,src:'What FirstClub asks a lab to check for every batch'},
+ {t:'What lab tests found on shelves',k:'Protein · 3 of 4',body:`<div class="sgrid"><div><b>5</b><span>of 36 had aflatoxins, a mould toxin</span></div><div><b>3</b><span>of 36 had pesticide residues</span></div><div><b>27</b><span>of 36 had traces of lead</span></div><div><b>₹</b><span>Compare price per gram of real protein, not price per tub</span></div></div>`,src:'Philips et al., Medicine, Apr 2024, 36 products'},
+ {t:'How FirstClub checks every pack',k:'Protein · 4 of 4',body:`<ul class="tests">${[['box','Bought from the brand','Never from resellers'],['flask','Batch lab-tested','Report for your exact batch'],['doc','QR in every box','Scan it to see the label and lab test']].map(([i,a,b])=>`<li><i>${ic(i)}</i><span><b>${a}</b>${b}</span></li>`).join('')}</ul>`,src:'Per-batch lab testing is a proposal in this case study',cta:1}
+];
+const strip=(where)=>`<div class="kwi hz">${hb('learn')}<div class="kwh"><b>Know what’s inside</b><small>60-second stories</small></div><div class="kws">${[['Protein','Is it really inside?','#1E3B2C','tub'],['Vitamins','What the label must show','#DC8B49','bottle'],['Kids','Drops and gummies','#c0703a','dropper'],['Probiotics','Why freshness matters','#5f7f62','bottle']].map(([a,b,c,k],i)=>`<button class="kwc" data-a="${i?'toast':'story'}" data-v="${i?a+' stories come next. Protein is built in this prototype':'0'}" ${i?'':'data-h="story-open"'}><span class="ring" style="background:${c}">${art(k,'#FACE63','')}<i>${ic('skip')}</i></span><b>${a}</b><small>${b}</small></button>`).join('')}</div></div>`;
+/* ---------------- screens ---------------- */
+const V={};
+V.home=()=>{
+ const c=COH[S.coh];
+ return `<div class="top"><div class="deliv"><div><b>${ic('clock').replace('<svg','<svg width="20" height="20"')} 30 min</b><small>Home · HSR Layout, Bengaluru</small></div><span class="av">P</span></div>
+ <button class="sbox" data-a="go" data-v="search" data-h="search-bar">${ic('search')}Search “vitamin d”, “paneer”, “bread”</button></div>
+ <div class="scr">
+ <div class="hero"><div><h3>Groceries you don’t have to second guess</h3><p>Only trusted, tasted and tested.</p></div><svg width="70" height="70" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FACE63"/><path d="M30 52l13 13 28-30" stroke="#1E3B2C" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <button class="tile nw nwh" data-a="pdp" data-v="${c.tp}" data-h="tile">${nw('New · by cohort')}<div><small>${c.tk}</small><h4>${c.tt}</h4><span class="go">Shop now</span></div><span class="im">${pic(c.tp)}</span></button>
+ <div class="sec"><h3>Shop by category</h3></div>
+ <div class="cats">${[['fv','Fruits & Vegetables'],['de','Dairy & Eggs'],['bb','Breads & Bakery'],['st','Staples'],['kf','Kids Food & Nutrition'],['hs','Health Supplements'],['sn','Snacks & Beverages'],['eg','Breakfast']].map(([k,l])=>`<button class="cat" data-a="${k==='hs'?'tab':'toast'}" data-v="${k==='hs'?'store':'Only the health aisle is built in this prototype'}"><span class="ci">${art(...CAT[k])}</span>${l}${k==='hs'?'<span class="newtag">New</span>':''}</button>`).join('')}</div>
+ <div class="sec"><h3>Your weekly order</h3><small>Bought 9 times</small></div>
+ <div class="row">${['milk','eggs','bread','banana'].map(id=>card(id,id==='milk'?'add-milk':'')).join('')}</div>
+ <div class="sec nwh"><h3>Health &amp; supplements</h3><button class="lnk" data-a="tab" data-v="store">See all</button></div>
+ <div class="row">${['d3','wheyA','probiotic','b12'].map(id=>card(id)).join('')}</div>
+ </div>${cartBar()}${navBar('home')}`;
+};
+const SUG=['vitamin d','probiotic','whey protein','vitamin b12','multivitamin for kids','iron for kids','protein powder','pediasure'];
+function suggList(q){
+ q=(q||'').trim().toLowerCase();
+ const list=q?SUG.filter(s=>s.includes(q)||q.split(' ').every(w=>s.includes(w))):SUG.slice(0,6);
+ let pinned='';
+ if(!q||'vitamin d'.startsWith(q)||q.startsWith('vit')) pinned=`<button class="pin nw nwh" data-a="pdp" data-v="d3">${nw('New · pinned')}<span class="im">${pic('d3')}</span><span><b style="font-size:13.5px">Vitamin D3 drops, kids</b><br><span class="chk">${ic('check').replace('<svg','<svg width="12" height="12"')} Checked by FirstClub</span> <span class="fresh">${P.d3.left} months left</span></span><b>${rs(P.d3.pr)}</b></button>`;
+ const rows=list.map(s=>`<button class="sugg" data-a="q" data-v="${s}" data-h="${s==='probiotic'?'sugg-probiotic':s==='vitamin d'?'sugg-vitd':''}">${ic('search')}<span>${q&&s.startsWith(q)?`<b>${s.slice(0,q.length)}</b>${s.slice(q.length)}`:s}</span></button>`).join('');
+ return `${pinned}<p class="lbl">${q?'Suggestions':'Popular in health'}</p>${rows||`<p class="empty-s">No matches. Try “vitamin”.</p>`}`;
+}
+V.search=()=>`<div class="bar" style="padding-bottom:12px"><button class="ib" data-a="back" aria-label="Back">${ic('back')}</button><label class="sbox" style="margin:0;flex:1">${ic('search')}<input id="sq" type="search" placeholder="Search FirstClub" autocomplete="off" value="${S.q}" aria-label="Search"></label></div><div class="scr" id="sl">${suggList(S.q)}</div>`;
+const RES={
+ 'vitamin d':['d3','d3a','multi','iron','b12'],
+ 'probiotic':['probiotic','multi'],
+ 'whey protein':['wheyA','wheyB','wheyC'],'protein powder':['wheyA','wheyB','wheyC'],
+ 'vitamin b12':['b12','d3a'],'multivitamin for kids':['multi','d3'],'iron for kids':['iron','multi'],'pediasure':['multi','d3']
+};
+V.results=(p)=>{
+ const q=p.q;let ids=RES[q]||['d3','b12','probiotic'];
+ const f=S.filter;
+ const fl=[['kids','Kids'],['adults','Adults'],['45','45+']];
+ if(f) ids=ids.filter(id=>P[id].tag.includes(f));
+ return `${bar('“'+q+'”',`<button class="ib" data-a="go" data-v="search" aria-label="Search">${ic('search')}</button>`)}
+ <div class="chips nwh" style="padding-top:10px">${fl.map(([k,l])=>`<button class="chip nw" aria-pressed="${f===k}" data-a="filter" data-v="${k}" ${k==='kids'?'data-h="chip-kids"':''}>${l}</button>`).join('')}<button class="chip" data-a="toast" data-v="Sorting isn’t part of this prototype">Sort</button></div>
+ <div class="note nw">${ic('shield')}<span><b>Only stock with 6+ months left is listed.</b> Every result shows how long it stays fresh.</span></div>
+ <div class="scr">${ids.map(id=>{const x=P[id];return `<div class="lrow ${x.oos?'oos':''}"><button class="im" data-a="${x.oos?'toast':'pdp'}" data-v="${x.oos?'Back in stock soon':id}" aria-label="${x.n}">${pic(id)}</button><div><button data-a="${x.oos?'toast':'pdp'}" data-v="${x.oos?'Back in stock soon':id}" class="nm" style="text-align:left" ${id==='probiotic'?'data-h="res-probiotic"':''}>${x.n}</button><div class="sz" style="font-size:12px;color:var(--mut)">${x.b} · ${x.sz}</div><div class="meta">${x.oos?'<span class="chk" style="background:#eadfcb;color:#6f5a30">Out of stock</span>':`<span class="chk">${ic('check').replace('<svg','<svg width="12" height="12"')} Checked by FirstClub</span>${freshB(id)}`}</div><div style="display:flex;justify-content:space-between;align-items:center"><span><b>${rs(x.pr)}</b> ${x.serve?`<span class="pps">· ${perTxt(id)}</span>`:''}</span>${addCtl(id,x.oos?'notify':'')}</div></div></div>`}).join('')||'<p class="empty-s">Nothing here for this filter yet.</p>'}</div>${cartBar()}`;
+};
+V.pdp=(p)=>{
+ const id=p.id,x=P[id];
+ if(!x.hs) return `<div class="bar" style="border:0"><button class="ib" data-a="back" aria-label="Back">${ic('back')}</button><h2></h2><button class="ib" data-a="go" data-v="cart" aria-label="Cart" data-h="cartbar">${ic('bag')}</button></div><div class="scr"><div class="pimg">${pic(id)}</div><div class="ph"><div class="sz" style="font-weight:700;color:var(--g2)">${x.b}</div><h1>${x.n}</h1><div class="sz">${x.sz}</div><div class="prc"><b>${rs(x.pr)}</b></div></div></div><div class="buy"><div class="p"><b>${rs(x.pr)}</b><small>incl. taxes</small></div>${addCtl(id,'',true)}</div>`;const pct=Math.round(x.left/x.life*100);
+ const kids=x.tag.includes('kids');
+ const revs=kids?[['“Aarav takes it without a fuss. Arrived sealed with a long expiry.”','Verified buyer · mother of two','#FACE63','S'],['“Dropper is easy to use. Pack was dated 13 months out.”','Verified buyer · parent of a 4-year-old','#D3DABB','R']]:x.tag.includes('fit')?[['“Mixes clean in milk. Seal was intact, expiry over a year away.”','Verified buyer · runs 5k twice a week','#D3DABB','K'],['“Good to see the price per scoop up front.”','Verified buyer · 3rd order','#FACE63','A']]:[['“Arrived sealed, expiry printed clearly on the pack.”','Verified buyer · 45+','#D3DABB','M'],['“Reminder came before I ran out. Reordered in one tap.”','Verified buyer · repeat buyer','#FACE63','V']];
+ return `<div class="bar" style="border:0"><button class="ib" data-a="back" aria-label="Back">${ic('back')}</button><h2></h2><button class="ib" data-a="go" data-v="search" aria-label="Search">${ic('search')}</button><button class="ib" data-a="go" data-v="cart" aria-label="Cart" data-h="cartbar">${ic('bag')}</button></div>
+ <div class="scr">
+ <div class="pimg">${art(x.k[0],x.k[1],x.k[2])}<span class="fresh nw">${ic('clock')} ${x.left} months left</span></div>
+ <div class="ph"><div class="sz" style="font-weight:700;color:var(--g2)">${x.b}</div><h1>${x.n}</h1><div class="sz">${x.sz}</div>
+ <div class="prc"><b>${rs(x.pr)}</b><span class="pps nw" style="padding:2px 6px;border-radius:6px">${perTxt(id)}</span></div></div>
+ <button class="box frbox hz" data-a="sheet" data-v="guar" data-h="fresh-box">${hb('fresh')}<h4>${ic('cal').replace('<svg','<svg width="18" height="18"')} Fresh till ${x.exp}</h4><div class="lifebar"><i style="width:${pct}%"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>${x.left} of ${x.life} months of label life left</span><span>Batch ${x.batch}</span></div><span class="hzl">How we keep it fresh ›</span></button>
+ <div class="box">${''}<h4>How we checked it</h4><div class="tchips">
+  <button class="tchip" data-a="sheet" data-v="trust" data-p="src">${ic('box')} Sourced from the brand</button>
+  <button class="tchip" data-a="sheet" data-v="trust" data-p="lab" data-h="trust-chip">${ic('flask')} Batch lab-tested</button>
+  <button class="tchip" data-a="sheet" data-v="trust" data-p="seal">${ic('lock')} Sealed by FirstClub</button></div>
+  <button class="proofenv hz" data-a="sheet" data-v="letter" data-h="proof-env">${hb('envelope')}<svg viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="4" width="60" height="38" rx="6" fill="#1E3B2C"/><path d="M2 8l30 19 30-19" fill="none" stroke="#14291e" stroke-width="3"/><circle cx="32" cy="26" r="7" fill="#FACE63"/><path d="M29 26l2.4 2.4 4-4" stroke="#1E3B2C" stroke-width="1.8" fill="none"/></svg><span><b>Proof in your box</b><small>A letter with a QR comes with your order. Scan it to see the label, lab test and batch number.</small></span>${ic('chev').replace('<svg','<svg width="18" height="18"')}</button></div>
+ <div class="box nw nwh">${nw()}<div class="rate"><span class="big">${x.rate}</span><div><div class="stars">★★★★★</div><div class="src">${x.rc.toLocaleString('en-IN')} ratings on Google · source shown as published</div></div></div>
+ ${revs.map(r=>`<div class="rev"><p>${r[0]}</p><div class="who"><span class="fa" style="background:${r[2]}">${r[3]}</span><span class="vb">${ic('check').replace('<svg','<svg width="12" height="12"')}</span>${r[1]}</div></div>`).join('')}
+ <p class="fine">Sample reviews for the prototype. Tags come from consented, verified FirstClub buyers.</p></div>
+ ${x.tag.includes('fit')?`<button class="box nw" style="width:calc(100% - 32px);text-align:left;display:flex;align-items:center;gap:10px" data-a="sheet" data-v="compare" data-p="${id}">${ic('scale').replace('<svg','<svg width="22" height="22"')}<span style="flex:1"><b>Compare with 2 similar</b><br><small style="color:var(--mut)">Protein, sugar, freshness and price per scoop</small></span>${ic('chev').replace('<svg','<svg width="18" height="18"')}</button>`:''}
+ <div class="box"><h4>On the label</h4><dl class="kv"><dt>Brand</dt><dd>${x.b}</dd><dt>Pack</dt><dd>${x.sz}</dd>${x.prot?`<dt>Protein</dt><dd>${x.prot} g a scoop</dd><dt>Sugar</dt><dd>${x.sugar} a scoop</dd>`:''}<dt>Expires</dt><dd>${x.exp}</dd><dt>Batch</dt><dd>${x.batch}</dd></dl><p class="fine">Label facts only. Ask your doctor what’s right for you.</p></div>
+ </div>
+ <div class="buy"><div class="p"><b>${rs(x.pr)}</b><small>${perTxt(id)} · incl. taxes</small></div>${addCtl(id,'add-'+(id==='probiotic'?'probiotic':id==='d3'?'d3':'x'),true)}</div>`;
+};
+V.cart=()=>{
+ const ids=Object.keys(S.cart).filter(k=>S.cart[k]);
+ if(!ids.length) return `${bar('Your cart')}<div class="scr"><div class="empty-s"><h3 style="font:600 20px var(--serif);color:var(--ink)">Your cart is empty</h3><p style="margin-top:6px">Add something from Home or search.</p></div></div>`;
+ const hs=hsIn(),tot=cartTotal();
+ const showGw=S.cart.milk&&!S.cart.paneer&&!S.cart.wheyA&&!S.cart.wheyB&&!S.cart.wheyC&&!CMPF();
+ const prot=ids.find(k=>P[k].tag&&P[k].tag.includes('fit'));
+ let cmp='';
+ if(prot&&CMPF()&&!S.cmpHidden){
+  const a=S.cmp[0],b=S.cmp[1];
+  const slot=(id,i)=>id?`<div class="slot"><span class="im">${pic(id)}</span><span><span class="ab">${i?'B':'A'}${S.cart[id]?' · in cart':''}</span>${P[id].b}<br><span class="pps">${perTxt(id)}</span></span><button class="sx" data-a="cmpx" data-v="${i}" aria-label="Remove ${P[id].b} from compare" ${i===0?'data-h="cmp-x"':''}>${ic('x')}</button></div>`:`<button class="slot empty" data-a="sheet" data-v="picker" data-p="${i}" data-h="cmp-plus"><span style="font-size:22px;line-height:1">+</span>Add to compare</button>`;
+  cmp=`<div class="cmp hz" style="position:relative">${hb('compare')}<button class="kwx" data-a="cmphide" data-h="cmp-hide" aria-label="Close compare">${ic('x')}</button><h4>Compare before you pay</h4><small style="color:var(--mut);font-size:12px">Label facts side by side. Tap + to add, × to remove.</small><div class="slots">${slot(a,0)}${slot(b,1)}</div><button class="cta wide light" style="min-height:44px" data-a="sheet" data-v="compare" data-p="${a}" ${a&&b?'data-h="cmp-go"':'disabled'}>${S.cmpDone?'Compare again':'Compare'}</button></div>`;
+ }
+ return `${bar('Your cart')}<div class="scr">
+ <div class="addr">${ic('pin')}<span><b>Delivery in 30 min</b> · Home, HSR Layout</span></div>
+ <div class="box" style="padding:4px 14px">${ids.map(id=>{const x=P[id];return `<div class="item"><span class="im">${pic(id)}</span><div><div class="nm">${x.n}</div><div class="sz">${x.sz}</div>${x.hs?`<span class="fresh nw" style="margin-top:4px">${ic('cal')} Expires ${x.exp}</span>`:''}</div><div class="rt">${addCtl(id)}<span>${rs(x.pr*S.cart[id])}</span></div></div>`}).join('')}</div>
+ ${showGw?`<div class="gw nw nwh">${nw()}<h4>Goes with your protein milk</h4><small>Customers who buy high-protein milk often add this</small><div class="gwi"><span class="im">${pic('wheyA')}</span><div><b style="font-size:13px">${P.wheyA.n}</b><br><span class="pps">${P.wheyA.sz} · ${perTxt('wheyA')}</span><br><span class="fresh">${P.wheyA.left} months left</span> <b style="font-size:13px">${rs(P.wheyA.pr)}</b></div><div>${addCtl('wheyA','goes-add')}</div></div></div>`:''}
+ ${cmp}
+ ${S.cart.paneer?`<div class="kwcart hz">${hb('learn')}<button class="kwopen" data-a="story" data-v="0" data-ctx="cart" data-h="cart-story"><span class="ring" style="background:#1E3B2C">${art('tub','#FACE63','')}<i>${ic('skip')}</i></span><span><b>Is the protein on the label really inside?</b><small>60-second story · the 4 tests a protein should pass</small></span></button></div>`:''}
+ ${hs.length?`<button class="guar nw nwh" data-a="sheet" data-v="guar" data-h="guar">${nw()}<span class="gi">${ic('shield')}</span><span><b>Checked fresh for you</b><p>Every health pack here has 6+ months left and arrives in a sealed pouch. <u>How we check</u></p></span></button>`:''}
+ <div class="bill"><div><span>Item total</span><span>${rs(tot)}</span></div><div><span>Delivery</span><span>${tot>=400?'<b style="color:var(--g2)">Free</b>':`Add ${rs(400-tot)} for free delivery`}</span></div><div class="tot"><span>To pay</span><span>${rs(tot)}</span></div></div>
+ ${hs.length?`<p class="fine" style="padding:0 16px">Health items arrive in a sealed FirstClub pouch.</p>`:''}
+ </div>
+ <div class="paybar"><div class="pm">Pay using<b>UPI · Primary</b></div><button class="cta" data-a="sheet" data-v="pay" data-h="pay">Pay ${rs(tot)}</button></div>`;
+};
+V.track=()=>{
+ const o=S.order,st=o.st;
+ const labels=['Placed','Packed','On the way','Delivered'];
+ const hs=hsIn(o.items);
+ const first=hs[0];
+ return `<div class="bar"><button class="ib" data-a="tab" data-v="home" aria-label="Close">${ic('x')}</button><h2>Order #FC48213</h2></div><div class="scr">
+ <div class="trk"><h3>${st<3?(st<2?'Packing your order':'Arriving in '+Math.max(4,24-o.m)+' min'):'Delivered in 24 min'}</h3><p>${st<3?'Fresh items are picked last.':'Hope everything is just right.'}</p>
+ <div class="prog">${labels.map((l,i)=>`<div class="${i<=st?'on':''}"><i></i>${l}</div>`).join('')}</div>
+ <div class="rider"><span class="av">R</span><span><b>Ravi</b> is your delivery partner<br><small style="color:var(--sage)">Sample name</small></span></div></div>
+ ${hs.length&&st<3?`<div class="env nw nwh" style="cursor:default">${nw()}${art('pouch')}<span><b>Your first health order</b><p>Comes in a sealed FirstClub pouch, with a letter and QR inside.</p></span></div>`:''}
+ ${st===3&&hs.length?(ENVF()?
+  `<button class="env hz" data-a="ovl" data-v="envelope" data-h="envelope">${hb('envelope')}<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="4" y="8" width="112" height="68" rx="8" fill="#1E3B2C"/><path d="M4 14l56 34 56-34" fill="none" stroke="#14291e" stroke-width="4"/><circle cx="60" cy="46" r="11" fill="#FACE63"/><path d="M55 46l4 4 7-7" stroke="#1E3B2C" stroke-width="2.6" fill="none"/></svg><span><b>Open the envelope in your box</b><p>A letter with a QR: scan it for the label, lab test and batch number.</p></span></button>`
+  :(o.seal?o.seal==='ok'?`<div class="okbig">${ic('check')}<span><b>Thanks for checking</b><small>Seal intact. Enjoy your order.</small></span></div>`:`<div class="okbig" style="background:var(--g)">${ic('shield')}<span><b>${o.fixT}</b><small>${o.fixS}</small></span></div>`:
+  `<div class="seal hz">${hb('fresh')}<div class="pouch">${art('pouch')}</div><h4>Is the seal on your health pouch intact?</h4><p>We seal every health order. One tap tells us it reached you as packed.</p><div class="two"><button class="cta light" data-a="seal" data-v="ok" data-h="seal-ok">Yes, all good</button><button class="cta" data-a="sheet" data-v="report" data-h="report">Report a problem</button></div></div>`)):''}
+ <div class="box"><h4>Items</h4>${Object.entries(o.items).map(([id,q])=>`<div class="item" style="grid-template-columns:44px 1fr auto"><span class="im" style="width:44px;height:44px">${pic(id)}</span><div><div class="nm">${P[id].n}</div>${P[id].hs?`<span class="fresh">Expires ${P[id].exp}</span>`:''}</div><b>×${q}</b></div>`).join('')}</div>
+ </div>`;
+};
+V.batch=()=>{
+ const id=(S.order&&hsIn(S.order.items)[0])||'d3',x=P[id];
+ return `${bar('Batch '+x.batch)}<div class="scr">
+ <div class="okbig hz">${hb('envelope')}${ic('shield')}<span><b>Genuine, sourced from ${x.b}</b><small>${x.n} · scanned just now</small></span></div>
+ <div class="box"><h4>Where it came from</h4><ul class="tl">
+ <li><span class="dot">${ic('box')}</span><span><b>Made by ${x.b}</b><small>Batch ${x.batch} · Oct 2026</small></span></li>
+ <li><span class="dot">${ic('truck')}</span><span><b>Bought from the brand, not a reseller</b><small>Received at FirstClub, Bengaluru · Nov 2026</small></span></li>
+ <li><span class="dot">${ic('flask')}</span><span><b>Lab-tested by an independent lab</b><small>Contents match the label · Nov 2026</small><button class="doc" data-a="sheet" data-v="labdoc" data-p="${id}" data-h="batch-doc">${ic('doc')}<span>Lab report, batch ${x.batch}<br><small style="font-weight:500;color:var(--mut)">PDF · 2 pages</small></span></button></span></li>
+ <li><span class="dot">${ic('lock')}</span><span><b>Sealed in your health pouch</b><small>Delivered today</small></span></li></ul></div>
+ <div class="box"><h4>The label</h4><div class="lbl2"><div class="lim">${pic(id)}</div><dl class="kv"><dt>Product</dt><dd>${x.n}</dd><dt>Brand</dt><dd>${x.b}</dd><dt>Pack</dt><dd>${x.sz}</dd>${x.prot?`<dt>Protein</dt><dd>${x.prot} g a scoop</dd><dt>Sugar</dt><dd>${x.sugar} a scoop</dd>`:''}<dt>Batch</dt><dd>${x.batch}</dd><dt>Made</dt><dd>Oct 2026</dd><dt>Expires</dt><dd>${x.exp}</dd></dl></div><button class="doc" data-a="toast" data-v="Full label photo opens here">${ic('doc')}<span>Photo of the full label<br><small style="font-weight:500;color:var(--mut)">Front and back of pack</small></span></button></div>
+ <div class="box"><h4>This pack</h4><dl class="kv"><dt>Expires</dt><dd>${x.exp} · ${x.left} months left</dd><dt>Batch</dt><dd>${x.batch}</dd><dt>Store</dt><dd>Cool, dry place</dd></dl></div>
+ <p class="fine" style="padding:0 16px">Batch, dates and lab details are sample data. Per-batch lab testing is a proposal in this case study.</p>
+ </div>`;
+};
+V.store=()=>{
+ const seg=S.seg;
+ return `<div class="top" style="padding-bottom:6px"><div class="sh-h">Health &amp; supplements</div><div class="sh-s">Checked like everything else on FirstClub</div>
+ <div class="seg nw" role="group"><button aria-pressed="${seg==='shop'}" data-a="seg" data-v="shop">Shop</button><button aria-pressed="${seg==='shelf'}" data-a="seg" data-v="shelf">Health tracker</button></div></div>
+ ${seg==='shop'?storeShop():shelf()}${seg==='shop'?cartBar():''}${navBar('store')}`;
+};
+function storeShop(){
+ const c=COH[S.coh];
+ const f=S.sfil||'all';
+ const groups=[['all','All'],['kids','For kids'],['45','45+'],['fit','Protein'],['adults','Adults']];
+ const ids=Object.keys(P).filter(k=>P[k].hs&&(f==='all'||P[k].tag.includes(f)));
+ return `<div class="scr"><div class="chips" style="padding-top:8px">${groups.map(([k,l])=>`<button class="chip" aria-pressed="${f===k}" data-a="sfil" data-v="${k}">${l}</button>`).join('')}</div>
+ ${strip('store')}
+ <div class="promise nw">${[['cal','6+ months left on every pack'],['box','Sourced from the brand'],['lock','Sealed health pouch']].map(([i,t])=>`<div>${ic(i)}${t}</div>`).join('')}</div>
+ <div class="sec"><h3>${c.k}</h3></div><div class="row">${c.items.map(id=>card(id)).join('')}</div>
+ <div class="sec"><h3>${f==='all'?'Everything in health':groups.find(g=>g[0]===f)[1]}</h3><small>${ids.length} products</small></div>
+ <div class="grid2">${ids.map(id=>card(id)).join('')}</div></div>`;
+}
+function shelf(){
+ const pr=S.prof;
+ const items=[{id:'d3',who:'aarav',days:S.shelfD3,of:30},{id:'multi',who:'aarav',days:24,of:30},{id:'probiotic',who:'priya',days:18,of:30},{id:'wheyA',who:'priya',days:11,of:30}];
+ if(S.papa) items.push({id:'b12',who:'papa',days:52,of:60,rem:'8:00 am'});
+ const vis=items.filter(i=>pr==='all'||i.who===pr);
+ const name=w=>({aarav:'Aarav',priya:'Priya',papa:'Papa'}[w]);
+ const prot=S.prot,goal=90;
+ const doses=[['d','Vitamin D3 drops','Aarav · 1 drop after breakfast'],['m',"Kids' multivitamin",'Aarav · 1 gummy'],['p','Gut probiotic','Priya · 1 capsule']];
+ if(S.papa) doses.push(['b','Vitamin B12','Papa · 8:00 am · reminder on']);
+ return `<div class="scr">
+ <div class="profs nw" role="group" aria-label="Family">${[{id:'all',n:'Everyone',c:'#F2E7D3'}].concat(S.profiles).map(p=>`<button class="prof" aria-pressed="${pr===p.id}" data-a="prof" data-v="${p.id}" ${p.id==='aarav'?'data-h="prof"':''}><span class="pa" style="background:${p.c}">${p.id==='all'?ic('users').replace('<svg','<svg width="22" height="22"'):p.n[0]}</span>${p.n}</button>`).join('')}<button class="prof" data-a="sheet" data-v="profile" data-h="add-profile"><span class="pa add">+</span>Add</button></div>
+ ${S.reordered&&!S.reviewed?`<div class="revc nw">${'<div><b>Aarav’s last pack is nearly done</b><p>How did it go? Your review helps other parents.</p></div>'}<button class="cta" style="min-height:42px;background:var(--g)" data-a="sheet" data-v="review" data-h="review-open">Review</button></div>`:''}
+ <div class="box" style="padding:4px 14px"><div class="sec" style="padding:12px 0 2px"><h3 style="font-size:16px">Family shelf</h3><small>${vis.length} packs</small></div>
+ ${vis.map(i=>{const low=i.days<=7;return `<div class="shi"><span class="im">${pic(i.id)}</span><div><div class="nm">${P[i.id].n}</div><div class="for">For ${name(i.who)}</div><div class="dl ${low?'low':''}"><i style="width:${Math.min(100,i.days/i.of*100)}%"></i></div><div class="dlt ${low?'low':''}">${i.days} days left${i.id==='d3'&&S.reordered?' · fresh pack on the way':''}</div>${i.rem?`<span class="rem">${ic('bell')} Daily at ${i.rem}</span>`:''}</div>${low&&!(i.id==='d3'&&S.reordered)?`<button class="rbtn" data-a="sheet" data-v="reorder">Reorder</button>`:`<button class="rbtn ghost" data-a="sheet" data-v="reorder" data-p="${i.id}">Refill</button>`}</div>`}).join('')||'<p class="empty-s" style="padding:20px">Nothing on this shelf yet.</p>'}</div>
+ <div class="box hz">${hb('tracker')}<h4>Today</h4>
+ ${doses.map(([k,n,s])=>`<button class="dose ${S.doses[k]?'on':''}" data-a="dose" data-v="${k}" ${k==='d'?'data-h="dose"':''} aria-pressed="${!!S.doses[k]}"><span class="cb">${ic('check')}</span><span><span class="dn" style="font-weight:700">${n}</span><br><small>${s}</small></span>${S.doses[k]?'<small style="color:var(--g2);font-weight:800">Done</small>':''}</button>`).join('')}
+ <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:baseline"><b>Priya’s protein</b><span><b style="font-size:17px">${prot}</b> of ${goal} g</span></div>
+ <div class="pbar"><i style="width:${Math.min(100,prot/goal*100)}%"></i></div>
+ <small style="color:var(--mut)">${prot>=goal?'Goal reached today.':`${goal-prot} g to go. Log what you ate:`}</small>
+ <div class="qa"><button class="chip" data-a="protein" data-v="20" data-h="quick">+ Paneer, 100 g · 20 g</button><button class="chip" data-a="protein" data-v="6">+ Egg · 6 g</button><button class="chip" data-a="protein" data-v="24">+ Whey, 1 scoop · 24 g</button></div>
+ <p class="fine">Protein amounts are from pack labels. You set the goal.</p></div>
+ <button class="rxc nw nwh" data-a="sheet" data-v="rx" data-h="rx-open">${nw()}<span class="gi">${ic('doc')}</span><span><b>Upload a prescription</b><p>We’ll find the over-the-counter supplements on it</p></span>${ic('chev').replace('<svg','<svg width="18" height="18"')}</button>
+ ${!S.reordered?`<button class="proto" data-a="skip" data-h="skip">${ic('skip')} Prototype: skip to Wednesday, 9:00</button>`:''}
+ </div>`;
+}
+
+/* ---------------- sheets ---------------- */
+const SH={};
+const head=(t,h)=>`<div class="grab"></div><div class="ph2"><h3>${t}</h3><button class="ib" data-a="close" aria-label="Close" ${h?`data-h="${h}"`:''}>${ic('x')}</button></div>`;
+SH.trust=(p)=>{
+ const pid=(top().s==='pdp'&&top().p.id)||'d3',PX=P[pid];
+ const T={src:['Sourced from the brand','box','We buy straight from the brand or its appointed distributor, never from resellers. Every invoice is matched to the batch on the shelf.'],
+ lab:['Batch lab-tested','flask','An independent lab tests a sample from each batch before it goes on sale, and checks that the contents match the label. Scan the QR on your trust card to see the report for your exact batch.'],
+ seal:['Sealed by FirstClub','lock','Health items travel in a tamper-evident FirstClub pouch. If the seal is broken when it reaches you, report it in one tap.']}[p];
+ return head(T[0])+`<div class="pb"><div class="okbig" style="margin:4px 0 14px">${ic(T[1])}<span><b>${T[0]}</b><small>Batch ${PX.batch} · ${PX.n}</small></span></div><p style="font-size:14px">${T[2]}</p>${p==='lab'?`<button class="doc" style="margin-top:12px" data-a="sheet" data-v="labdoc" data-p="${pid}">${ic('doc')}<span>Lab report, batch ${PX.batch}<br><small style="font-weight:500;color:var(--mut)">PDF · 2 pages · Nov 2026</small></span></button>`:''}<p class="fine">Lab testing per batch is a proposal in this case study. Details are sample data.</p><button class="cta wide" style="margin-top:14px" data-a="close" data-h="trust-ok">Got it</button></div>`;
+};
+SH.checker=()=>{const c=S.chk||{};const L=[['a','Protein per scoop printed on the pack'],['b','Batch number and expiry printed'],['c','FSSAI licence number on the pack'],['d','A lab report you can see for your batch'],['e','Bought from the brand or its distributor']];const n=Object.values(c).filter(Boolean).length;
+ if(S.chkDone) return head('Your tub shows '+n+' of 5')+`<div class="pb"><div class="scorebar"><i style="width:${n*20}%"></i></div><p style="font-size:14px;margin:10px 0">Every protein on FirstClub shows all 5, including a lab report for your exact batch.</p>${L.map(([k,t])=>`<div class="match"><span>${t}</span><span class="chk" style="${c[k]?'':'background:#eadfcb;color:#6f5a30'}">${c[k]?'Your tub':'Not on yours'}</span></div>`).join('')}<button class="cta wide" style="margin-top:14px" data-a="chkshop" data-h="chk-shop">See lab-tested proteins</button><p class="fine">A label checklist, not a verdict on any brand.</p></div>`;
+ return head('Check the tub you use now')+`<div class="pb"><p style="font-size:13px;color:var(--mut);margin-bottom:10px">Pick up the protein you buy today. Tick what its pack or seller shows.</p>${L.map(([k,t])=>`<button class="cbx" aria-pressed="${!!c[k]}" data-a="chk" data-v="${k}" ${k==='a'?'data-h="chk-a"':k==='b'?'data-h="chk-b"':''}><span class="bx">${ic('check')}</span><span style="font-weight:700;font-size:13.5px">${t}</span></button>`).join('')}<button class="cta wide" data-a="chkdone" ${n?'data-h="chk-done"':'disabled'}>See my result</button></div>`};
+SH.letter=()=>{const pid=(top().s==='pdp'&&top().p.id)||'d3';return head('Proof in your box')+`<div class="pb"><div style="background:var(--g);border-radius:20px;padding:12px">${letterCard(P[pid],false)}</div><p style="font-size:13px;margin-top:12px">Every health order is packed with this envelope. The QR opens a page for your exact batch, with the label, the lab report and the batch number.</p><a class="hzl" href="https://claude.ai/artifact/WdTjKyXU2aYxCYLAWW4vkc" target="_blank" rel="noopener">Concept sketch: how the envelope works ↗</a><button class="cta wide" style="margin-top:12px" data-a="close" data-h="proof-ok">Got it</button></div>`};
+SH.labdoc=(p)=>head('Lab report')+`<div class="pb"><div class="box" style="margin:0"><h4>Certificate of analysis</h4><dl class="kv"><dt>Product</dt><dd>${P[p||'d3'].n}</dd><dt>Batch</dt><dd>${P[p||'d3'].batch}</dd><dt>Tested</dt><dd>Nov 2026</dd><dt>Contents</dt><dd>Match the label</dd><dt>Seal</dt><dd>Intact</dd></dl></div><p class="fine">Sample document for the prototype.</p><button class="cta wide" style="margin-top:14px" data-a="close">Done</button></div>`;
+SH.guar=()=>head('How we keep it fresh')+`<div class="pb"><ul class="tl" style="margin-top:6px">
+ <li><span class="dot">${ic('cal')}</span><span><b>6+ months left, or it isn’t listed</b><small>Every pack shows its expiry before you pay.</small></span></li>
+ <li><span class="dot">${ic('lock')}</span><span><b>Sealed pouch at your door</b><small>Check the seal when it arrives.</small></span></li>
+ <li><span class="dot">${ic('box')}</span><span><b>Bought from the brand</b><small>Batch and expiry are on the pack and in your order details.</small></span></li></ul>
+<button class="cta wide" style="margin-top:12px" data-a="close" data-h="guar-ok">Got it</button></div>`;
+SH.pay=()=>{const t=cartTotal();return head('Pay '+rs(t))+`<div class="pb">${[['upi','UPI · Primary','Your default UPI app'],['card','Card','Credit or debit']].map(([k,l,s],i)=>`<button class="opt" aria-pressed="${i===0}" data-a="toast" data-v="UPI is selected for this prototype"><span class="rd"></span><span>${l}<small>${s}</small></span></button>`).join('')}<button class="cta wide" style="margin-top:8px" data-a="pay" data-h="pay-confirm">Pay ${rs(t)}</button><p class="fine" style="text-align:center">Prototype: no real payment is made.</p></div>`};
+SH.report=()=>{
+ const r=S.report;
+ if(r.step===2) return head('We’ll make it right')+`<div class="pb"><p style="font-size:14px;margin-bottom:12px">Sorry about that. Pick what works for you. We’ll collect the pack when we come.</p>
+ <button class="opt" data-a="fix" data-v="replace" data-h="fix"><span class="gi" style="width:36px;height:36px;border-radius:10px;background:var(--sage);display:grid;place-items:center;flex:none">${ic('truck').replace('<svg','<svg width="20" height="20"')}</span><span>Fresh replacement in 30 min<small>A new sealed pack from a fresh batch</small></span></button>
+ <button class="opt" data-a="fix" data-v="refund"><span class="gi" style="width:36px;height:36px;border-radius:10px;background:var(--sage);display:grid;place-items:center;flex:none">${ic('shield').replace('<svg','<svg width="20" height="20"')}</span><span>Full refund of ${rs(P.probiotic.pr)}<small>Back to your UPI once the pack is picked up</small></span></button></div>`;
+ if(r.step===1) return head('Add a photo')+`<div class="pb"><p style="font-size:14px">A quick photo of the seal helps us fix it at the source.</p><div style="display:flex;gap:12px;align-items:center;margin:14px 0">${r.photo?`<div class="photo has">${art('pouch')}</div><span style="font-size:13px;font-weight:700;color:var(--g2)">${ic('check').replace('<svg','<svg width="14" height="14"')} Photo added</span>`:`<button class="photo" data-a="photo" data-h="photo">${ic('cam').replace('<svg','<svg width="26" height="26"')}<br>Add photo</button>`}</div><button class="cta wide" data-a="report2" ${r.photo?'data-h="submit-report"':'disabled'}>Send</button><p class="fine">Prototype: tapping adds a sample photo.</p></div>`;
+ return head('What went wrong?')+`<div class="pb">${[['seal','Seal or pack damaged'],['exp','Expiry is too short'],['var','Wrong flavour or size'],['oth','Something else']].map(([k,l])=>`<button class="opt" data-a="reason" data-v="${k}" ${k==='seal'?'data-h="reason"':''}><span class="rd"></span><span>${l}</span></button>`).join('')}</div>`;
+};
+SH.picker=(p)=>{const slotI=+(p||0),other=S.cmp[1-slotI];return head('Add to compare')+`<div class="pb"><p style="font-size:13px;color:var(--mut);margin-bottom:10px">Proteins on FirstClub${other?', other than '+P[other].b:''}</p>${['wheyA','wheyB','wheyC'].filter(id=>id!==other).map(id=>`<button class="opt" data-a="pick" data-v="${id}" data-p="${slotI}" data-h="pick-${id}"><span style="width:46px;height:46px;border-radius:10px;background:var(--cr2);display:grid;place-items:center;flex:none">${pic(id).replace('<svg','<svg width="38" height="38"')}</span><span>${P[id].b} · ${P[id].n.split(',')[1]||''}<small>${P[id].sz} · ${perTxt(id)}${S.cart[id]?' · in cart':''}</small></span></button>`).join('')}</div>`};
+SH.compare=(p)=>{
+ const a=CMPF()?(S.cmp[0]||'wheyA'):p||'wheyA';
+ const b=CMPF()?(S.cmp[1]||'wheyB'):(a==='wheyB'?'wheyA':'wheyB');
+ const A=P[a],B=P[b];
+ const row=(l,va,vb,win)=>`<tr><th>${l}</th><td class="${win===0?'w':''}">${va}</td><td class="${win===1?'w':''}">${vb}</td></tr>`;
+ const w=(x,y,hi)=>x===y?-1:(hi?(x>y?0:1):(x<y?0:1));
+ return head('Compare whey')+`<div class="pb"><table class="ctab"><tr class="hd"><th></th><td>A · ${A.b}</td><td>B · ${B.b}</td></tr>
+ ${row('Protein a scoop',A.prot+' g',B.prot+' g',w(A.prot,B.prot,1))}
+ ${row('Sugar a scoop',A.sugar,B.sugar,w(parseFloat(A.sugar),parseFloat(B.sugar),0))}
+ ${row('Fresh till',A.exp,B.exp,w(A.left,B.left,1))}
+ ${row('Batch tested','Yes','Yes',-1)}
+ ${row('Price a scoop',rs(per(a)),rs(per(b)),w(per(a),per(b),0))}
+ ${row('Pack',A.sz,B.sz,-1)}</table>
+ <p class="fine">● marks the higher or lower figure from the label. Label facts only, no health claims.</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">${[a,b].map((id,i)=>S.cart[id]?`<span class="cta light" style="background:#eef4e8;border-color:#cfe0c4;color:var(--g2)">${ic('check').replace('<svg','<svg width="16" height="16"')} In cart</span>`:`<button class="cta${i?'':' light'}" data-a="cmpadd" data-v="${id}" data-h="cmp-add">Add ${i?'B':'A'} · ${P[id].b}</button>`).join('')}</div><button class="cta wide light" style="margin-top:8px;min-height:44px;border:0" data-a="close" data-h="close">Back to cart</button></div>`;
+};
+SH.reorder=(p)=>{
+ const id=p||'d3',x=P[id];
+ if(S.rdone) return head('Reordered')+`<div class="pb" style="text-align:center;padding-top:10px"><div class="tick" style="margin:0 auto 12px">${ic('check')}</div><h3 style="font:600 20px var(--serif)">Fresh pack on its way</h3><p style="color:var(--mut);margin-top:4px">Arriving in 30 min. Batch ${x.batch}, expires Mar 2028.</p>${S.auto?`<p class="chk" style="margin-top:10px">${ic('cal').replace('<svg','<svg width="12" height="12"')} Refill every 30 days is on</p>`:''}<button class="cta wide" style="margin-top:16px" data-a="close">Done</button></div>`;
+ return head('Reorder')+`<div class="pb"><div class="item" style="border:0"><span class="im">${pic(id)}</span><div><div class="nm">${x.n}</div><div class="sz">${x.sz}</div><span class="fresh">${ic('clock')} Fresh batch · expires Mar 2028</span></div><b>${rs(x.pr)}</b></div>
+ <button class="tog" data-a="auto" aria-pressed="${!!S.auto}"><span>Refill every 30 days<small>A fresh batch each time. Skip or stop any time.</small></span><span class="sw"></span></button>
+ <div class="addr" style="margin:0 0 12px">${ic('pin')}<span>Home, HSR Layout · UPI · Primary</span></div>
+ <button class="cta wide" data-a="reorder" data-v="${id}" data-h="reorder">Reorder · ${rs(x.pr)} · 30 min</button></div>`;
+};
+SH.review=()=>{
+ const r=S.rev;
+ return head('How was Vitamin D3 drops?')+`<div class="pb"><p style="font-size:13px;color:var(--mut)">Verified buyer · Aarav’s pack, batch ${P.d3.batch}</p>
+ <div class="starrow" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button class="${n<=r.st?'on':''}" data-a="star" data-v="${n}" aria-label="${n} star${n>1?'s':''}" ${n===5?'data-h="stars"':''}>${ic('star')}</button>`).join('')}</div>
+ <div class="chips" style="padding:0;flex-wrap:wrap;margin-bottom:12px">${['Arrived sealed','Long expiry','Easy to give','Will reorder'].map(t=>`<button class="chip" aria-pressed="${!!(r.t&&r.t[t])}" data-a="rtag" data-v="${t}">${t}</button>`).join('')}</div>
+ <p style="font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Show my review as</p>
+ ${[['parent','A parent of a 6-year-old'],['name','Priya S.'],['anon','A verified buyer']].map(([k,l])=>`<button class="opt" aria-pressed="${r.tag===k}" data-a="rwho" data-v="${k}"><span class="rd"></span>${l}</button>`).join('')}
+ <button class="cta wide" style="margin-top:6px" data-a="rsend" ${r.st?'data-h="review-send"':'disabled'}>Send review</button><p class="fine">You choose the tag. We never add health claims to reviews.</p></div>`;
+};
+SH.profile=()=>{
+ const f=S.pf||{rel:'Parent',age:'45+'};
+ if(S.pstage===1) return head('Daily reminder for Papa')+`<div class="pb"><div class="item" style="border:0"><span class="im">${pic('b12')}</span><div><div class="nm">${P.b12.n}</div><div class="sz">${P.b12.sz} · 1 a day</div></div><b>${rs(P.b12.pr)}</b></div>
+ <p style="font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Remind at</p><div class="chips" style="padding:0;margin-bottom:12px">${['8:00 am','1:00 pm','9:00 pm'].map((t,i)=>`<button class="chip" aria-pressed="${(S.rt||'8:00 am')===t}" data-a="rt" data-v="${t}">${t}</button>`).join('')}</div>
+ <button class="tog" aria-pressed="true" data-a="toast" data-v="Refill nudge stays on for this prototype"><span>Refill nudge before it runs out<small>Based on 60 tablets, 1 a day</small></span><span class="sw"></span></button>
+ <button class="cta wide" data-a="remind" data-h="remind-save">Save reminder</button></div>`;
+ return head('Add a family member')+`<div class="pb"><label class="field">Name<input id="pname" value="Papa" autocomplete="off"></label>
+ <p style="font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Relationship</p><div class="chips" style="padding:0;margin-bottom:12px">${['Child','Partner','Parent'].map(t=>`<button class="chip" aria-pressed="${f.rel===t}" data-a="pf" data-v="rel:${t}">${t}</button>`).join('')}</div>
+ <p style="font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Age group</p><div class="chips" style="padding:0;margin-bottom:16px">${['Under 12','18–44','45+'].map(t=>`<button class="chip" aria-pressed="${f.age===t}" data-a="pf" data-v="age:${t}">${t}</button>`).join('')}</div>
+ <button class="cta wide" data-a="psave" data-h="profile-save">Save</button><p class="fine">Used only to group packs and reminders. You can delete a profile any time.</p></div>`;
+};
+SH.rx=()=>{
+ const r=S.rx;
+ if(r.stage===2) return head('What we found')+`<div class="pb"><p style="font-size:13px;color:var(--mut)">From your prescription photo</p>
+ <div class="match"><span><b>Vitamin B12 tablets</b><small>${P.b12.b} · ${P.b12.sz} · ${rs(P.b12.pr)}</small></span>${S.rxAdded?`<span class="chk">${ic('check').replace('<svg','<svg width="12" height="12"')} Added</span>`:`<button class="addb" data-a="rxadd" data-h="rx-add">ADD</button>`}</div>
+ <div class="match"><span><b>Vitamin D3 2000 IU</b><small>${P.d3a.b} · ${P.d3a.sz} · ${rs(P.d3a.pr)}</small></span>${S.cart.d3a?`<span class="chk">Added</span>`:`<button class="addb" data-a="add" data-v="d3a">ADD</button>`}</div>
+ <div class="match no"><span><b>1 prescription medicine</b><small>Not sold on FirstClub. Please buy it from a pharmacy.</small></span></div>
+ <p class="fine">Over-the-counter supplements only. Check doses with your doctor.</p><button class="cta wide" style="margin-top:12px" data-a="close">Done</button></div>`;
+ if(r.stage===1) return head('Reading your prescription')+`<div class="pb" style="text-align:center;padding:30px 16px 40px"><div class="spin" style="margin:0 auto 14px"></div><b>Matching over-the-counter supplements…</b></div>`;
+ return head('Upload a prescription')+`<div class="pb"><p style="font-size:14px;margin-bottom:12px">We read the photo, then show the over-the-counter supplements on it that we stock. Prescription medicines aren’t sold here.</p>
+ <button class="cbx" aria-pressed="${r.ok}" data-a="rxok" data-h="rx-consent"><span class="bx">${ic('check')}</span><span>I agree FirstClub can read this prescription to match products. It’s deleted after 30 days and never shared.</span></button>
+ <button class="cta wide" data-a="rxphoto" ${r.ok?'data-h="rx-photo"':'disabled'}>${ic('cam').replace('<svg','<svg width="18" height="18"')} Choose photo</button><p class="fine">Prototype: a sample prescription is used.</p></div>`;
+};
+
+/* ---------------- overlays ---------------- */
+
+function letterCard(x,withScan){return `<div class="tcard hz">${hb('envelope')}<p style="font-size:11.5px;font-weight:800;color:var(--g2)">A note from FirstClub</p><div class="tt" style="margin-top:4px">Thank you for trusting us with your family’s health</div><p style="font-size:13px;color:var(--mut);margin-top:6px">We bought this pack straight from ${x.b}, had its batch tested, and sealed it for you. Scan the code to check it yourself.</p><div class="qr">${qr()}<div style="font-size:12.5px"><b style="font-size:14px">Scan to see</b><ul class="sees"><li>${ic('doc')} The full product label</li><li>${ic('flask')} Lab test report</li><li>${ic('box')} Batch ${x.batch} and where it came from</li><li>${ic('cal')} Expires ${x.exp}</li></ul></div></div>${withScan?`<button class="cta wide" data-a="scan" data-h="scan">${ic('cam').replace('<svg','<svg width="18" height="18"')} Scan QR</button>`:''}<p class="fine" style="text-align:center">Printed letter in a sealed envelope, packed with your health order.</p></div>`;}
+const OV={};
+OV.popup=()=>{const c=COH[S.coh];return `<div class="modal" role="dialog" aria-label="New on FirstClub"><div class="mcard nw"><div class="mtop">${c.items.map(id=>`<span class="pk">${pic(id)}</span>`).join('')}</div><div class="mbody"><small>New on FirstClub · ${c.k.toLowerCase()}</small><h3>${c.t}</h3><p>${c.s}</p><div class="two"><button class="cta light" data-a="popno">Not now</button><button class="cta" data-a="popgo" data-h="popup-cta">Take a look</button></div><p class="once">Shown once. Never again after you close it.</p></div></div></div>`};
+OV.proc=(p)=>`<div class="proc">${p==='done'?`<div class="tick">${ic('check')}</div><b>Order placed</b><p style="color:var(--mut)">Arriving in 24 min</p>`:`<div class="spin"></div><b>Paying with UPI…</b><p style="color:var(--mut)">Prototype: no real payment</p>`}</div>`;
+OV.story=(p)=>{const i=+(p||0),st=STORIES[i];return `<div class="story" data-a="storynext" data-h="story-next"><div class="sbars">${STORIES.map((x,j)=>`<i class="${j<i?'d':j===i?'on':''}"></i>`).join('')}</div><div class="stop"><span class="sav">F</span><span><b>FirstClub</b> · Know what’s inside${S.storyCtx==='app'?'<br><small style="color:var(--sage)">Picked for you: paneer and eggs are in your weekly order</small>':S.storyCtx==='cart'?'<br><small style="color:var(--sage)">Because paneer is in your cart</small>':''}</span><button class="sx2" data-a="closeovl" data-h="story-x" aria-label="Close">${ic('x')}</button></div><div class="sbody"><small class="sk">${st.k}</small><h3>${st.t}</h3>${st.body}<p class="ssrc">${st.src}</p></div>${st.cta?`<div class="scta"><button class="cta wide" style="background:var(--mus);color:var(--g)" data-a="checker" data-h="story-cta">Check the tub you use now</button><button class="cta wide light" style="background:none;color:var(--cr);border-color:var(--sage);margin-top:8px" data-a="chkshop" data-h="chk-shop2">See lab-tested proteins</button></div>`:`<p class="stap">Tap for next ›</p>`}<span class="splay">${ic('skip')} ${i===3?'1:00':'0:'+String(15*(i+1)).padStart(2,'0')} / 1:00</span></div>`};
+OV.lock=()=>`<div class="lock"><div class="t">9:00</div><div class="d">Wednesday, 23 December</div><button class="notif" data-a="notif" data-h="notif"><span class="ap">F</span><span><span class="hd"><span>FirstClub</span><span>now</span></span><b>Aarav’s vitamin D runs out Friday</b><p>Reorder now and get a fresh pack in 30 min.</p></span></button><span class="hint2">Prototype: a lock-screen nudge, sent 2 days before run-out</span></div>`;
+OV.envelope=(p)=>{
+ const id=(S.order&&hsIn(S.order.items)[0])||'d3',x=P[id];
+ if(p==='scan') return `<div class="scan"><div class="fr"><i></i>${qr()}</div><p>Scanning your letter…</p></div>`;
+ if(p!=='open') return `<div class="envw"><button class="envbtn" data-a="envopen" data-h="env-open"><svg viewBox="0 0 240 160" aria-hidden="true"><rect x="6" y="10" width="228" height="140" rx="14" fill="#1E3B2C"/><path d="M6 22l114 70 114-70" fill="none" stroke="#14291e" stroke-width="6"/><circle cx="120" cy="88" r="22" fill="#FACE63"/><path d="M110 88l7 7 13-13" stroke="#1E3B2C" stroke-width="4" fill="none" stroke-linecap="round"/><text x="120" y="138" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13" fill="#D3DABB">Your first health order</text></svg>Tap to open</button></div>`;
+ return `<div class="envw">${letterCard(x,true)}<button class="pill" style="color:var(--cr);border-color:var(--sage)" data-a="closeovl">Close</button></div>`;
+};
+function qr(){let s=7,r='';const N=25,c=4.4;const rnd=()=>(s=(s*9301+49297)%233280)/233280;const fd=(x,y)=>`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="#1E3B2C"/><rect x="${(x+1)*c}" y="${(y+1)*c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${(x+2)*c}" y="${(y+2)*c}" width="${3*c}" height="${3*c}" fill="#1E3B2C"/>`;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const inF=(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);if(!inF&&rnd()>.52)r+=`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}" fill="#1E3B2C"/>`;}
+ return `<svg viewBox="0 0 ${N*c} ${N*c}" role="img" aria-label="QR code for batch proof">${r}${fd(0,0)}${fd(N-7,0)}${fd(0,N-7)}</svg>`;}
+
+/* ---------------- rendering ---------------- */
+const $=s=>document.querySelector(s);
+const layers=$('#layers'),sheetEl=$('#sheet'),ovlEl=$('#ovl'),toastEl=$('#toast');
+function render(anim){
+ const t=top();
+ const html=V[t.s](t.p||{});
+ const old=layers.querySelector('.layer:not(.gone)');
+ const sc=old&&old.querySelector('.scr')?old.querySelector('.scr').scrollTop:0;
+ if(!anim||!old){
+  if(old){old.innerHTML=html;const n=old.querySelector('.scr');if(n)n.scrollTop=sc;}
+  else{const d=document.createElement('div');d.className='layer';d.innerHTML=html;layers.appendChild(d);}
+ }else{
+  const d=document.createElement('div');d.className='layer';d.innerHTML=html;
+  layers.querySelectorAll('.layer.gone').forEach(l=>l.remove());old.classList.add('gone');
+  if(anim==='push'){d.classList.add('in-r');old.classList.add('out-l');layers.appendChild(d);}
+  else if(anim==='pop'){d.classList.add('in-l');layers.insertBefore(d,old);old.classList.add('out-r');}
+  else{d.classList.add('fade');layers.appendChild(d);}
+  setTimeout(()=>{old.remove();paint();},anim==='fade'?0:330);
+ }
+ bindSearch();
+ paint();
+}
+function bindSearch(){
+ const q=document.getElementById('sq');if(!q)return;
+ q.addEventListener('input',()=>{S.q=q.value;document.getElementById('sl').innerHTML=suggList(S.q);paint();});
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){go({s:'results',p:{q:q.value.trim().toLowerCase()}});}});
+}
+function renderSheet(){
+ if(!S.sheet){sheetEl.classList.remove('on');setTimeout(()=>{if(!S.sheet)sheetEl.innerHTML='';},330);paint();return;}
+ const body=SH[S.sheet.k](S.sheet.p);
+ if(!sheetEl.querySelector('.panel')){sheetEl.innerHTML=`<div class="bd" data-a="close"></div><div class="panel" role="dialog" aria-modal="true">${body}</div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>sheetEl.classList.add('on')));}
+ else sheetEl.querySelector('.panel').innerHTML=body;
+ paint();
+}
+function renderOvl(){
+ if(!S.ovl){ovlEl.classList.remove('on');ovlEl.innerHTML='';paint();return;}
+ ovlEl.classList.add('on');ovlEl.innerHTML=OV[S.ovl.k](S.ovl.p);paint();
+}
+function toast(t){toastEl.innerHTML=`<div class="tst">${ic('check')}${t}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.innerHTML='',2200);}
+function go(e){S.stack.push(e);render('push');}
+function back(){if(S.stack.length>1){S.stack.pop();render('pop');}}
+function later(fn,ms){timers.push(setTimeout(fn,ms));}
+
+/* hints */
+function curStep(){const f=FLOWS[S.flow];return f.steps[S.hi]?f.steps[S.hi][0]:null;}
+function heroAt(i){const f=FLOWS[S.flow],st=f.steps[Math.min(i,f.steps.length-1)];return (st&&(st[2]||HMAP[st[0]]))||f.hero||'fresh';}
+function heroToast(k){const H=HERO[k];if(!H)return;toastEl.innerHTML=`<div class="htst">${ic('star')}<span><b>${H.n}</b><br>${H.tag}</span></div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.innerHTML='',2600);}
+function setup(cmd){
+ if(!cmd)return;const [k,arg]=cmd.split(':');
+ S.sheet=null;sheetEl.classList.remove('on');sheetEl.innerHTML='';S.ovl=null;ovlEl.classList.remove('on');ovlEl.innerHTML='';
+ if(k==='pdp')S.stack=[{s:'home'},{s:'pdp',p:{id:arg}}];
+ if(k==='results'){S.filter='';S.stack=[{s:'home'},{s:'results',p:{q:arg}}];}
+ if(k==='cart1'){S.cart={wheyA:1};S.cmp=['wheyA',null];S.stack=[{s:'home'},{s:'cart'}];}
+ if(k==='cart2'){S.cart={wheyA:1};S.cmp=['wheyA','wheyB'];S.stack=[{s:'home'},{s:'cart'}];}
+ if(k==='delivered'){S.order={items:{[arg]:1},st:3,m:24};S.cart={};S.stack=[{s:'home'},{s:'track'}];}
+ if(k==='tracker'){S.stack=[{s:'store'}];S.seg='shelf';}
+ if(k==='home'){S.stack=[{s:'home'}];}
+ if(k==='appopen'){S.stack=[{s:'home'}];render('fade');S.storyCtx='app';S.ovl={k:'story',p:0};renderOvl();return;}
+ if(k==='cartlearn'){S.cart={milk:1,paneer:1,eggs:1};S.stack=[{s:'home'},{s:'cart'}];}
+ render('fade');
+}
+function paint(){
+ document.querySelectorAll('#app .hint').forEach(e=>e.classList.remove('hint'));
+ const h=curStep();
+ let nb=document.getElementById('nextbtn');
+ if(h==='next'){const st=FLOWS[S.flow].steps[S.hi];if(!nb){nb=document.createElement('button');nb.id='nextbtn';nb.dataset.a='nexthero';nb.dataset.h='next';document.getElementById('app').appendChild(nb);}nb.innerHTML=`${st[1]} ${ic('chev')}`;}
+ else if(nb)nb.remove();
+ if(S.hints&&h){
+  // prefer overlay, then sheet, then screen
+  const scope=S.ovl?ovlEl:S.sheet?sheetEl:layers.querySelector('.layer:not(.gone)');
+  let el=h==='next'?document.getElementById('nextbtn'):scope&&scope.querySelector(`[data-h="${h}"]:not([disabled])`);
+  if(!el&&S.sheet&&scope===sheetEl&&!sheetEl.querySelector('.spin'))el=sheetEl.querySelector('.cta[data-a="close"]')||sheetEl.querySelector('.ib[data-a="close"]');
+  clearTimeout(paint.miss);const rb0=document.getElementById('resumebtn');if(el&&rb0)rb0.remove();
+  if(!el&&h!=='next'){const hi0=S.hi,f0=S.flow;paint.miss=setTimeout(()=>{if(S.hi!==hi0||S.flow!==f0)return;const sc2=S.ovl?ovlEl:S.sheet?sheetEl:layers.querySelector('.layer:not(.gone)');if(sc2&&sc2.querySelector(`[data-h="${h}"]:not([disabled])`)){paint();return;}if(document.getElementById('resumebtn'))return;const rb=document.createElement('button');rb.id='resumebtn';rb.dataset.a='resume';rb.innerHTML=`Back to the guided step ${ic('chev')}`;document.getElementById('app').appendChild(rb);},1400);}
+  if(el){el.classList.add('hint');const sc=el.closest('.scr,.pb');if(sc){const r=el.getBoundingClientRect(),q=sc.getBoundingClientRect();const k=scale||1;if(r.top<q.top||r.bottom>q.bottom){sc.scrollTo({top:sc.scrollTop+(r.top-q.top)/k-q.height/k/3,behavior:'smooth'});}}}
+ }
+ panel();
+}
+function advance(h){if(h&&h===curStep()){S.hi++;}}
+
+/* ---------------- actions ---------------- */
+function act(a,v,el){
+ const p=el.dataset.p;
+ switch(a){
+ case'resume':{const st=FLOWS[S.flow].steps;let j=Math.min(S.hi,st.length-1);while(j>0&&!st[j][3])j--;const rb=document.getElementById('resumebtn');if(rb)rb.remove();if(st[j][3]){S.hi=st[j][0]==='next'?j+1:j;setup(st[j][3]);}else{start(S.flow);}break;}
+ case'nexthero':{const st=FLOWS[S.flow].steps[S.hi-1];setup(st[3]);heroToast(st[2]);break;}
+ case'go':
+  if(v==='search'){S.q='';go({s:'search'});}
+  else go({s:v});break;
+ case'back':back();break;
+ case'tab':
+  if(v==='cat'||v==='acct'){toast('Only Home and Health are built in this prototype');break;}
+  S.stack=[{s:v}];render('fade');break;
+ case'pdp':go({s:'pdp',p:{id:v}});break;
+ case'q':S.filter='';go({s:'results',p:{q:v}});break;
+ case'filter':S.filter=S.filter===v?'':v;render();break;
+ case'sfil':S.sfil=v;render();break;
+ case'add':S.cart[v]=(S.cart[v]||0)+1;if(S.sheet)renderSheet();render();if(S.cart[v]===1)toast(P[v].n+' added');break;
+ case'dec':S.cart[v]=Math.max(0,(S.cart[v]||0)-1);if(!S.cart[v])delete S.cart[v];render();break;
+ case'notify':S.notified[v]=1;render();toast('We’ll tell you when '+P[v].n+' is back');break;
+ case'toast':toast(v);break;
+ case'sheet':S.sheet={k:v,p};if(v==='report')S.report={};if(v==='reorder')S.rdone=false;if(v==='profile'){S.pstage=0;S.pf={rel:'Parent',age:'45+'};}if(v==='rx'&&S.rx.stage!==2)S.rx={ok:false,stage:0};sheetEl.innerHTML='';renderSheet();break;
+ case'close':S.sheet=null;renderSheet();render();break;
+ case'pay':{
+  S.sheet=null;renderSheet();S.ovl={k:'proc'};renderOvl();
+  later(()=>{S.ovl={k:'proc',p:'done'};renderOvl();},1300);
+  later(()=>{S.order={items:{...S.cart},st:0,m:0};S.cart={};S.ovl=null;renderOvl();S.stack=[{s:'home'},{s:'track'}];render('fade');runTrack();},2500);
+  break;}
+ case'seal':S.order.seal='ok';render();toast('Thanks for checking');break;
+ case'reason':S.report={k:v,step:1};renderSheet();break;
+ case'photo':S.report.photo=1;renderSheet();break;
+ case'report2':S.report.step=2;renderSheet();break;
+ case'fix':S.order.seal='bad';S.order.fixT=v==='replace'?'Fresh pack arriving in 30 min':'Refund of '+rs(P.probiotic.pr)+' started';S.order.fixS=v==='replace'?'From a new batch, sealed. We’ll take the old pack back.':'Back to your UPI when we pick up the pack.';S.sheet=null;renderSheet();render();toast(v==='replace'?'Replacement on its way':'Refund started');break;
+ case'pick':S.cmp[+(p||1)]=v;S.sheet=null;renderSheet();render();break;
+ case'cmpx':S.cmp[+v]=null;render();break;
+ case'cmpadd':S.cart[v]=(S.cart[v]||0)+1;renderSheet();render();toast(P[v].n+' added');break;
+ case'keep':{const keepId=v;if(!CMPF()){S.cart[keepId]=(S.cart[keepId]||0)+1;S.sheet=null;renderSheet();render();toast(P[keepId].b+' added to cart');break;}const a=S.cmp[0];if(keepId!==a){delete S.cart[a];S.cart[keepId]=1;S.cmp=[keepId,a];}S.cmpDone=true;S.sheet=null;renderSheet();render();toast(keepId===a?'Kept '+P[a].b:'Swapped to '+P[keepId].b);break;}
+ case'ovl':S.ovl={k:v};renderOvl();break;
+ case'closeovl':S.ovl=null;renderOvl();break;
+ case'envopen':S.ovl={k:'envelope',p:'open'};renderOvl();break;
+ case'scan':S.ovl={k:'envelope',p:'scan'};renderOvl();later(()=>{if(!(S.ovl&&S.ovl.p==='scan'))return;S.ovl=null;renderOvl();go({s:'batch'});},1500);break;
+ case'popgo':S.popSeen=true;S.ovl=null;renderOvl();S.stack=[{s:'store'}];S.seg='shop';render('fade');break;
+ case'popno':S.popSeen=true;S.ovl=null;renderOvl();break;
+ case'seg':S.seg=v;render();break;
+ case'prof':S.prof=v;render();break;
+ case'dose':S.doses[v]=!S.doses[v];render();break;
+ case'protein':S.prot=Math.min(140,S.prot+(+v));render();if(S.prot>=90)toast('Protein goal reached');break;
+ case'story':S.storyCtx=el.dataset.ctx||'';S.ovl={k:'story',p:+(v||0)};renderOvl();break;
+ case'storynext':{const i=(S.ovl&&S.ovl.p)||0;if(i<STORIES.length-1){S.ovl={k:'story',p:i+1};renderOvl();}break;}
+ case'checker':S.ovl=null;renderOvl();S.chk={};S.chkDone=false;S.sheet={k:'checker'};sheetEl.innerHTML='';renderSheet();break;
+ case'chk':S.chk[v]=!S.chk[v];renderSheet();break;
+ case'chkdone':S.chkDone=true;renderSheet();break;
+ case'chkshop':S.sheet=null;renderSheet();S.ovl=null;renderOvl();S.filter='';S.stack=[{s:'home'},{s:'results',p:{q:'whey protein'}}];render('fade');break;
+ case'cmphide':S.cmpHidden=true;render();toast('Compare closed for this cart');break;
+ case'skip':S.ovl={k:'lock'};renderOvl();break;
+ case'notif':S.ovl=null;renderOvl();S.stack=[{s:'store'}];S.seg='shelf';render('fade');later(()=>{S.sheet={k:'reorder'};S.rdone=false;sheetEl.innerHTML='';renderSheet();},250);break;
+ case'auto':S.auto=!S.auto;renderSheet();break;
+ case'reorder':S.rdone=true;if(v==='d3'){S.reordered=true;S.shelfD3=36;}renderSheet();render();break;
+ case'star':S.rev.st=+v;renderSheet();break;
+ case'rtag':S.rev.t=S.rev.t||{};S.rev.t[v]=!S.rev.t[v];renderSheet();break;
+ case'rwho':S.rev.tag=v;renderSheet();break;
+ case'rsend':S.reviewed=true;S.sheet=null;renderSheet();render();toast('Thanks. Review posted as “'+({parent:'A parent of a 6-year-old',name:'Priya S.',anon:'A verified buyer'}[S.rev.tag])+'”');break;
+ case'pf':{const [k,val]=v.split(':');S.pf[k]=val;renderSheet();break;}
+ case'psave':{const nm=(document.getElementById('pname')||{}).value||'Papa';S.papaName=nm;S.profiles=S.profiles.filter(x=>x.id!=='papa').concat([{id:'papa',n:nm,c:'#DC8B49'}]);S.pstage=1;renderSheet();render();break;}
+ case'rt':S.rt=v;renderSheet();break;
+ case'remind':S.papa=true;S.sheet=null;renderSheet();S.prof='papa';render();toast('Reminder set for '+(S.rt||'8:00 am')+' daily');break;
+ case'rxok':S.rx.ok=!S.rx.ok;renderSheet();break;
+ case'rxphoto':S.rx.stage=1;renderSheet();later(()=>{S.rx.stage=2;renderSheet();},1400);break;
+ case'rxadd':S.rxAdded=true;S.cart.b12=(S.cart.b12||0)+1;renderSheet();render();toast('Vitamin B12 tablets added');break;
+ }
+}
+function runTrack(){
+ const step=(st,m,d)=>later(()=>{if(!S.order)return;S.order.st=st;S.order.m=m;if(top().s==='track')render();},d);
+ step(1,4,1100);step(2,10,2200);step(2,18,3200);step(3,24,4200);
+}
+document.getElementById('app').addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
+ const h=el.dataset.h||(el.closest('[data-h]')&&el.closest('[data-h]').dataset.h);
+ advance(h);
+ act(el.dataset.a,el.dataset.v,el);
+ paint();
+});
+
+/* ---------------- side panel ---------------- */
+function panel(){
+ const f=FLOWS[S.flow];
+ const ent=Object.entries(FLOWS);
+ const heroes=ent.filter(([k,x])=>x.grp==='hero');
+ document.getElementById('flows').innerHTML=`<button class="tourc" data-f="tour" aria-current="${S.flow==='tour'}"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><b>Feature tour</b><span>All four heroes in about a minute</span></button>
+ <p class="gl">The four heroes</p><div class="heroes">${heroes.map(([k,x])=>`<button class="hcard" data-f="${k}" aria-current="${k===S.flow}"><i>${ic(HERO[x.hero].ic)}</i><b>${x.t}</b><span>${x.s}</span></button>`).join('')}</div>
+ <p class="gl">How people find it, and the full flows by bet</p><div class="more"><button class="pill" data-f="be-seen" aria-current="${S.flow==='be-seen'}">How people find it</button>${ent.filter(([k,x])=>x.grp==='bet').map(([k,x])=>`<button class="pill" data-f="${k}" aria-current="${k===S.flow}">Bet ${x.n} · ${x.t}</button>`).join('')}</div>`;
+ const done=S.hi>=f.steps.length;
+ const order=['tour','learn','freshness','envelope','compare','tracker','be-seen','first-order','earn-trust','keep-them'];
+ const nx=order[(order.indexOf(S.flow)+1)%order.length];
+ document.getElementById('cur').innerHTML=`<h2>${f.n?'Bet '+f.n+' · ':''}${f.t}</h2><p class="why">${f.why}</p>
+ ${S.flow==='be-seen'?`<div class="coh" style="margin:-4px 0 12px">Cohort:${Object.entries(COH).map(([k,c])=>`<button class="pill" aria-pressed="${S.coh===k}" data-coh="${k}">${c.lab}</button>`).join('')}</div>`:''}
+ <ol class="steps">${f.steps.map((s,i)=>`<li class="${i<S.hi?'done':i===S.hi?'now':''}">${s[1]}</li>`).join('')}</ol>
+ ${done?`<div class="donebox">Flow complete<button class="pill solid" data-f="${nx}">Next: ${FLOWS[nx].t}</button></div>`:''}
+ <div class="ctl"><button class="pill solid" data-restart="1">Restart</button><button class="pill" aria-pressed="${S.hints}" data-tg="hints">Show next tap</button><button class="pill" aria-pressed="${S.newm}" data-tg="newm">Mark all new parts</button></div>`;
+ spot(done,nx);
+}
+function spot(done,nx){
+ const el=document.getElementById('spot');if(!el)return;
+ const f=FLOWS[S.flow];
+ if(done){
+  const seen=[...new Set(f.steps.map((s,i)=>heroAt(i)))];
+  el.innerHTML=`<span class="k">${ic('check')} Flow complete</span><h2>What you just saw</h2><div class="rc">${seen.map(k=>`<button data-f="${({learn:'learn',fresh:'freshness',envelope:'envelope',compare:'compare',tracker:'tracker',seen:'be-seen'})[k]}"><i>${ic(HERO[k].ic)}</i><span><b>${HERO[k].n}</b>${HERO[k].tag}</span></button>`).join('')}</div><button class="pill solid" style="width:max-content" data-f="${nx}">Next: ${FLOWS[nx].t} ›</button>`;
+  return;
+ }
+ const k=heroAt(S.hi),H=HERO[k];
+ el.innerHTML=`<span class="k">${ic('star')} ${k==='seen'?'The way in':'Hero feature'}</span><h2>${H.n}</h2><p class="fear">Answers ${H.fear}</p><ul>${H.b.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ul><div class="met"><small>Metric it moves</small><div class="mn">${H.m[0]}</div><b>${H.m[1]}</b></div>${H.lk?`<a class="decklink" style="font-size:15px" href="${H.lk[1]}" target="_blank" rel="noopener">${H.lk[0]}</a>`:''}`;
+}
+document.getElementById('spot').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b)start(b.dataset.f);});
+document.querySelector('aside').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){start(b.dataset.f);}
+ else if(b.dataset.restart){start(S.flow);}
+ else if(b.dataset.tg){S[b.dataset.tg]=!S[b.dataset.tg];document.getElementById('screen').classList.toggle('marknew',S.newm);paint();}
+ else if(b.dataset.coh){S.coh=b.dataset.coh;start('be-seen');}
+});
+function start(fk){
+ {const rb=document.getElementById('resumebtn');if(rb)rb.remove();clearTimeout(paint.miss);}
+ timers.forEach(clearTimeout);timers=[];
+ S.flow=fk;const keep={flow:fk,hints:S.hints,newm:S.newm,coh:S.coh};S=fresh();Object.assign(S,keep);
+ if(fk==='be-seen'){S.stack=[{s:'home'}];S.ovl={k:'popup'};}
+ if(fk==='earn-trust'){S.cart={wheyA:1};S.stack=[{s:'home'},{s:'pdp',p:{id:'d3'}}];}
+ if(fk==='keep-them'){S.stack=[{s:'store'}];S.seg='shelf';}
+ sheetEl.classList.remove('on');sheetEl.innerHTML='';toastEl.innerHTML='';layers.innerHTML='';
+ render();renderOvl();
+ const s0=FLOWS[fk].steps[0];if(s0&&s0[3]){setup(s0[3]);}
+ if(FLOWS[fk].grp==='hero')later(()=>heroToast(FLOWS[fk].hero),400);
+ try{if(location.hash.slice(1)!==fk)history.replaceState(null,'','#'+fk);}catch(_){}
+}
+
+/* ---------------- phone scaling ---------------- */
+let scale=1;
+const stage=document.getElementById('stage'),pw=document.getElementById('pwrap'),ph=document.getElementById('phone');
+function fit(){
+ const narrow=innerWidth<=860;
+ const sp=document.getElementById('spot'),spw=sp&&getComputedStyle(sp).display!=='none'?sp.offsetWidth+44:0;
+ const aw=narrow?innerWidth-24:stage.clientWidth-48-spw, ah=narrow?Math.max(560,innerHeight-40):stage.clientHeight-40;
+ scale=Math.min(1,aw/414,ah/868);
+ ph.style.transform=`scale(${scale})`;pw.style.width=414*scale+'px';pw.style.height=868*scale+'px';
+}
+const ro=new ResizeObserver(fit);ro.observe(stage);addEventListener('resize',fit);fit();
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(FLOWS[h]&&h!==S.flow)start(h);});
+const h0=location.hash.slice(1);start(FLOWS[h0]?h0:'tour');
+}
+</script>
+</body>
+</html>

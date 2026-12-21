@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>H&amp;S on FirstClub: strategy deck (Mannya)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#2b2b2b}
+section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;margin:0 auto 24px;transform-origin:top left}
+@media screen{body{padding:24px 0}}
+@page{size:1920px 1080px;margin:0}
+@media print{body{background:none;padding:0}section{margin:0;page-break-after:always;break-after:page}}
+section{padding:128px;background:#FAF2E5;color:#1E3B2C;font-family:'Manrope',Arial,sans-serif;display:flex;flex-direction:column}
+section.foot{padding:128px 128px 160px}
+section.dark{background:#1E3B2C;color:#FAF2E5}
+section.accent{background:#FACE63;color:#1E3B2C}
+.eyebrow{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:#0E7F53;font-weight:700;margin:0 0 16px}
+.dark .eyebrow{color:#FACE63}
+.accent .eyebrow{color:#1E3B2C}
+h1{font-family:'Fraunces',Georgia,serif;font-size:120px;line-height:1.02;margin:0;font-weight:500}
+h2{font-family:'Fraunces',Georgia,serif;font-size:64px;line-height:1.1;margin:0 0 56px;font-weight:500}
+h3{font-size:28px;margin:0;font-weight:700}
+p{font-size:28px;line-height:1.35;margin:0;color:#4F5A52}
+.dark p{color:#CFE0D3}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6E746C;margin:0}
+.dark .source{color:#A9C2B0}
+.lead{font-size:40px;line-height:1.3;color:#1E3B2C}
+.dark .lead{color:#FAF2E5}
+.num{font-family:'Fraunces',Georgia,serif;font-size:120px;font-weight:600;line-height:1;color:#1E3B2C;margin:0 0 16px}
+.hot .num,.num.hot{color:#0E7F53}
+.row{display:flex;gap:24px}
+.card{flex:1;background:#F2E7D3;border-radius:20px;padding:40px}
+.chip{display:inline-block;font-size:24px;font-weight:700;padding:8px 18px;border-radius:999px;background:#D3DABB;color:#1E3B2C}
+.chip.win{background:#FACE63;color:#1E3B2C}
+.chip.mute{background:#E9DCC4;color:#4F5A52}
+/* range bars */
+.bars{display:flex;flex-direction:column;gap:22px}
+.bar-row{display:flex;align-items:center;gap:32px}
+.bar-row .lbl{width:420px;font-size:28px;color:#1E3B2C;font-weight:500}
+.bar-row .track{flex:1;height:36px;background:#E9DCC4;border-radius:18px;position:relative}
+.bar-row .fill{position:absolute;top:0;height:36px;border-radius:18px;background:#2F6B4F}
+.bar-row .fill.price{background:#B8AE9C}
+.bar-row .val{width:140px;font-size:28px;font-weight:700;color:#1E3B2C}
+.bar-row .tag{width:300px;text-align:center}
+/* steps */
+.steps{display:flex;gap:0;align-items:flex-start;position:relative}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;position:relative}
+.dot{position:relative;width:120px;height:120px;border-radius:60px;background:#1E3B2C;color:#FAF2E5;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-size:56px;font-weight:500}
+.step.next .dot{background:#E9DCC4;color:#6E746C}
+.step p{text-align:center;width:240px}
+.step h3{text-align:center;width:260px;font-size:32px}
+/* grid */
+.g{display:grid;grid-template-columns:260px 1fr 1fr 1fr;gap:16px}
+.gh{font-size:28px;font-weight:700;color:#1E3B2C;padding:0 8px 8px;display:flex;align-items:flex-end}
+.gr{font-size:28px;font-weight:700;color:#1E3B2C;display:flex;align-items:center}
+.cell{background:#F2E7D3;border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.cell.win{background:#FACE63}
+.cell.win p{color:#1E3B2C}
+.cell.na{background:transparent;border:3px dashed #E0D2B8}
+.cell .who{font-family:'Fraunces',Georgia,serif;font-size:44px;font-weight:600;color:#1E3B2C;margin:0}
+/* personas */
+.pc{flex:1;background:#F2E7D3;border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.pc.win{background:#1E3B2C}
+.pc.win p,.pc.win .pn{color:#FAF2E5}
+.pc.win .ps{color:#FACE63}
+.av{width:56px;height:56px;border-radius:28px;background:#2F6B4F;color:#FAF2E5;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700}
+.pc.win .av{background:#FACE63;color:#1E3B2C}
+.pn{font-family:'Fraunces',Georgia,serif;font-size:36px;font-weight:600;line-height:1.05;color:#1E3B2C;margin:0}
+.pt{font-size:24px;color:#6E746C}
+.pc.win .pt{color:#A9C2B0}
+.ps{font-family:'Fraunces',Georgia,serif;font-size:56px;font-weight:600;color:#0E7F53;line-height:1;margin-top:12px}
+.pl{font-size:24px;line-height:1.3}
+.pr{font-size:24px;line-height:1.3;font-weight:700;color:#1E3B2C;border-top:2px solid #E0D2B8;padding-top:14px;margin-top:auto}
+.pc.win .pr{border-top-color:#2F6B4F}
+/* table */
+table.t{width:100%;border-collapse:collapse}
+.t th{font-size:24px;text-align:left;color:#6E746C;font-weight:700;padding:0 20px 16px;text-transform:uppercase;letter-spacing:.06em}
+.t td{font-size:28px;padding:22px 20px;border-top:2px solid #E9DCC4;color:#1E3B2C}
+.t tr.win td{background:#FDEBB8;font-weight:700}
+.t .y{color:#2F6B4F;font-weight:700}
+.t .n{color:#6E746C}
+/* segments */
+.seg{flex:1;background:#F2E7D3;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:18px}
+.seg.win{background:#1E3B2C}
+.seg.win h3,.seg.win p,.seg.win .ml{color:#FAF2E5}
+.seg h3{font-family:'Fraunces',Georgia,serif;font-size:40px;font-weight:500}
+.mb{display:flex;flex-direction:column;gap:6px}
+.ml{display:flex;justify-content:space-between;font-size:24px;color:#1E3B2C}
+.mt{height:16px;border-radius:8px;background:#DCD6C9;position:relative}
+.seg.win .mt{background:#2F6B4F}
+.mf{position:absolute;left:0;top:0;height:16px;border-radius:8px;background:#2F6B4F}
+.seg.win .mf{background:#FACE63}
+.verdict{font-size:28px;font-weight:700;margin-top:auto}
+.pc .chip{align-self:flex-start}
+/* compact */
+.stats{display:flex;gap:20px}
+.stat{flex:1;background:#F2E7D3;border-radius:20px;padding:28px 32px}
+.stat .n2{font-family:'Fraunces',Georgia,serif;font-size:80px;font-weight:500;line-height:1;color:#1E3B2C;margin:0 0 10px}
+.stat.hot .n2{color:#0E7F53}
+.sub{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1E3B2C;margin:40px 0 20px}
+.bars.tight{gap:16px}
+.cell .cs{font-family:'Fraunces',Georgia,serif;font-size:44px;font-weight:500;line-height:1;color:#0E7F53;margin-top:6px}
+.cell.win .cs{color:#1E3B2C}
+.cell .cl{font-size:24px;line-height:1.3}
+.cell .chip{align-self:flex-start;margin-top:6px}
+.cell.win .chip{background:#1E3B2C;color:#FACE63}
+.cell .who{font-size:32px;line-height:1.1}
+.pills{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{font-size:24px;font-weight:700;padding:12px 22px;border-radius:999px;background:#1E3B2C;color:#FAF2E5}
+.pill.next{background:#E9DCC4;color:#4F5A52}
+.arrow{font-size:28px;color:#6E746C}
+/* pain points */
+.pp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 24px}
+.pph{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0E7F53;margin:0}
+.pk{background:#F2E7D3;border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.pk.no{background:transparent;border:2px dashed #E0D2B8}
+.pk .top{display:flex;justify-content:space-between;align-items:center}
+.pk .pv{font-family:'Fraunces',Georgia,serif;font-size:44px;font-weight:500;line-height:1;color:#1E3B2C;margin:0}
+.pk .pd{font-size:24px;line-height:1.3;color:#1E3B2C;margin:0}
+.chip.ok{background:#D3DABB;color:#1E3B2C}
+.chip.part{background:#FACE63;color:#1E3B2C}
+.seg .chip,.seg h3,.seg .mb,.seg p{flex-shrink:0}
+/* persona quotes */
+.qs{display:flex;flex-direction:column;gap:12px}
+.qr{display:grid;grid-template-columns:300px 1fr 1fr 1fr;gap:16px;align-items:stretch}
+.qn{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.qn .pn{font-size:32px}
+.qn .pt{font-size:24px;color:#6E746C}
+.qb{background:#F2E7D3;border-radius:16px;padding:14px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.qb .q{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px;line-height:1.2;color:#1E3B2C;margin:0}
+.qb .qd{font-size:24px;font-weight:700;color:#0E7F53;margin:0}
+.qr.win .qb{background:#FACE63}
+.qr.win .qb .qd{color:#1E3B2C}
+.qb.empty{background:transparent}
+/* top pains */
+.tp{flex:1;background:#F2E7D3;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.tp.first{background:#1E3B2C}
+.tp.first .tq,.tp.first .tw{color:#FAF2E5}
+.tp.first .tnum{color:#FACE63}
+.tp .tnum{font-family:'Fraunces',Georgia,serif;font-size:64px;font-weight:500;line-height:1;color:#0E7F53;margin:0}
+.tp .tq{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:32px;line-height:1.2;color:#1E3B2C;margin:0}
+.tp .tw{font-size:24px;line-height:1.35;color:#4F5A52;margin:0}
+.tp .tn{font-size:24px;font-weight:700;color:#0E7F53;margin:0}
+.tp.first .tn{color:#FACE63}
+.parked{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.parked p{font-size:24px;font-weight:700;color:#4F5A52;margin:0 8px 0 0}
+/* merged */
+.cell .cq{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px;line-height:1.2;color:#1E3B2C;margin:4px 0 0}
+.cell .cd{font-size:24px;font-weight:700;color:#0E7F53;margin:0}
+.cell.win .cd{color:#1E3B2C}
+.pk.t3{background:#1E3B2C;border:none}
+.pk.t3 .pv,.pk.t3 .pd{color:#FAF2E5}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:22px;background:#FACE63;color:#1E3B2C;font-size:24px;font-weight:800}
+/* v2 storyline */
+.coh{font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:500;line-height:1.15;color:#1E3B2C;margin:0}
+.cell .cw{font-size:24px;line-height:1.3;color:#4F5A52;margin:0}
+.cell.win .cw{color:#1E3B2C}
+.per{flex:1;background:#F2E7D3;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.per.win{background:#1E3B2C}
+.per .pn{font-size:40px}
+.per .pt{font-size:24px;color:#4F5A52;margin:0}
+.per.win .pn,.per.win .pt{color:#FAF2E5}
+.per .qq{border-top:2px solid #E0D2B8;padding-top:14px;display:flex;flex-direction:column;gap:4px}
+.per.win .qq{border-top-color:#2F6B4F}
+.per .q{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:28px;line-height:1.2;color:#1E3B2C;margin:0}
+.per.win .q{color:#FAF2E5}
+.per .qd{font-size:24px;font-weight:700;color:#0E7F53;margin:0}
+.per.win .qd{color:#FACE63}
+.per .now{margin-top:auto;font-size:24px;color:#4F5A52}
+.per.win .now{color:#CFE0D3}
+.t td.c{font-weight:700}
+.bar-row .tag.rk{width:336px;display:flex;justify-content:center}
+.per .meta{font-size:24px;line-height:1.35;color:#1E3B2C;margin:0}
+.per.win .meta{color:#CFE0D3}
+.per .tags{display:flex;gap:8px;flex-wrap:wrap}
+.per .tags .chip{font-size:24px;padding:4px 14px}
+.per.win .tags .chip{background:#2F6B4F;color:#FAF2E5}
+.per .qq{padding-top:10px}
+.per .q{font-size:26px}
+/* persona deep-dive */
+.pd-wrap{display:flex;gap:32px;flex:1}
+.who-card{flex:none;width:460px;background:#1E3B2C;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:16px}
+.who-card .av{width:88px;height:88px;border-radius:44px;background:#FACE63;color:#1E3B2C;font-size:44px;font-weight:800}
+.who-card .pn{color:#FAF2E5;font-size:44px}
+.who-card .tags{display:flex;gap:8px;flex-wrap:wrap}
+.who-card .tags .chip{background:#2F6B4F;color:#FAF2E5;font-size:24px;padding:4px 14px}
+.who-card .meta{font-size:24px;line-height:1.4;color:#CFE0D3;margin:0}
+.who-card .meta b{color:#FAF2E5}
+.right{flex:1;display:flex;flex-direction:column;gap:20px}
+.lbl2{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0E7F53;margin:0}
+.journey{display:flex;gap:12px;align-items:stretch}
+.js{flex:1;background:#F2E7D3;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.js .jn{font-size:24px;font-weight:800;color:#6E746C;margin:0}
+.js .jt{font-size:24px;line-height:1.3;color:#1E3B2C;margin:0}
+.js.stuck{background:#FACE63}
+.js.stuck .jn{color:#1E3B2C}
+.pains3{display:flex;gap:12px}
+.pq{flex:1;border:2px solid #E0D2B8;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.pq .q{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:30px;line-height:1.2;color:#1E3B2C;margin:0}
+.pq .qd{font-size:24px;font-weight:700;color:#0E7F53;margin:0}
+.split{display:flex;gap:12px}
+.sp{flex:1;background:#F2E7D3;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.sp.chk{background:#D3DABB}
+.sp .st{font-size:24px;font-weight:800;color:#1E3B2C;margin:0}
+.sp .sx{font-size:24px;line-height:1.3;color:#1E3B2C;margin:0}
+.sp .sf{font-size:24px;font-weight:700;color:#0E7F53;margin:0}
+/* solutions */
+.bets{display:flex;gap:16px;flex:1}
+.bet{flex:1;background:#F2E7D3;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.bet.dk{background:#1E3B2C}
+.bet .bn{font-family:'Fraunces',Georgia,serif;font-size:64px;font-weight:500;line-height:1;color:#0E7F53;margin:0}
+.bet.dk .bn{color:#FACE63}
+.bet h3{font-family:'Fraunces',Georgia,serif;font-size:36px;font-weight:500;color:#1E3B2C}
+.bet.dk h3,.bet.dk .bx{color:#FAF2E5}
+.bet .bx{font-size:24px;line-height:1.35;color:#4F5A52;margin:0}
+.bet .bq{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px;line-height:1.2;color:#1E3B2C;margin:0}
+.bet.dk .bq{color:#FACE63}
+.bet .bm{margin-top:auto;font-size:24px;font-weight:700;color:#0E7F53;border-top:2px solid #E0D2B8;padding-top:12px}
+.bet.dk .bm{color:#D3DABB;border-top-color:#2F6B4F}
+.bwrap{display:flex;gap:28px;flex:1}
+.solves{flex:none;width:420px;background:#1E3B2C;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.solves .lbl3{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FACE63;margin:0}
+.solves .q{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:30px;line-height:1.2;color:#FAF2E5;margin:0}
+.solves .qd{font-size:24px;font-weight:700;color:#D3DABB;margin:0}
+.solves .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.solves .chip{background:#2F6B4F;color:#FAF2E5}
+.feat{flex:1;display:flex;flex-direction:column;gap:16px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ft{background:#F2E7D3;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.ft .fh{font-size:26px;font-weight:800;color:#1E3B2C;margin:0}
+.ft .fx{font-size:24px;line-height:1.3;color:#4F5A52;margin:0}
+.ft.first{background:#FACE63}
+.ft.first .fx{color:#1E3B2C}
+.mrow{display:flex;gap:14px;margin-top:auto}
+.mk{flex:1;border:2px solid #E0D2B8;border-radius:16px;padding:16px 22px}
+.mk .ml2{font-size:24px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0E7F53;margin:0}
+.mk .mv{font-size:24px;line-height:1.3;color:#1E3B2C;margin:4px 0 0}
+/* metrics */
+.ns{display:flex;gap:20px;align-items:stretch}
+.nsb{flex:1;background:#F2E7D3;border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:8px}
+.nsb.dk{background:#1E3B2C}
+.nsb .lab{font-size:24px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0E7F53;margin:0}
+.nsb.dk .lab{color:#FACE63}
+.nsb .big{font-family:'Fraunces',Georgia,serif;font-size:56px;font-weight:500;line-height:1.05;color:#1E3B2C;margin:0}
+.nsb.dk .big,.nsb.dk .sm{color:#FAF2E5}
+.nsb .sm{font-size:24px;line-height:1.3;color:#4F5A52;margin:0}
+.t .arrow2{color:#0E7F53;font-weight:800}
+/* risks */
+.rk2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.rc{background:#F2E7D3;border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.rc .rh{font-size:28px;font-weight:800;color:#1E3B2C;margin:0}
+.rc .rr{font-size:24px;line-height:1.3;color:#4F5A52;margin:0}
+.rc .rf{font-size:24px;line-height:1.3;color:#0E7F53;font-weight:700;margin:0}
+/* why slides */
+.why{display:flex;gap:20px;flex:1;min-height:0}
+.wc{flex:1;background:#F2E7D3;border-radius:20px;padding:28px 30px;display:flex;flex-direction:column;gap:14px}
+.wc.dk{flex:none;width:520px;background:#1E3B2C}
+.wl{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0E7F53;margin:0}
+.wc.dk .wl{color:#FACE63}
+.wn{font-family:'Fraunces',Georgia,serif;font-size:96px;font-weight:500;line-height:1;color:#FACE63;margin:0}
+.wd{font-size:26px;line-height:1.3;color:#FAF2E5;margin:0}
+.wr{display:flex;justify-content:space-between;font-size:24px;color:#D3DABB;border-top:2px solid #2F6B4F;padding-top:10px;margin:0}
+.wr b{color:#FAF2E5}
+.wi{display:flex;gap:14px;align-items:flex-start}
+.wi .n{flex:none;width:40px;height:40px;border-radius:20px;background:#1E3B2C;color:#FACE63;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.wi p{font-size:24px;line-height:1.32;color:#1E3B2C}
+.wi p b{color:#0E7F53}
+.wc.no{flex:none;width:440px;background:transparent;border:2px dashed #E0D2B8}
+.wc.no .wl{color:#6E746C}
+.rj{margin:0}
+.rj .rt{font-size:24px;font-weight:800;color:#1E3B2C;margin:0}
+.rj .rt::before{content:"✕ ";color:#DC8B49}
+.rj .rx{font-size:24px;line-height:1.3;color:#4F5A52;margin:2px 0 0}
+.why+.mrow{margin-top:18px}
+/* how slides: phone flow */
+.how{display:flex;gap:40px;flex:1;min-height:0}
+.flow{display:flex;gap:26px}
+.stp{width:372px;display:flex;flex-direction:column;gap:12px}
+.sl{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;color:#1E3B2C;margin:0}
+.sl i{font-style:normal;width:36px;height:36px;border-radius:18px;background:#0E7F53;color:#FAF2E5;display:flex;align-items:center;justify-content:center;font-size:24px}
+.ph{flex:1;min-height:0;background:#1E3B2C;border-radius:44px;padding:10px;display:flex}
+.sc{flex:1;background:#FAF2E5;border-radius:36px;padding:22px 18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ah{display:flex;justify-content:space-between;align-items:center}
+.ah b{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:600;color:#1E3B2C}
+.ah span{font-size:24px;font-weight:700;color:#0E7F53}
+.sb{background:#F2E7D3;border-radius:14px;padding:8px 14px;font-size:24px;color:#6E746C}
+.st{font-size:24px;font-weight:800;color:#1E3B2C;margin:0}
+.mpc{background:#FFFDF8;border:2px solid #E9DCC4;border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center}
+.mpc.col{flex-direction:column;align-items:stretch;gap:6px}
+.th{flex:none;width:64px;height:64px;border-radius:14px;background:#D3DABB;color:#1E3B2C;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.th.y{background:#FACE63}.th.o{background:#F3C9A6}
+.mpt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mpn{font-size:24px;font-weight:700;line-height:1.2;color:#1E3B2C;margin:0}
+.pm{font-size:24px;line-height:1.2;color:#4F5A52;margin:0}
+.bdg{display:inline-block;align-self:flex-start;font-size:24px;font-weight:700;padding:3px 12px;border-radius:999px;background:#D3DABB;color:#1E3B2C}
+.bdg.g{background:#0E7F53;color:#FAF2E5}
+.cta{background:#0E7F53;color:#FAF2E5;border-radius:16px;text-align:center;padding:12px;font-size:24px;font-weight:800;margin-top:auto}
+.cta.ln{background:transparent;color:#0E7F53;border:2px solid #0E7F53}
+.nw{box-shadow:0 0 0 5px #FACE63}
+.note{background:#E9F0E4;border-radius:16px;padding:12px 14px;font-size:24px;line-height:1.28;color:#1E3B2C}
+.side{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.side .ft{padding:16px 22px}
+.bts{background:#1E3B2C;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:6px}
+.bts .fh{font-size:24px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FACE63;margin:0}
+.bts .fx{font-size:24px;line-height:1.3;color:#FAF2E5;margin:0}
+.lg{display:flex;align-items:center;gap:12px;font-size:24px;color:#4F5A52;margin:0}
+.lg span{width:28px;height:28px;border-radius:8px;box-shadow:0 0 0 5px #FACE63;background:#FFFDF8}
+.pbar{height:14px;border-radius:7px;background:#E9DCC4;position:relative;overflow:hidden}
+.pbar div{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:#DC8B49}
+.pbar div.ok{background:#0E7F53}
+.cmp{display:grid;grid-template-columns:1.1fr 1fr 1fr;font-size:24px;color:#1E3B2C}
+.cmp div{padding:7px 4px;border-bottom:2px solid #E9DCC4}
+.cmp .h{font-weight:800}
+.cmp .w{font-weight:800;color:#0E7F53}
+.env{background:#FACE63;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
+.mqr{flex:none;width:96px;height:96px;background:#FFFDF8;border-radius:8px;padding:8px;display:grid;grid-template-columns:repeat(5,14px);grid-auto-rows:14px;gap:2px}
+.mqr span{display:block;width:14px;height:14px;background:#1E3B2C;border-radius:2px}.mqr span.e{background:transparent}
+.pouch{background:#1E3B2C;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pouch .seal{width:100%;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,#FACE63 0 18px,#DC8B49 18px 26px)}
+.pouch p{color:#FAF2E5;font-size:24px;margin:0}
+.pouch b{font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:500;color:#FAF2E5}
+.ntf{background:#1E3B2C;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ntf .pm{color:#D3DABB}.ntf .mpn{color:#FAF2E5}
+.lock{flex:1;background:linear-gradient(180deg,#2F6B4F,#1E3B2C);border-radius:36px;padding:22px 18px;display:flex;flex-direction:column;gap:12px}
+.lock .tm{font-family:'Fraunces',Georgia,serif;font-size:72px;color:#FAF2E5;text-align:center;margin:14px 0 0;line-height:1}
+.lock .dt{font-size:24px;color:#D3DABB;text-align:center;margin:0 0 12px}
+.lock .ntf{background:#FAF2E5}
+.lock .ntf .pm{color:#4F5A52}.lock .ntf .mpn{color:#1E3B2C}
+.chk{display:flex;align-items:center;gap:10px;font-size:24px;color:#1E3B2C}
+.chk i{font-style:normal;flex:none;width:34px;height:34px;border-radius:17px;border:3px solid #0E7F53;display:flex;align-items:center;justify-content:center;color:#FAF2E5;font-size:22px;font-weight:800}
+.chk i.on{background:#0E7F53}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs span{font-size:24px;font-weight:700;padding:4px 14px;border-radius:999px;background:#F2E7D3;color:#4F5A52}
+.tabs span.on{background:#1E3B2C;color:#FAF2E5}
+.bet .bw{font-size:24px;line-height:1.3;color:#1E3B2C;margin:0;background:#E9DCC4;border-radius:12px;padding:10px 14px}
+.bet.dk .bw{background:#2F6B4F;color:#FAF2E5}
+.cmp .x{display:inline-flex;width:28px;height:28px;border-radius:14px;background:#E9DCC4;color:#4F5A52;align-items:center;justify-content:center;font-size:22px;vertical-align:middle}
+/* ===== hero layer (2026-12-18) ===== */
+.ico{width:44px;height:44px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hb{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#FACE63;color:#1E3B2C;border-radius:999px;font-size:24px;font-weight:800;padding:4px 16px}
+.hb::before{content:"★"}
+.heroes{display:flex;gap:20px;margin-top:8px}
+.hc{flex:1;border:2px solid #2F6B4F;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;color:#FACE63}
+.hc b{font-family:'Fraunces',Georgia,serif;font-size:34px;font-weight:500;color:#FAF2E5}
+.hc p{font-size:24px;line-height:1.3;color:#CFE0D3;margin:0}
+/* answer grid */
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0}
+.ac{background:#F2E7D3;border-radius:20px;padding:20px;display:flex;gap:22px;min-height:0}
+.ac .mini{flex:none;width:250px;background:#1E3B2C;border-radius:30px;padding:8px;display:flex}
+.ac .mini .sc{border-radius:24px;padding:14px 12px;gap:8px}
+.ac .tx{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ac .hn{display:flex;align-items:center;gap:12px;color:#0E7F53}
+.ac .hn b{font-family:'Fraunces',Georgia,serif;font-size:38px;font-weight:500;color:#1E3B2C;line-height:1.05}
+.ac .fear{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:28px;line-height:1.2;color:#1E3B2C;margin:0}
+.ac .does{font-size:24px;line-height:1.3;color:#4F5A52;margin:0}
+.ac .mv2{margin-top:auto;font-size:24px;font-weight:800;color:#0E7F53;border-top:2px solid #E0D2B8;padding-top:8px}
+.strip{display:flex;gap:14px;margin-top:16px}
+.strip div{flex:1;background:#1E3B2C;color:#FAF2E5;border-radius:16px;padding:12px 18px;font-size:24px;line-height:1.3}
+.strip div b{color:#FACE63}
+.strip a,.lnk{color:#0E7F53;font-weight:800;text-decoration:underline}
+.strip div.y{background:#FACE63;color:#1E3B2C;flex:none}
+.strip div.y a{color:#1E3B2C}
+/* scale matrix */
+.scl{display:flex;gap:28px;flex:1;min-height:0}
+.mx{flex:1;display:grid;grid-template-columns:280px repeat(4,1fr);gap:8px;align-content:start}
+.mx div{background:#F2E7D3;border-radius:12px;padding:12px 14px;font-size:24px;line-height:1.25;color:#1E3B2C}
+.mx .ch{background:transparent;font-weight:800;color:#0E7F53;padding:4px 14px}
+.mx .rh{background:#1E3B2C;color:#FAF2E5;font-weight:800;display:flex;align-items:center;gap:10px}
+.mx .rh .ico{width:34px;height:34px;color:#FACE63}
+.mx .lt{background:#E9F0E4}
+.fw{flex:none;width:500px;position:relative}
+.fw .ring{position:absolute;left:70px;top:90px;width:360px;height:360px;border:4px dashed #D3DABB;border-radius:50%}
+.fw .core{position:absolute;left:150px;top:220px;width:200px;text-align:center;font-family:'Fraunces',Georgia,serif;font-size:30px;line-height:1.15;color:#1E3B2C}
+.fw .nd{position:absolute;width:210px;background:#1E3B2C;color:#FAF2E5;border-radius:16px;padding:10px 14px;font-size:24px;line-height:1.25;text-align:center}
+.fw .nd.y{background:#FACE63;color:#1E3B2C}
+.fw .t{position:absolute;left:0;top:0;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0E7F53}
+/* roadmap */
+.rm{display:flex;gap:28px;flex:1;min-height:0}
+.wf{flex:none;width:560px;background:#F2E7D3;border-radius:20px;padding:24px 28px;display:flex;flex-direction:column}
+.wf .bars2{flex:1;display:flex;align-items:flex-end;gap:16px;padding-top:12px;border-bottom:3px solid #E0D2B8}
+.wf .bc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.wf .bv{font-size:24px;font-weight:800;color:#1E3B2C}
+.wf .bb{width:100%;border-radius:10px 10px 0 0;background:#2F6B4F}
+.wf .bb.f{background:transparent}
+.wf .bb.add{background:#FACE63}
+.wf .bb.end{background:#1E3B2C}
+.wf .bls{display:flex;gap:16px;padding-top:8px}
+.wf .bls p{flex:1;font-size:24px;line-height:1.2;color:#4F5A52;text-align:center}
+.qs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.qc{background:#F2E7D3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.qc.now{background:#1E3B2C}
+.qc .qn{font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0E7F53;margin:0}
+.qc.now .qn{color:#FACE63}
+.qc h3{font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:500;line-height:1.1;color:#1E3B2C}
+.qc.now h3{color:#FAF2E5}
+.qc .qi{font-size:24px;line-height:1.28;color:#4F5A52;margin:0}
+.qc.now .qi{color:#CFE0D3}
+.qc .qi b{color:#1E3B2C}.qc.now .qi b{color:#FACE63}
+.qc .qt{margin-top:auto;font-size:24px;font-weight:800;color:#0E7F53;border-top:2px solid #E0D2B8;padding-top:8px}
+.qc.now .qt{color:#D3DABB;border-top-color:#2F6B4F}
+/* spotlight */
+.spot{display:flex;gap:44px;flex:1;min-height:0}
+.bigph{flex:none;width:460px;background:#1E3B2C;border-radius:52px;padding:12px;display:flex}
+.bigph .sc{border-radius:42px;padding:26px 22px;gap:14px}
+.cn{display:inline-flex;flex:none;width:38px;height:38px;border-radius:19px;background:#FACE63;color:#1E3B2C;font-size:24px;font-weight:800;align-items:center;justify-content:center}
+.hero{box-shadow:0 0 0 5px #FACE63}
+.dim{opacity:.45}
+.spr{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.co{display:flex;gap:16px;align-items:flex-start}
+.co .cn{width:48px;height:48px;border-radius:24px;font-size:26px}
+.co h4{font-size:30px;font-weight:800;color:#1E3B2C;margin:0 0 2px}
+.co p{font-size:26px;line-height:1.3;color:#4F5A52;margin:0}
+.ba{display:flex;gap:14px;margin-top:auto}
+.ba div{flex:1;border-radius:16px;padding:14px 20px}
+.ba .bf{background:#F2E7D3}.ba .af{background:#1E3B2C}
+.ba .l{font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px;color:#6E746C}
+.ba .af .l{color:#FACE63}
+.ba q{display:block;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:28px;line-height:1.2;color:#1E3B2C;quotes:"“" "”" "‘" "’"}
+.ba .af q{color:#FAF2E5}
+.kr{display:flex;gap:14px}
+.kr div{flex:1;border:2px solid #E0D2B8;border-radius:16px;padding:12px 20px;font-size:24px;line-height:1.3;color:#1E3B2C}
+.kr div .l{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0E7F53}
+/* envelope */
+.envw{flex:none;width:820px;display:flex;gap:22px;align-items:stretch}
+.envp{flex:1;display:flex;flex-direction:column;gap:12px}
+.envp .sl{margin:0}
+.envb{position:relative;height:250px;background:#FACE63;border-radius:18px;overflow:hidden}
+.envb .flap{position:absolute;left:0;top:0;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-top:130px solid #E9B941}
+.envb .lbl{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:'Fraunces',Georgia,serif;font-size:30px;color:#1E3B2C}
+.envb .lbl small{display:block;font-family:'Manrope',Arial,sans-serif;font-size:24px;color:#1E3B2C}
+.letter{flex:1;background:#FFFDF8;border:2px solid #E9DCC4;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 0 #E9DCC4}
+.letter p{font-size:24px;line-height:1.3;color:#1E3B2C;margin:0}
+.letter .sig{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px}
+.letter .qrw{display:flex;gap:12px;align-items:center;margin-top:auto}
+.bigph.sm{width:380px}
+.chkr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:24px;color:#1E3B2C;border-bottom:2px solid #E9DCC4;padding:6px 0}
+.chkr b{color:#0E7F53}
+/* compare big */
+.cmp2{display:grid;grid-template-columns:1.15fr 1fr 1fr;font-size:24px;color:#1E3B2C}
+.cmp2>div{padding:9px 6px;border-bottom:2px solid #E9DCC4}
+.cmp2 .h{font-weight:800;line-height:1.2}
+.cmp2 .w{font-weight:800;color:#0E7F53;background:#E9F0E4;border-radius:8px}
+.xx{display:inline-flex;width:30px;height:30px;border-radius:15px;background:#E9DCC4;color:#4F5A52;align-items:center;justify-content:center;font-size:22px;margin-left:6px;vertical-align:middle}
+.story{display:flex;gap:10px;align-items:center}
+.story div{flex:1;background:#F2E7D3;border-radius:14px;padding:10px 14px;font-size:24px;line-height:1.25;color:#1E3B2C}
+.story div b{display:block;color:#0E7F53}
+.story span{font-size:28px;color:#6E746C}
+.fw2{flex:none;width:440px;display:flex;flex-direction:column;gap:4px}
+.fw2 .t{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0E7F53;margin:0 0 6px}
+.fw2 .fs{background:#1E3B2C;color:#FAF2E5;border-radius:14px;padding:12px 18px;font-size:24px;line-height:1.25}
+.fw2 .fs.y{background:#FACE63;color:#1E3B2C;font-weight:700}
+.fw2 .ar{font-size:26px;color:#0E7F53;text-align:center;margin:0;line-height:1.1;font-weight:800}
+.ans5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;flex:1;min-height:0}
+.ac5{background:#F2E7D3;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ac5 .mini5{height:200px;flex:none;background:#1E3B2C;border-radius:26px;padding:7px;display:flex}
+.ac5 .mini5 .sc{border-radius:20px;padding:12px;gap:8px;justify-content:center}
+.ac5 .hn{display:flex;align-items:center;gap:10px;color:#0E7F53;margin-top:4px}
+.ac5 .hn .ico{width:36px;height:36px}
+.ac5 .hn b{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:500;color:#1E3B2C;line-height:1.05}
+.ac5 .fear{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px;line-height:1.2;color:#1E3B2C;margin:0}
+.ac5 .does{font-size:24px;line-height:1.28;color:#4F5A52;margin:0}
+.ac5 .mv2{margin-top:auto;font-size:24px;font-weight:800;line-height:1.25;color:#0E7F53;border-top:2px solid #E0D2B8;padding-top:8px}
+.vid{position:relative;background:linear-gradient(160deg,#2F6B4F,#1E3B2C);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:120px}
+.vid p{font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.15;color:#FAF2E5;margin:0}
+.vid .play{position:absolute;top:12px;left:14px;width:44px;height:44px;border-radius:22px;background:#FACE63;color:#1E3B2C;display:flex;align-items:center;justify-content:center;font-size:24px}
+.vid .dur{position:absolute;top:14px;right:14px;font-size:24px;color:#D3DABB}
+
+</style>
+<script>
+function fit(){var w=Math.min(window.innerWidth-32,1920),s=w/1920;document.querySelectorAll('section').forEach(function(e){e.style.transform='scale('+s+')';e.style.marginBottom=(24-1080*(1-s))+'px';e.style.marginLeft=((window.innerWidth-w)/2)+'px'})}
+window.addEventListener('resize',fit);window.addEventListener('load',function(){if(!matchMedia('print').matches)fit()});
+</script>
+</head><body>
+<section id="cover" class="dark">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<p class="eyebrow">FirstClub · Health &amp; Supplements · 12-month plan</p>
+<h1 style="font-size:96px">The place you trust for supplements</h1>
+<p class="lead" style="width:1500px">From 3.8% to 8% of customers buying H&amp;S in 12 months, with zero discounts. Five features get us there.</p>
+<div class="heroes">
+<div class="hc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="30" rx="5"/><path d="M8 19h32M16 6v8M32 6v8M18 30l5 5 9-10"/></svg><b>Freshness Promise</b><p>Months left, on every product page</p></div>
+<div class="hc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="4"/><path d="M6 14l18 13 18-13"/></svg><b>Proof Envelope</b><p>A batch QR in every H&amp;S box</p></div>
+<div class="hc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="15" height="28" rx="3"/><rect x="27" y="10" width="15" height="28" rx="3"/><path d="M10 18h7M10 24h7M31 18h7M31 24h7"/></svg><b>Compare</b><p>Any two products, label facts side by side</p></div>
+<div class="hc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></svg><b>Health Tracker</b><p>Knows when the family will run out</p></div>
+<div class="hc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="5"/><path d="M20 18l10 6-10 6z"/></svg><b>Know What’s Inside</b><p>Short videos on which tests matter</p></div>
+</div></div>
+<p class="source">PM case study · December 2026 · <a class="lnk" style="color:#FACE63" href="https://mannya0809.github.io/health-and-supplements-growth/prototype/">Try the clickable prototype</a></p>
+</section>
+<section id="answer" class="foot">
+<p class="eyebrow">The answer on one page</p>
+<h2 style="margin-bottom:22px;font-size:56px">Five features answer the five fears that send customers away</h2>
+<div class="ans5">
+<div class="ac5"><div class="mini5"><div class="sc"><div class="vid hero"><span class="play">▶</span><p>What’s in your whey?</p></div></div></div><div class="hn"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="5"/><path d="M20 18l10 6-10 6z"/></svg><b>Know What’s Inside</b></div><p class="fear">“What should I even look for?”</p><p class="does">Stories at app open and in the cart.</p><p class="mv2">First protein order +3 pts</p></div>
+<div class="ac5"><div class="mini5"><div class="sc"><p class="st">Probiotic</p><div class="mpc col hero" style="padding:8px"><p class="mpn">Fresh: 14 months left</p><div class="pbar"><div class="ok" style="width:85%"></div></div></div></div></div><div class="hn"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="30" rx="5"/><path d="M8 19h32M16 6v8M32 6v8M18 30l5 5 9-10"/></svg><b>Freshness Promise</b></div><p class="fear">“Is it fresh?”</p><p class="does">Months left on the product page. Only stock with 6+ months is listed.</p><p class="mv2">Short-expiry complaints 2.5 → 1.25 per 1,000</p></div>
+<div class="ac5"><div class="mini5"><div class="sc"><div class="env hero" style="padding:10px;gap:10px"><div class="mqr"><span></span><span></span><span class="e"></span><span></span><span></span><span></span><span class="e"></span><span></span><span class="e"></span><span></span><span class="e"></span><span></span><span class="e"></span><span></span><span></span><span class="e"></span><span></span><span class="e"></span><span class="e"></span><span></span><span></span><span></span><span></span><span class="e"></span><span></span></div><p class="mpn">Batch B2417 ✓</p></div></div></div><div class="hn"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="4"/><path d="M6 14l18 13 18-13"/></svg><b>Proof Envelope</b></div><p class="fear">“Is it real?”</p><p class="does">A letter and QR in every H&amp;S box. Scan to see that exact batch.</p><p class="mv2">“Genuine?” complaints 0.67 → 0.4 per 1,000</p></div>
+<div class="ac5"><div class="mini5"><div class="sc"><div class="cmp hero" style="padding:4px"><div class="h"></div><div class="h">A</div><div class="h">B</div><div>Protein</div><div class="w">24 g</div><div>21 g</div><div>Scoop</div><div>₹110</div><div class="w">₹96</div></div></div></div><div class="hn"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="15" height="28" rx="3"/><rect x="27" y="10" width="15" height="28" rx="3"/><path d="M10 18h7M10 24h7M31 18h7M31 24h7"/></svg><b>Compare</b></div><p class="fear">“Which one is right?”</p><p class="does">Any two products side by side: label facts, tested, price per scoop.</p><p class="mv2">Vitamins page → cart 7% → 12%</p></div>
+<div class="ac5"><div class="mini5"><div class="sc"><div class="mpc col" style="padding:8px"><p class="mpn">Vitamin D3</p><div class="pbar"><div style="width:20%"></div></div></div><div class="ntf hero" style="padding:10px"><p class="mpn">Runs out Friday</p></div></div></div><div class="hn"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></svg><b>Health Tracker</b></div><p class="fear">“I forgot, then ran out.”</p><p class="does">Family profiles, a daily tick, days left, a nudge before it runs out.</p><p class="mv2">Repeat within 90 days 27% → 35%</p></div>
+</div>
+<div class="strip"><div><b>Who:</b> win 1.2–1.7 lakh customers who buy supplements elsewhere (Priya first), and keep the 9,800 who buy once.</div><div><b>North star:</b> customers with 2+ H&amp;S orders in 90 days. No discounts.</div><div class="y"><a href="https://mannya0809.github.io/health-and-supplements-growth/prototype/">Try the prototype →</a></div></div>
+<p class="source">Targets are 90-day assumptions. Case data pack B, C, E, G. Lab testing is a proposal.</p>
+</section>
+<section id="problem" class="foot">
+<p class="eyebrow">The problem</p>
+<h2>Our customers take supplements, but buy them elsewhere</h2>
+<div class="stats">
+<div class="stat hot"><p class="n2">3.8%</p><p>of customers buy H&amp;S</p></div>
+<div class="stat"><p class="n2">1.3%</p><p>of store sales</p></div>
+<div class="stat hot"><p class="n2">73%</p><p>of first buyers don’t return</p></div>
+<div class="stat"><p class="n2">1.8×</p><p>store complaint rate</p></div>
+</div>
+<p class="sub">Why supplement takers buy elsewhere</p>
+<div class="bars tight">
+<div class="bar-row"><p class="lbl">Didn’t know we sell them</p><div class="track"><div class="fill" style="left:0;width:68%"></div></div><p class="val">34%</p><span class="chip tag">Awareness</span></div>
+<div class="bar-row"><p class="lbl">My brand isn’t there</p><div class="track"><div class="fill" style="left:0;width:62%"></div></div><p class="val">31%</p><span class="chip tag">Range</span></div>
+<div class="bar-row"><p class="lbl">Want reviews first</p><div class="track"><div class="fill" style="left:0;width:54%"></div></div><p class="val">27%</p><span class="chip tag">Trust</span></div>
+<div class="bar-row"><p class="lbl">Costs less elsewhere</p><div class="track"><div class="fill price" style="left:0;width:58%"></div></div><p class="val">29%</p><span class="chip mute tag">Price: no discounts</span></div>
+</div>
+<p class="source">Case data pack A, B, E, F, G (90 days). Bars: survey average across 4 segments, weighted by size (n=640), 0–50% scale. Segment ranges: 21–46%, 19–48%, 12–34%, 15–44%.</p>
+</section>
+
+<section id="cohorts" class="foot">
+<p class="eyebrow">Who to win, and who to keep</p>
+<h2 style="margin-bottom:24px;font-size:56px">Win those who buy elsewhere, keep those who buy once</h2>
+<div class="g" style="gap:12px">
+<div></div>
+<p class="gh">Buys H&amp;S on FirstClub</p>
+<p class="gh">Takes supplements, buys elsewhere</p>
+<p class="gh">Doesn’t take supplements</p>
+<p class="gr">FirstClub customer</p>
+<div class="cell win"><p class="coh">9,800 buyers</p><p class="cw">73% don’t come back in 90 days: a leaky bucket</p><span class="chip">2 · Keep them</span></div>
+<div class="cell win"><p class="coh">Est. 1.2–1.7 lakh</p><p class="cw">Already believe in supplements, already use our app</p><span class="chip">1 · Win them</span></div>
+<div class="cell"><p class="coh">Rest of our base</p><p class="cw">Trust home remedies. Needs a belief change.</p><span class="chip mute">Later</span></div>
+<p class="gr">Not a customer</p>
+<div class="cell na"><p style="color:#6E746C">Not possible</p></div>
+<div class="cell"><p class="coh">Chemist buyers</p><p class="cw">Must join the app first. Only 9% buy H&amp;S on order 1.</p><span class="chip mute">Out of scope</span></div>
+<div class="cell"><p class="coh">Non-users</p><p class="cw">Two jumps: join the app, then believe</p><span class="chip mute">Skip</span></div>
+</div>
+<div style="display:grid;grid-template-columns:260px 1fr 1fr;gap:12px;margin-top:16px">
+<p class="gr" style="font-size:26px">One plan, both jobs</p>
+<div style="background:#1E3B2C;border-radius:20px;padding:18px 28px;color:#FAF2E5;font-size:24px;line-height:1.35"><b style="color:#FACE63">1 · Win:</b> Know What’s Inside reaches them at app open and in the cart. Proof Envelope and Compare earn the first order.</div>
+<div style="background:#1E3B2C;border-radius:20px;padding:18px 28px;color:#FAF2E5;font-size:24px;line-height:1.35"><b style="color:#FACE63">2 · Keep:</b> Freshness Promise fixes the bad first order (41% of complaints are short expiry). Health Tracker brings them back: repeat 27% → 35%.</div>
+</div>
+<p class="source">Case data pack B, F, G. Estimate assumes 50–70% of 2.6 lakh customers take supplements, minus today’s H&amp;S buyers.</p>
+</section>
+
+<section id="priya" class="foot">
+<p class="eyebrow">Persona 1 of 3</p>
+<h2 style="margin-bottom:32px">Priya: “I didn’t even know you sell this.”</h2>
+<div class="pd-wrap">
+<div class="who-card"><div class="av">P</div><p class="pn">Priya, 34</p><div class="tags"><span class="chip">HSR Layout</span><span class="chip">8 yrs in Bengaluru</span><span class="chip">Moved from Pune</span></div><p class="meta"><b>Product designer</b>, mum of Aarav, 6.</p><p class="meta">Orders milk and fruit on FirstClub 3× a week.</p><p class="meta">Buys Aarav’s supplements on a marketplace, after reading reviews.</p></div>
+<div class="right">
+<p class="lbl2">A real moment · Sunday night, after a paediatrician visit</p>
+<div class="journey"><div class="js"><p class="jn">1 · AT THE CLINIC</p><p class="jt">Doctor: “Aarav is low on vitamin D. Start drops.”</p></div><div class="js stuck"><p class="jn">2 · ON FIRSTCLUB · STUCK</p><p class="jt">Ordering Monday’s milk. Sees no supplements, assumes FC doesn’t sell them.</p></div><div class="js stuck"><p class="jn">3 · ON A MARKETPLACE · STUCK</p><p class="jt">Searches “kids vitamin D drops”. Dozens of options, can’t tell which is safe.</p></div><div class="js stuck"><p class="jn">4 · ON A MARKETPLACE · STUCK</p><p class="jt">Picks the one with most reviews, then worries it’s fake or near expiry.</p></div></div>
+<p class="lbl2">What hurts, in their words</p>
+<div class="pains3"><div class="pq"><p class="q">“I didn’t even know you sell this.”</p><p class="qd">46% of parents</p></div><div class="pq"><p class="q">“Nothing tells me other parents trust it.”</p><p class="qd">34% want reviews</p></div><div class="pq"><p class="q">“Is it real? When does it expire?”</p><p class="qd">21% unsure it’s genuine</p></div></div>
+</div>
+</div>
+<p class="source">Illustrative persona. Case data pack E (parents, n=170): 38% buy mostly on a marketplace.</p>
+</section>
+
+<section id="ramesh" class="foot">
+<p class="eyebrow">Persona 2 of 3</p>
+<h2 style="margin-bottom:32px">Ramesh: “I take what my doctor writes. Nothing else.”</h2>
+<div class="pd-wrap">
+<div class="who-card"><div class="av">R</div><p class="pn">Ramesh, 52</p><div class="tags"><span class="chip">Jayanagar</span><span class="chip">Born in Bengaluru</span></div><p class="meta"><b>Bank branch manager.</b> Lives with his wife and daughter.</p><p class="meta">Takes vitamin D and B12 every day, on his doctor’s prescription.</p><p class="meta">His daughter orders the family’s groceries on FirstClub.</p></div>
+<div class="right">
+<p class="lbl2">A real moment · First of the month, the strip runs out</p>
+<div class="journey"><div class="js"><p class="jn">1 · AT HOME</p><p class="jt">His B12 strip is empty. He can’t skip a day.</p></div><div class="js"><p class="jn">2 · AT HIS PHARMACY</p><p class="jt">The chemist he’s used for 20 years knows his brand. He buys a month’s strip.</p></div><div class="js stuck"><p class="jn">3 · ON FIRSTCLUB · STUCK</p><p class="jt">His daughter’s grocery order arrives. Nobody thinks to add his pills.</p></div><div class="js"><p class="jn">4 · WHAT WOULD SWITCH HIM</p><p class="jt">The exact brand his doctor wrote, arriving every month, on time.</p></div></div>
+<p class="lbl2">What hurts, in their words</p>
+<div class="pains3"><div class="pq"><p class="q">“I take what my doctor writes. Nothing else.”</p><p class="qd">41% of 45+</p></div><div class="pq"><p class="q">“I can’t run out. I need it every month.”</p><p class="qd">88% take one daily</p></div><div class="pq"><p class="q">“I didn’t know FirstClub had these.”</p><p class="qd">38% of 45+</p></div></div>
+</div>
+</div>
+<p class="source">Illustrative persona. Case data pack E (aged 45+, n=130): 51% buy mostly at a pharmacy.</p>
+</section>
+
+<section id="vikram" class="foot">
+<p class="eyebrow">Persona 3 of 3</p>
+<h2 style="margin-bottom:20px">Vikram: “Same tub, ₹800 less online.”</h2>
+<div class="pd-wrap">
+<div class="who-card"><div class="av">V</div><p class="pn">Vikram, 27</p><div class="tags"><span class="chip">Koramangala</span><span class="chip">4 yrs in Bengaluru</span><span class="chip">Moved from Lucknow</span></div><p class="meta"><b>Software engineer</b>, lives with two flatmates.</p><p class="meta">Gym 5 days a week. Takes whey and creatine.</p><p class="meta">Buys protein bars on FirstClub, but compares tub prices on 2 apps.</p></div>
+<div class="right" style="gap:14px">
+<p class="lbl2">A real moment · 11 pm, the whey tub is nearly empty</p>
+<div class="journey"><div class="js"><p class="jn">1 · AT HOME, 11 PM</p><p class="jt">Scoops the last of his whey. Needs a new tub before Monday.</p></div><div class="js stuck"><p class="jn">2 · ON FIRSTCLUB · STUCK</p><p class="jt">Searches “whey protein”. His brand and flavour aren’t there.</p></div><div class="js stuck"><p class="jn">3 · ON A MARKETPLACE · STUCK</p><p class="jt">Finds the same 1 kg tub for ₹2,499 vs ₹3,299 on FC.</p></div><div class="js"><p class="jn">4 · ON A MARKETPLACE</p><p class="jt">Buys a 2 kg pack on sale. Won’t need to buy again for 2 months.</p></div></div>
+<p class="lbl2">What hurts, in their words</p>
+<div class="pains3"><div class="pq"><p class="q">“My brand and flavour aren’t here.”</p><p class="qd">48% of fitness buyers</p></div><div class="pq"><p class="q">“Same tub, ₹800 less online.”</p><p class="qd">44% say it costs less elsewhere</p></div><div class="pq"><p class="q">“I stock up when there’s a sale.”</p><p class="qd">29% buy in bulk</p></div></div>
+<p class="lbl2">“My brand isn’t here” has two causes</p>
+<div class="split">
+<div class="sp"><p class="st">Not stocked yet</p><p class="sf">Fix: add the brand</p></div>
+<div class="sp chk"><p class="st">Didn’t pass our checks (assumption)</p><p class="sf">Fix: show why, offer a swap that passed</p></div>
+</div>
+</div>
+</div>
+<p class="source">Illustrative persona. Case data C, D, E (fitness n=240). Case doesn’t say why brands are missing.</p>
+</section>
+
+<section id="pick" class="foot">
+<p class="eyebrow">Which persona first · to discuss</p>
+<h2 style="margin-bottom:36px">We design for Priya first</h2>
+<table class="t">
+<tr><th></th><th>Priya · parent</th><th>Ramesh · 45+</th><th>Vikram · fitness</th></tr>
+<tr><td>Didn’t know we sell H&amp;S</td><td class="c">46%</td><td>38%</td><td>21%</td></tr>
+<tr><td>Says it costs less elsewhere</td><td class="c">18%</td><td>15%</td><td>44%</td></tr>
+<tr><td>Doctor decides</td><td class="c">12%</td><td>41%</td><td>4%</td></tr>
+<tr><td>Fixable without discounts?</td><td class="c y">Yes: awareness, trust</td><td>Partly: needs the doctor</td><td class="n">Hard: price and brands</td></tr>
+<tr class="win"><td>Call</td><td>Design for first</td><td>Second: the refill play</td><td>Later</td></tr>
+</table>
+<p class="lead" style="margin-top:auto">Priya’s blockers are about not knowing and not trusting. That’s exactly what a quality-first app can fix.</p>
+<p class="source">FirstClub survey, case data pack E.</p>
+</section>
+
+<section id="spfresh" class="foot">
+<p class="eyebrow">Feature 1 · Freshness Promise</p>
+<h2 style="margin-bottom:24px;font-size:56px">Freshness Promise: see how fresh it is before you buy</h2>
+<div class="spot"><div class="bigph"><div class="sc"><div class="ah"><b>‹ Gut probiotic</b><span>30 min</span></div>
+<div class="dim" style="height:90px;border-radius:18px;background:#D3DABB;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:40px;color:#1E3B2C">PB</div>
+<p class="mpn">Gut probiotic, 30 capsules · ₹759</p>
+<div class="mpc col hero"><p class="mpn"><span class="cn">1</span> Fresh: 14 months left</p><div class="pbar"><div class="ok" style="width:85%"></div></div><p class="pm">Expires Feb 2028 · 14 of 18 months</p></div>
+<p class="pm"><span class="cn" style="width:30px;height:30px">2</span> <span class="bdg g">Packed in a sealed pouch</span></p>
+<p class="pm"><span class="cn" style="width:30px;height:30px">3</span> Only stock with 6+ months left is listed</p>
+<div class="cta">Add to cart</div></div></div>
+<div class="spr"><div class="co"><span class="cn">1</span><div><h4>Months left, on the product page</h4><p>A freshness bar and the expiry date, before you pay. Shown on the product page only.</p></div></div><div class="co"><span class="cn">2</span><div><h4>Sealed pouch</h4><p>Every H&amp;S order is packed in a tamper-evident pouch, with a seal check at the door.</p></div></div><div class="co"><span class="cn">3</span><div><h4>A shelf-life rule, agreed with brands</h4><p>List only stock with 6+ months, or half its label life. Brands agree to ship fresh and take back near-expiry, never on sale. Trade-off: more stock-outs, so smaller, more frequent orders.</p></div></div>
+<div class="ba"><div class="bf"><p class="l">Before</p><q>My probiotic came with barely 4 months left.</q></div><div class="af"><p class="l">After</p><q>14 months left. I can see it before I pay.</q></div></div>
+<div class="kr"><div style="flex:1.4"><span class="l">Why</span>41% of H&amp;S complaints are short expiry. Gut health arrives with 4 of 12–18 months left.</div><div><span class="l">Moves</span>Short-expiry complaints: 2.5 → 1.25 per 1,000 units</div><div><span class="l">See it</span><a class="lnk" href="https://mannya0809.github.io/health-and-supplements-growth/prototype/#freshness">Prototype</a> · flow “Freshness Promise”</div></div>
+</div></div>
+<p class="source">Case data pack G: 41% of H&amp;S complaints are short expiry; gut health arrives with a median 4 months left. Screens are a sketch.</p>
+</section>
+<section id="spenv" class="foot">
+<p class="eyebrow">Feature 2 · Proof Envelope</p>
+<h2 style="margin-bottom:24px;font-size:56px">Proof Envelope: every H&amp;S box carries its own proof</h2>
+<a href="https://mannya0809.github.io/health-and-supplements-growth/prototype/proof-envelope-sketch.html" style="display:block;width:1440px;margin:8px auto 0"><img src="proof-envelope-storyboard.png" alt="Storyboard: 1 at the door, a sealed health pouch with a FirstClub envelope on top; 2 open the letter, with brand, batch, expiry and a QR; 3 scan the QR with the phone camera, no login; 4 see the proof for that exact batch: label, lab test, batch number, source and expiry" style="width:1440px;height:475px;object-fit:contain;display:block"></a>
+<div class="kr" style="margin-top:16px"><div style="flex:1.4"><span class="l">Why</span>21% of parents are unsure it’s genuine. 25 of 36 Indian protein powders had less protein than labelled.</div><div><span class="l">Moves</span>“Is it genuine?” complaints: 0.67 → 0.4 per 1,000 units</div><div style="flex:1.2"><span class="l">See it</span><a class="lnk" href="https://mannya0809.github.io/health-and-supplements-growth/prototype/proof-envelope-sketch.html">Envelope sketch</a> · <a class="lnk" href="https://mannya0809.github.io/health-and-supplements-growth/prototype/#envelope">Prototype</a> flow “Proof Envelope”</div></div>
+<p class="source">Case data pack E: 21% of parents unsure it’s genuine; G: 11% of H&amp;S complaints ask if it’s genuine. Philips et al., Medicine 2024. Batch and lab details are placeholders; lab testing is a proposal.</p>
+</section>
+
+<section id="spcmp" class="foot">
+<p class="eyebrow">Feature 3 · Compare</p>
+<h2 style="margin-bottom:24px;font-size:56px">Compare: pick the right one on facts, not on discounts</h2>
+<div class="spot"><div class="bigph"><div class="sc"><div class="ah"><b>Compare whey</b><span>2 of 2</span></div>
+<div class="cmp2 hero" style="border-radius:12px;padding:4px"><div class="h"></div><div class="h">Brand A<span class="xx">×</span></div><div class="h">Brand B<span class="xx">×</span></div>
+<div>Protein / scoop</div><div class="w">24 g</div><div>21 g</div>
+<div>Sugar</div><div class="w">1 g</div><div>4 g</div>
+<div>Lab-tested</div><div class="w">Yes</div><div class="w">Yes</div>
+<div>Rating</div><div class="w">4.6</div><div>4.3</div>
+<div>Per scoop</div><div>₹110</div><div class="w">₹96</div></div>
+<p class="pm"><span class="cn" style="width:30px;height:30px">1</span> × removes one, + adds any other</p>
+<p class="pm"><span class="cn" style="width:30px;height:30px">2</span> Better value is highlighted</p>
+<div style="display:flex;gap:10px;margin-top:auto"><div class="cta" style="flex:1">Add A</div><div class="cta" style="flex:1">Add B</div></div>
+<p class="pm" style="text-align:center"><span class="cn" style="width:30px;height:30px">3</span> Add either one</p></div></div>
+<div class="spr"><div class="co"><span class="cn">1</span><div><h4>Any two products</h4><p>× removes a product, + picks any other in the same category.</p></div></div><div class="co"><span class="cn">2</span><div><h4>Label facts, side by side</h4><p>Protein, sugar, tested, rating, price per scoop. No health claims.</p></div></div><div class="co"><span class="cn">3</span><div><h4>Why it fits no discounts</h4><p>It justifies the price instead of cutting it. ₹110 a scoop is easier to accept than ₹3,299 a tub.</p></div></div>
+<div class="ba"><div class="bf"><p class="l">Before</p><q>Dozens of options. I can’t tell which is right.</q></div><div class="af"><p class="l">After</p><q>24 g protein, 1 g sugar, tested. ₹110 a scoop.</q></div></div>
+<div class="kr"><div style="flex:1.4"><span class="l">Why</span>Vitamins page → cart is 7% vs 27% store-wide. Facts have to justify a 6–39% higher price.</div><div><span class="l">Moves</span>Product page → add to cart: vitamins 7% → 12%, protein 11% → 16%</div><div><span class="l">See it</span><a class="lnk" href="https://mannya0809.github.io/health-and-supplements-growth/prototype/#compare">Prototype</a> · flow “Compare”</div></div>
+</div></div>
+<p class="source">Case data pack B: product page → add to cart is 27% store-wide. Product values are placeholders.</p>
+</section>
+<section id="sptrk" class="foot">
+<p class="eyebrow">Feature 4 · Health Tracker</p>
+<h2 style="margin-bottom:24px;font-size:56px">Health Tracker: knows when the family will run out</h2>
+<div class="spot"><div class="bigph"><div class="sc"><div class="ah"><b>Health Tracker</b><span>Today</span></div>
+<div class="tabs hero" style="border-radius:999px"><span class="cn" style="width:32px;height:32px">1</span><span>Priya</span><span class="on">Aarav</span><span>Papa</span><span>+</span></div>
+<div class="chk"><i class="on">✓</i>Vitamin D · Aarav</div><div class="chk"><i></i>Probiotic · Priya</div>
+<div class="mpc col hero"><p class="mpn"><span class="cn" style="width:32px;height:32px">2</span> Vitamin D3 drops</p><div class="pbar"><div style="width:20%"></div></div><p class="pm">6 days left · from pack size and dose</p></div>
+<div class="ntf hero"><p class="pm">FirstClub · Wed 9:00 <span class="cn" style="width:30px;height:30px">3</span></p><p class="mpn">Aarav’s vitamin D runs out Friday.</p><p class="pm">Reorder now, here in 30 min.</p></div></div></div>
+<div class="spr"><div class="co"><span class="cn">1</span><div><h4>One tracker for the family</h4><p>Profiles for Priya, Aarav and her father. Ramesh gets his daily B12 reminder.</p></div></div><div class="co"><span class="cn">2</span><div><h4>A daily tick and days left</h4><p>Days left come from pack size and the dose they set.</p></div></div><div class="co"><span class="cn">3</span><div><h4>A nudge before it runs out</h4><p>Three days early, one tap to reorder. A reminder, not a coupon.</p></div></div>
+<div class="ba"><div class="bf"><p class="l">Before</p><q>I forget to give it, then we run out.</q></div><div class="af"><p class="l">After</p><q>Mon: ticked. Wed: reminded. Thu: new pack.</q></div></div>
+<div class="kr"><div style="flex:1.4"><span class="l">Why</span>Only 27% of first H&amp;S buyers buy again in 90 days. Dairy repeats 55% in 60 days.</div><div><span class="l">Moves</span>Repeat within 90 days: 27% → 35%</div><div><span class="l">See it</span><a class="lnk" href="https://mannya0809.github.io/health-and-supplements-growth/prototype/#tracker">Prototype</a> · flow “Health Tracker”</div></div>
+</div></div>
+<p class="source">Case data pack F: 27% of first H&amp;S buyers buy again in 90 days; B: vitamins 60-day repeat 15% vs dairy 55%. Measured with a holdout. Screens are a sketch.</p>
+</section>
+<section id="spkno" class="foot">
+<p class="eyebrow">Feature 5 · Know What’s Inside</p>
+<h2 style="margin-bottom:24px;font-size:56px">Know What’s Inside: reach buyers who never search here (Cross-sell)</h2>
+<div class="spot"><div class="bigph"><div class="sc"><div class="ah"><b>FirstClub</b><span>30 min</span></div>
+<div class="vid hero" style="height:130px"><span class="play">▶</span><p><span class="cn" style="width:30px;height:30px">1</span> Which tests should your protein pass?</p><span class="dur">0:45</span></div>
+<div class="mpc col hero"><p class="mpn"><span class="cn" style="width:32px;height:32px">2</span> In your cart</p><p class="pm">Protein bars ×2 · High protein milk</p><p class="pm" style="color:#0E7F53;font-weight:700">▶ 45 sec: is your whey tested?</p></div>
+<div class="mpc col hero"><p class="mpn"><span class="cn" style="width:32px;height:32px">3</span> Check the tub you use now</p>
+<div class="chk"><i class="on">✓</i>Protein per scoop on the label</div><div class="chk"><i></i>Lab test for protein content</div><div class="chk"><i></i>Heavy metals and aflatoxin test</div></div></div></div>
+<div class="spr"><div class="co"><span class="cn">1</span><div><h4>At app open, for the right shoppers</h4><p>One story, at most once a week, for customers who buy protein foods here (bars, high-protein milk, paneer) but buy their protein powder elsewhere.</p></div></div><div class="co"><span class="cn">2</span><div><h4>In the cart, next to protein foods</h4><p>A 45-second story beside protein bars or high-protein milk. They never search “protein” here, so we don’t wait for them to.</p></div></div><div class="co"><span class="cn">3</span><div><h4>A checklist for the tub they use now</h4><p>What the label should show and which lab tests matter. It ends on lab-tested picks, priced per scoop. Label facts only, no health claims.</p></div></div>
+<div class="ba"><div class="bf"><p class="l">Before</p><q>Why pay more here for the same tub?</q></div><div class="af"><p class="l">After</p><q>Now I know what my tub was never tested for.</q></div></div>
+<div class="kr"><div style="flex:1.4"><span class="l">Why</span>Only 4% of fitness buyers buy supplements mostly here, yet they search “high protein milk” 4,800 times a week.</div><div><span class="l">Moves</span>First protein order from reached shoppers: +3 points vs holdout</div><div><span class="l">See it</span><a class="lnk" href="https://mannya0809.github.io/health-and-supplements-growth/prototype/#learn">Prototype</a> · flow “Know What’s Inside”</div></div>
+</div></div>
+<p class="source" style="bottom:0">Case data pack C: “protein bar” 3,030 and “high protein milk” 4,800 searches a week; E: 4% of fitness buyers buy mostly on FirstClub. Study: Philips et al., Medicine 2024;103(14). Screens are a sketch.</p>
+</section>
+<section id="scale" class="foot">
+<p class="eyebrow">Why this scales</p>
+<h2 style="margin-bottom:22px;font-size:56px">Built once, the five features work for every customer</h2>
+<div class="scl">
+<div class="mx">
+<div class="ch"></div><div class="ch">Priya · parent</div><div class="ch">Ramesh · 45+</div><div class="ch">Vikram · fitness</div><div class="ch">Later</div>
+<div class="rh"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="5"/><path d="M20 18l10 6-10 6z"/></svg>Know What’s Inside</div><div>Which vitamin D for a 6-year-old</div><div>What his B12 should contain</div><div>What his current tub was tested for</div><div class="lt">Vitamins, kids, probiotics, women’s health</div>
+<div class="rh"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="30" rx="5"/><path d="M8 19h32M16 6v8M32 6v8M18 30l5 5 9-10"/></svg>Freshness Promise</div><div>Kids’ drops, 14 months left</div><div>B12 strip, never short-dated</div><div>Whey, months left before he buys</div><div class="lt">Applies to every new SKU</div>
+<div class="rh"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="4"/><path d="M6 14l18 13 18-13"/></svg>Proof Envelope</div><div>“Is it real?” answered</div><div>Same batch as his doctor’s brand</div><div>Lab report for his protein</div><div class="lt">Every new brand ships with batch proof</div>
+<div class="rh"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="15" height="28" rx="3"/><rect x="27" y="10" width="15" height="28" rx="3"/><path d="M10 18h7M10 24h7M31 18h7M31 24h7"/></svg>Compare</div><div>Which kids’ vitamin D</div><div>Same salt, two brands</div><div>Protein per scoop</div><div class="lt">Any two products in a category</div>
+<div class="rh"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></svg>Health Tracker</div><div>Aarav’s profile, run-out nudge</div><div>Daily B12 dose reminder</div><div>Protein goal in grams</div><div class="lt">Women’s health, period tracker</div>
+</div>
+<div class="fw2"><p class="t">The flywheel</p>
+<div class="fs y">1 · A fresh, sealed first box</div><p class="ar">↓</p>
+<div class="fs">2 · Proof and Compare build trust</div><p class="ar">↓</p>
+<div class="fs">3 · Verified reviews and repeat orders</div><p class="ar">↓</p>
+<div class="fs">4 · Tracker knows when stock runs out</div><p class="ar">↓</p>
+<div class="fs">5 · We stock fresher, closer to demand</div><p class="ar">↻ back to 1</p>
+</div></div>
+<p class="source">Features are platform features, not campaigns: no per-customer cost, no discount. “Later” columns are the 12-month roadmap.</p>
+</section>
+<section id="roadmap" class="foot">
+<p class="eyebrow">12-month strategy</p>
+<h2 style="margin-bottom:22px;font-size:56px">H&amp;S sales grow ~2.6× in a year, with no discounts</h2>
+<div class="rm">
+<div class="wf"><p class="wl">H&amp;S sales per 90 days</p>
+<div class="bars2">
+<div class="bc"><p class="bv">₹1.43 Cr</p><div class="bb" style="height:38%"></div></div>
+<div class="bc"><p class="bv">+₹1.61 Cr</p><div class="bb f" style="height:0"></div><div class="bb add" style="height:43%;margin-top:0"></div><div class="bb f" style="height:38%"></div></div>
+<div class="bc"><p class="bv">+₹0.70 Cr</p><div class="bb add" style="height:19%"></div><div class="bb f" style="height:81%"></div></div>
+<div class="bc"><p class="bv">₹3.74 Cr</p><div class="bb end" style="height:100%"></div></div>
+</div>
+<div class="bls"><p>Today<br>9,800 buyers</p><p>More buyers<br>3.8% → 8%</p><p>More orders<br>₹1,460 → ₹1,800</p><p>Q4 2027</p></div></div>
+<div class="qs">
+<div class="qc now"><p class="qn">Q1 · Jan–Mar</p><h3>Launch all five, for Priya</h3><p class="qi"><b>Wk 1–4</b> Freshness Promise<br><b>Wk 3–6</b> Know What’s Inside, cart and search<br><b>Wk 5–10</b> Proof Envelope, Compare<br><b>Wk 8–12</b> Health Tracker v1</p><p class="qt">5% buy H&amp;S · 35% repeat</p></div>
+<div class="qc"><p class="qn">Q2 · Apr–Jun</p><h3>Scale trust</h3><p class="qi">Verified reviews on every SKU. Compare in every category. Stock failing searches (Pediasure, iron) if they pass checks.</p><p class="qt">6% buy H&amp;S</p></div>
+<div class="qc"><p class="qn">Q3 · Jul–Sep</p><h3>Ramesh: 45+ refills</h3><p class="qi">Dose reminders, family profiles for parents, prescription upload (over-the-counter only).</p><p class="qt">38% repeat</p></div>
+<div class="qc"><p class="qn">Q4 · Oct–Dec</p><h3>Widen</h3><p class="qi"><b style="color:inherit">Women’s health and period tracker.</b> Protein for Vikram, sold on per-scoop value.</p><p class="qt">8% buy H&amp;S · 40% repeat</p></div>
+</div></div>
+<p class="source">Assumptions: base held at 2.6 lakh customers; 8% buy H&amp;S = 20,800 buyers; ₹1,800 per buyer from more repeat orders at the same prices. ≈ ₹15 Cr a year run-rate vs ≈ ₹5.7 Cr today.</p>
+</section>
+<section id="metrics" class="foot">
+<p class="eyebrow">How we measure it</p>
+<h2 style="margin-bottom:28px">One north star, five targets, 90 days and 12 months</h2>
+<div class="ns">
+<div class="nsb dk" style="flex:none;width:440px"><p class="lab">North star</p><p class="big">Customers with 2+ H&amp;S orders in 90 days</p><p class="sm">~2,600 today → ~4,500 in 90 days → ~8,300 in 12 months</p></div>
+<div style="flex:1">
+<table class="t">
+<tr><th>Metric</th><th>Today</th><th>90 days</th><th>12 months</th><th>Feature</th></tr>
+<tr><td>Customers buying H&amp;S</td><td>3.8%</td><td class="c">5%</td><td class="c">8%</td><td>Know What’s Inside, cart</td></tr>
+<tr><td>Repeat within 90 days</td><td>27%</td><td class="c">35%</td><td class="c">40%</td><td>Health Tracker</td></tr>
+<tr><td>Vitamins page → add to cart</td><td>7%</td><td class="c">12%</td><td class="c">15%</td><td>Compare</td></tr>
+<tr><td>Short-expiry complaints per 1,000</td><td>2.5</td><td class="c">1.25</td><td class="c">1.0</td><td>Freshness Promise</td></tr>
+<tr><td>“Is it genuine?” complaints per 1,000</td><td>0.67</td><td class="c">0.4</td><td class="c">0.3</td><td>Proof Envelope</td></tr>
+</table></div>
+</div>
+<p class="source">North star ≈ buyers × repeat: today 9,800 × 27%; 90 days 13,000 × 35%; 12 months 20,800 × 40%. “Genuine” complaints = 6.1 × 11%. Targets are assumptions. Guardrails: checkout completion, average selling price holds (no discounts), health-food basket not cannibalised, write-offs, notification opt-outs.</p>
+</section>
+
+<section id="risks" class="foot">
+<p class="eyebrow">Risks</p>
+<h2 style="margin-bottom:32px">What could go wrong, and how we handle it</h2>
+<div class="rk2">
+<div class="rc"><p class="rh">Authenticity</p><p class="rr">One fake or tampered pack breaks the trust story.</p><p class="rf">Authorised distributors, Proof Envelope, sealed pouch</p></div>
+<div class="rc"><p class="rh">Expiry</p><p class="rr">A stricter rule means more out-of-stock products and write-offs.</p><p class="rf">Fresh-stock terms with brands: 6+ months on arrival, take back near-expiry. Smaller, frequent orders; tested swap when out of stock</p></div>
+<div class="rc"><p class="rh">Health claims</p><p class="rr">Compare, Health Tracker, Know What’s Inside or influencer copy reads as medical advice.</p><p class="rf">Label facts only; credentialed experts; “ad” tags</p></div>
+<div class="rc"><p class="rh">Cannibalisation</p><p class="rr">Supplements eat into protein milk, paneer and bars.</p><p class="rf">Pair, don’t replace; track the health-food basket</p></div>
+<div class="rc"><p class="rh">Health data</p><p class="rr">Prescriptions and a future period tracker are sensitive.</p><p class="rf">Clear consent, short retention (DPDP Rules)</p></div>
+<div class="rc"><p class="rh">Nudge fatigue</p><p class="rr">Pop-ups and reminders annoy grocery shoppers.</p><p class="rf">One pop-up per user; opt-in reminders</p></div>
+</div>
+<p class="lead" style="margin-top:auto;font-size:32px">Try all five features: <a class="lnk" href="https://mannya0809.github.io/health-and-supplements-growth/prototype/">clickable prototype of the FirstClub app</a></p>
+<p class="source">ASCI influencer guidelines (Apr 2025); DPDP Rules (Nov 2025).</p>
+</section>
+
+</body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof envelope sketch</title>
+<meta name="claude:search" content="A hand-drawn storyboard in four panels showing how a proof envelope works in a grocery delivery: a sealed health order arrives with an envelope, the customer opens a letter with a QR code, scans it with a phone, and sees the product label, lab test and batch number. Sketch-style concept visual for a product case study.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#FAF2E5;--ink:#1E3B2C;--mus:#FACE63;--or:#DC8B49;--sage:#D3DABB;--mut:#5c6a60}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 "Kalam","Comic Sans MS",cursive;overflow-x:clip;
+ background-image:radial-gradient(#e8dcc4 1px,transparent 1px);background-size:22px 22px}
+main{max-width:1240px;margin:0 auto;padding:32px max(16px,4vw) 40px}
+h1{font:700 clamp(36px,5vw,52px)/1.05 "Caveat",cursive;margin:0}
+.sub{margin:6px 0 24px;color:var(--mut);max-width:62ch}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+@media(max-width:980px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+.p{background:#fffaf0;border:2.5px solid var(--ink);border-radius:14px 22px 16px 26px/22px 14px 24px 16px;padding:14px 14px 16px;position:relative;box-shadow:5px 6px 0 rgba(30,59,44,.12)}
+.p:nth-child(2){transform:rotate(.6deg)}.p:nth-child(3){transform:rotate(-.5deg)}.p:nth-child(4){transform:rotate(.4deg)}
+.n{position:absolute;top:-16px;left:14px;width:38px;height:38px;border-radius:50%;background:var(--mus);border:2.5px solid var(--ink);display:grid;place-items:center;font:700 22px "Caveat",cursive}
+.p svg{width:100%;height:auto;display:block;margin-top:10px}
+.p h2{font:700 26px/1.05 "Caveat",cursive;margin:10px 0 4px}
+.p p{margin:0;font-size:15px;color:#33473b}
+.note{font:700 19px/1.1 "Caveat",cursive;color:var(--or)}
+.why{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+.w{border-top:2.5px dashed var(--ink);padding-top:10px}
+.w b{font:700 24px/1 "Caveat",cursive;display:block;margin-bottom:4px}
+.w span{font-size:15px;color:#33473b}
+.fine{margin-top:24px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="r"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<main>
+<h1>Proof in the box: how the envelope works</h1>
+<p class="sub">Every FirstClub health order carries a sealed envelope. Inside is a short letter and a QR code that opens the proof for that exact batch.</p>
+<div class="board">
+
+<section class="p"><span class="n">1</span>
+<svg viewBox="0 0 260 200" role="img" aria-label="A delivery box at the door holding a sealed health pouch and an envelope" filter="url(#r)" fill="none" stroke="#1E3B2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 80 L130 55 L230 80 L230 175 L130 195 L30 175 Z" fill="#F2E7D3"/>
+<path d="M30 80 L130 105 L230 80 M130 105 L130 195"/>
+<path d="M30 80 L10 60 L110 35 L130 55 M230 80 L250 60 L150 35 L130 55" fill="#e9dcc4"/>
+<rect x="62" y="40" width="44" height="60" rx="6" fill="#1E3B2C" transform="rotate(-8 84 70)"/>
+<circle cx="83" cy="58" r="7" fill="#FACE63" stroke="#FACE63"/>
+<g transform="rotate(10 170 60)"><rect x="135" y="38" width="72" height="46" rx="4" fill="#fffaf0"/><path d="M135 42 L171 66 L207 42"/><circle cx="171" cy="66" r="8" fill="#FACE63"/></g>
+<path d="M210 20 q10 -8 18 2" stroke="#DC8B49"/><path d="M222 10 l6 14" stroke="#DC8B49"/>
+</svg>
+<h2>At the door</h2>
+<p>Sealed health pouch, with a FirstClub envelope tucked on top.</p>
+<p class="note">↳ seal intact? one tap in the app</p>
+</section>
+
+<section class="p"><span class="n">2</span>
+<svg viewBox="0 0 260 200" role="img" aria-label="An opened envelope with a letter pulled out showing a thank-you note and a QR code" filter="url(#r)" fill="none" stroke="#1E3B2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 110 L230 110 L230 190 L30 190 Z" fill="#1E3B2C"/>
+<path d="M30 110 L130 165 L230 110" stroke="#FAF2E5"/>
+<rect x="55" y="18" width="150" height="130" rx="4" fill="#fffaf0"/>
+<path d="M70 36 h90 M70 48 h110 M70 60 h80" stroke-width="2"/>
+<rect x="72" y="74" width="46" height="46" fill="#fff"/>
+<path d="M76 78h12v12h-12z M102 78h12v12h-12z M76 104h12v12h-12z M96 98h6v6h-6z M104 108h8v8h-8z M92 84h4v4h-4z" fill="#1E3B2C"/>
+<path d="M130 82 h55 M130 94 h45 M130 106 h50 M130 118 h35" stroke-width="2"/>
+<path d="M188 150 q24 -6 30 -26" stroke="#DC8B49"/><path d="M212 126 l7 -3 l1 8" stroke="#DC8B49"/>
+</svg>
+<h2>Open the letter</h2>
+<p>“Thank you for trusting us with your family’s health.” Brand, batch and expiry printed beside a QR.</p>
+<p class="note">↳ feels premium, not an invoice</p>
+</section>
+
+<section class="p"><span class="n">3</span>
+<svg viewBox="0 0 260 200" role="img" aria-label="A hand holding a phone scanning the QR code on the letter" filter="url(#r)" fill="none" stroke="#1E3B2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="20" y="110" width="120" height="80" rx="4" fill="#fffaf0" transform="rotate(-6 80 150)"/>
+<rect x="45" y="125" width="40" height="40" fill="#fff" transform="rotate(-6 65 145)"/>
+<path d="M50 130h10v10h-10z M72 128h10v10h-10z M52 152h10v10h-10z" fill="#1E3B2C" transform="rotate(-6 65 145)"/>
+<rect x="120" y="14" width="88" height="160" rx="16" fill="#FAF2E5"/>
+<rect x="138" y="52" width="52" height="52" rx="6" stroke="#FACE63" stroke-width="4"/>
+<path d="M140 78 h48" stroke="#DC8B49" stroke-width="3"/>
+<path d="M150 24 h28" stroke-width="4"/>
+<path d="M120 120 q-20 6 -26 30 q-4 18 14 34 l40 10" fill="#f1cfa8"/>
+<path d="M90 120 L66 142" stroke="#DC8B49" stroke-dasharray="5 6"/>
+<text x="148" y="130" font-family="Caveat" font-size="15" fill="#1E3B2C" stroke="none">scanning…</text>
+</svg>
+<h2>Scan the QR</h2>
+<p>Phone camera, no app login needed. The code is unique to the batch inside the box.</p>
+<p class="note">↳ also works later, from the shelf</p>
+</section>
+
+<section class="p"><span class="n">4</span>
+<svg viewBox="0 0 260 200" role="img" aria-label="Phone screen showing batch proof: label, lab test report, batch number and expiry" filter="url(#r)" fill="none" stroke="#1E3B2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="70" y="6" width="120" height="190" rx="18" fill="#FAF2E5"/>
+<rect x="82" y="26" width="96" height="22" rx="6" fill="#0E7F53" stroke="#0E7F53"/>
+<path d="M88 37 l4 4 l8 -8" stroke="#fff"/><path d="M106 37 h62" stroke="#fff" stroke-width="2"/>
+<rect x="82" y="56" width="96" height="30" rx="6" fill="#fff"/><rect x="88" y="61" width="18" height="20" rx="3" fill="#F2E7D3"/><path d="M112 66 h56 M112 76 h40" stroke-width="2"/>
+<rect x="82" y="92" width="96" height="30" rx="6" fill="#fff"/><path d="M90 101 l8 0 l-2 6 l6 8 h-16 l6 -8 z" stroke-width="2"/><path d="M112 102 h56 M112 112 h34" stroke-width="2"/>
+<rect x="82" y="128" width="96" height="30" rx="6" fill="#fff"/><path d="M90 136 h12 v14 h-12 z" stroke-width="2"/><path d="M112 138 h50 M112 148 h44" stroke-width="2"/>
+<path d="M200 70 q22 0 30 -12" stroke="#DC8B49"/><text x="196" y="88" font-family="Caveat" font-size="17" fill="#DC8B49" stroke="none">label</text>
+<path d="M200 106 q20 0 30 10" stroke="#DC8B49"/><text x="196" y="132" font-family="Caveat" font-size="17" fill="#DC8B49" stroke="none">lab test</text>
+<path d="M60 143 q-20 0 -30 12" stroke="#DC8B49"/><text x="4" y="176" font-family="Caveat" font-size="17" fill="#DC8B49" stroke="none">batch no.</text>
+</svg>
+<h2>See the proof</h2>
+<p>One page for that exact batch: the full product label, the lab test report, batch number, where it came from and expiry.</p>
+<p class="note">↳ label facts only, no health claims</p>
+</section>
+</div>
+
+<div class="why">
+<div class="w"><b>Why an envelope</b><span>Parents told us they worry a pack is fake or old. Proof that arrives in the box answers that at the moment they open it.</span></div>
+<div class="w"><b>Why a QR, not paper</b><span>The lab report and label stay up to date for each batch, and can be checked again any time.</span></div>
+<div class="w"><b>What we measure</b><span>Scan rate per order, seal-problem reports, and repeat H&amp;S order within 90 days.</span></div>
+</div>
+<p class="fine">Concept sketch for a product case study. Per-batch lab testing is a proposal; details shown are illustrative.</p>
+</main>
+</body>
+</html>
